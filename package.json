@@ -4,7 +4,7 @@
   "description": "Merux AI Business Analyst for microbusinesses",
   "main": "server.mjs",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "start": "node server.mjs",
