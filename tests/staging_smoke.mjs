@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+/**
+ * Merux Staging Smoke Test (5 Checks)
+ * Usage:
+ *   STAGING_BASIC_USER=pilot STAGING_BASIC_PASS='...' node tests/staging_smoke.mjs https://merux-staging.railway.app
+ *   node tests/staging_smoke.mjs http://localhost:8080   # works without Basic Auth locally
+ */
+
+const BASE = (process.argv[2] || "http://localhost:8080").replace(/\/$/, "");
+const USER = process.env.STAGING_BASIC_USER || "";
+const PASS = process.env.STAGING_BASIC_PASS || "";
+const headers = {};
+if (USER && PASS) {
+  headers.Authorization = "Basic " + Buffer.from(`${USER}:${PASS}`).toString("base64");
+}
+
+async function smoke() {
+  console.log(`Running Merux Staging Smoke Suite against ${BASE}...\n`);
+  const tests = [
+    { name: "health", url: `${BASE}/api/health`, expect: 200 },
+    { name: "config", url: `${BASE}/api/config`, expect: 200 },
+    { name: "status", url: `${BASE}/api/status`, expect: 200 },
+    { name: "workspace_401", url: `${BASE}/api/workspace`, expect: 401 },
+    {
+      name: "upload_413",
+      url: `${BASE}/api/upload`,
+      method: "POST",
+      extraHeaders: { "Content-Type": "application/json" },
+      body: "x".repeat(11_000_000),
+      expect: 413
+    },
+    {
+      name: "chat_live",
+      url: `${BASE}/api/chat`,
+      method: "POST",
+      extraHeaders: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        lang: "RU",
+        message: "ping",
+        data: { businessName: "Smoke", inventory: [], sales: [] },
+        metrics: { opResult: 0 },
+        history: []
+      }),
+      expect: 200,
+      assertJson: (j) => j.mode === "live" && typeof j.reply === "string" && j.reply.trim().length > 0
+    }
+  ];
+
+  let pass = 0;
+  let fail = 0;
+  for (const t of tests) {
+    try {
+      const res = await fetch(t.url, {
+        method: t.method || "GET",
+        headers: { ...headers, ...(t.extraHeaders || {}) },
+        body: t.body
+      });
+      let ok = res.status === t.expect;
+      let detail = `${res.status} (expected ${t.expect})`;
+      if (ok && t.assertJson) {
+        const j = await res.json().catch(() => ({}));
+        ok = Boolean(t.assertJson(j));
+        if (!ok) detail += ` — JSON assertion failed (${JSON.stringify(j).slice(0, 120)})`;
+      }
+      console.log(`${ok ? "PASS" : "FAIL"} ${t.name}: ${detail}`);
+      ok ? pass++ : fail++;
+    } catch (err) {
+      console.log(`FAIL ${t.name}: network error (${err.message})`);
+      fail++;
+    }
+  }
+  console.log(`\n${pass}/${tests.length} passed`);
+  process.exit(fail ? 1 : 0);
+}
+
+smoke();

@@ -1,0 +1,26 @@
+{
+  "merchant_id": "pilot_001",
+  "period": { "from": "2026-01-01", "to": "2026-01-31" },
+  "currency": "KZT",
+  "language": "kz",
+  "transactions": 342,
+  "revenue": 1250000,
+  "cost": 780000,
+  "gross_profit": 470000,
+  "margin": 0.376,
+  "top_products": [
+    { "name": "Кофе латте", "qty": 89, "revenue": 133500 },
+    { "name": "Чай зелёный", "qty": 156, "revenue": 234000 }
+  ],
+  "repeat_customers": 0.23,
+  "expected_answers": {
+    "ru": "Прибыль за январь составила 470 000 ₸, маржа 37,6%. Самый продаваемый товар — Чай зелёный (156 шт, 234 000 ₸ выручки).",
+    "kz": "Қаңтар айындағы пайда 470 000 ₸, маржа 37,6%. Ең көп сатылатын тауар — Жасыл шай (156 дана, 234 000 ₸ кіріс).",
+    "en": "January profit was 470,000 ₸ with 37.6% margin. Best-selling product is Green Tea (156 units, 234,000 ₸ revenue)."
+  },
+  "questions_to_test": [
+    { "q": "Какая прибыль за месяц?", "expected_lang": "ru" },
+    { "q": "Топ-3 товара по продажам?", "expected_lang": "ru" },
+    { "q": "Қай тауар ең көп сатылды?", "expected_lang": "kz" }
+  ]
+}

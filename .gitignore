@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+*.log
+*.anon.csv
+*.report.json
+.DS_Store
+.agent/
+.impeccable/
+.vscode/
+supabase/.temp/
+tmp/

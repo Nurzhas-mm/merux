@@ -1,0 +1,31 @@
+{
+  "name": "merux",
+  "version": "1.0.0",
+  "description": "Merux AI Business Analyst for microbusinesses",
+  "main": "server.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "verify:models": "node scripts/verify_models.mjs",
+    "smoke:eval": "node tests/eval_smoke.mjs",
+    "smoke:staging": "node tests/staging_smoke.mjs",
+    "smoke:rls": "node tests/rls_isolation.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "busboy": "^1.6.0",
+    "exceljs": "^4.4.0",
+    "yauzl": "^3.4.0"
+  },
+  "overrides": {
+    "unzipper": "^0.12.5",
+    "uuid": "^11.1.1",
+    "glob": "^15.0.3"
+  }
+}

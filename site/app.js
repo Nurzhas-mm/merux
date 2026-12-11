@@ -1,0 +1,2034 @@
+(() => {
+  "use strict";
+
+  const CHECK_SVG = `<span class="check-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`;
+
+  const COPY = {
+    RU: {
+      htmlLang: "ru",
+      xlsx: "../profit_analytics_microbiz_tracker_v1.1_RU.xlsx",
+      navFeatures: "Возможности",
+      navAnalysis: "Аналитика",
+      navLocal: "Для Казахстана",
+      navCta: "Открыть ИИ-чат",
+      heroTitle: "Узнайте, сколько бизнес зарабатывает на самом деле.",
+      heroLead: "Платёжные приложения показывают оборот, а не чистую прибыль. Напишите Merux о продажах или скиньте выписку PDF/Excel — через 30 секунд увидите реальную маржу, комиссии и товары к дозакупу.",
+      heroPrimaryCta: "Проверить прибыль бесплатно",
+      heroSecondaryCta: "Как это работает",
+      stageTitle: "Merux · Живой пример работы",
+      stageStatus: "Готов к работе",
+      exploreTitle: "Всё для ясности в цифрах — в одном окне.",
+      exploreSub: "Переключайте сценарии ниже, чтобы увидеть, как Merux работает с реальными данными магазина.",
+      qTabs: ["Чат-учёт", "Диагностика прибыли", "Файлы и чеки", "Выгрузка в Excel"],
+      heroOmniboxPlaceholder: "Продал 2 свечи по 6500 через QR-оплату...",
+      heroUploadLabel: "CSV / PDF / Чек",
+      s4Title: "Загрузите банковскую выписку, Excel или фото чека.",
+      s4Text: "Не хотите вводить сделки вручную? Перетащите файл в чат — Merux очистит дубликаты, распознает суммы и комиссии и покажет превью перед сохранением.",
+      s4Bullets: [
+        "Автоочистка пустых строк и дублей для CSV и Excel",
+        "Чтение PDF-выписок и фото бумажных чеков",
+        "Кнопка «Применить к данным» — вы всегда контролируете запись"
+      ],
+      s4Cta: "Загрузить файл в Merux",
+      bento: [
+        { dark: true, stat: "100%", title: "Точная математика в коде, без ошибок ИИ", text: "ИИ понимает живой текст и даёт советы, но каждое тенге выручки, себестоимости и остатков считает строгий движок." },
+        { dark: false, stat: "30 сек", title: "Удобно с телефона прямо из WhatsApp", text: "Никаких мелких ячеек Excel на экране смартфона. Запишите сделку или загрузите чек за полминуты." }
+      ],
+      pulse: [
+        ["< 3 сек", "Разбор любой продажи"],
+        ["QR и карты", "Авторасчёт комиссий"],
+        ["RU · KZ · EN", "Три языка без формул"],
+        ["Excel v1.1", "Выгрузка в 1 клик"]
+      ],
+      simLabel: "Симулятор: заказов в месяц",
+      simStats: ["Выручка / мес", "Комиссии оплат", "Чистая прибыль"],
+      heroDemos: [
+        {
+          chip: "Где я теряю деньги?",
+          q: "Где я сейчас теряю деньги и на чём зарабатываю больше всего?",
+          head: "Персональный разбор · Ноябрь 2026",
+          metrics: [
+            ["Чистая прибыль", "₸16,190", "pos"],
+            ["Комиссии + возвраты", "₸2,410", "warn"],
+            ["Лучшая маржа", "72% (Свечи)", "pos"]
+          ],
+          note: "Главный драйвер — Свечи ручной работы (39% всей выручки). Но на складе осталось всего 6 хлопковых шопперов — пора сделать дозакуп."
+        },
+        {
+          chip: "Записать продажу по QR",
+          q: "Продал 3 свечи по 6500 по QR, скидка 500",
+          head: "Продажа записана автоматически",
+          metrics: [
+            ["Чистая сумма", "₸19,000", "pos"],
+            ["Комиссия оплаты (~0.95%)", "₸180", ""],
+            ["Прибыль со сделки", "₸13,420", "pos"]
+          ],
+          note: "Остаток «Свеча ручной работы» обновлён (32 → 29 шт.). Себестоимость ₸5,400 учтена автоматически."
+        },
+        {
+          chip: "Что нужно дозакупить?",
+          q: "Проверь склад: какие товары скоро закончатся?",
+          head: "Радар остатков склада",
+          metrics: [
+            ["Критично мало", "1 товар", "warn"],
+            ["Стоимость склада", "₸237,450", ""],
+            ["Рекомендуемый заказ", "+15 шт.", "pos"]
+          ],
+          note: "«Шоппер из хлопка» упал до 6 шт. при пороге 8 шт. Остальные 4 позиции в норме."
+        }
+      ],
+      s1Title: "Ведите учёт так же просто, как пишете в WhatsApp.",
+      s1Text: "Вам не нужно искать нужный столбец или помнить формулы. Напишите обычным предложением, что вы продали или потратили — Merux сам разложит сумму, скидку, комиссию оплаты и себестоимость.",
+      s1Bullets: [
+        "Понимает живой текст на русском, казахском и английском",
+        "Сам списывает товар со склада и считает маржу по каждой сделке",
+        "Учитывает возвраты, не ломая историю прошлых продаж"
+      ],
+      s1Cta: "Попробовать записать продажу в чате",
+      s1MockUser: "Продал 2 свечи по 6500 по QR, скидка 500",
+      s1MockAi: "Готово! Продажа добавлена в журнал, склад обновлён.",
+      s1MockKvs: [
+        ["Чистая продажа", "₸12,500"],
+        ["Комиссия оплаты", "₸125"],
+        ["Себестоимость", "₸3,600"],
+        ["Чистая маржа", "+₸8,775"]
+      ],
+      s2Title: "Персональная аналитика бизнеса в один клик.",
+      s2Text: "Не знаете, что спросить у аналитика? Просто нажмите на готовый сценарий — ИИ проверит ваши реальные продажи, расходы, комиссии и остатки и выдаст понятный план действий на неделю.",
+      s2Chips: ["Отчёт по прибыли", "Аудит комиссий и возвратов", "Топ и слабые товары", "Радар дозакупа", "План действий на неделю"],
+      s2Cta: "Запустить живой разбор прибыли",
+      s2DiagTitle: "Автоматическая диагностика магазина",
+      s2DiagRows: [
+        ["Чистая выручка (после возвратов)", "₸47,200"],
+        ["Валовая маржа бизнеса", "64.6%"],
+        ["Операционный результат", "₸16,190"],
+        ["Доля безналичных QR-оплат", "50.7%"]
+      ],
+      s2DiagCallout: "Рекомендация ИИ: Сделайте упор на «Свеча ручной работы» и дозакупите «Шоппер из хлопка» (осталось 6 шт.).",
+      s3Title: "Создано для реальных продавцов, на трёх языках.",
+      s3Text: "Учтены все повседневные задачи малого бизнеса: учёт в тенге, комиссии оплат и эквайринга, три языка (русский, казахский, английский) и выгрузка в Excel в один клик.",
+      s3Points: [
+        ["Тенге и комиссии из коробки", "Автоматический учёт комиссий QR/карт и разбивка по способам оплаты."],
+        ["Три языка без сложных терминов", "Понятно даже тем, кто никогда не открывал Excel."],
+        ["Экспорт в Excel v1.1 в любой момент", "Все 4 локализованные версии .xlsx готовы к скачиванию."]
+      ],
+      s3ExportTitle: "Нужен файл? Выгрузите готовый Excel",
+      s3ExportDesc: "ИИ работает на той же точной финансовой модели, что и наши таблицы MicroBiz Tracker v1.1.",
+      closingTitle: "Готовы увидеть, сколько ваш бизнес зарабатывает на самом деле?",
+      closingText: "Откройте ИИ-чат с уже загруженными демо-данными: нажмите на любой анализ или напишите свою первую продажу.",
+      closingBtn: "Открыть Merux Чат",
+      footerNote: "Управленческая аналитика для малого бизнеса · Не заменяет официальную бухгалтерию",
+      // Chat workspace
+      backHome: "На главную",
+      liveSnapshot: "Живая сводка бизнеса",
+      oneClickTitle: "Анализ в один клик",
+      exportExcel: "Посмотреть отчёт в Excel",
+      manageData: "Сделки и каталог",
+      drawerTitle: "Сделки и каталог",
+      tabTx: "Операции",
+      tabCat: "Каталог",
+      applyBtn: "Применить к данным",
+      appliedBtn: "Применено ✓",
+      signIn: "Войти",
+      signUp: "Регистрация",
+      signOut: "Выйти",
+      authSignInTitle: "Вход в Merux",
+      authSignUpTitle: "Создать аккаунт Merux",
+      authSub: "Сохраняйте продажи, каталог и историю ИИ на всех устройствах.",
+      authEmail: "Email",
+      authPassword: "Пароль",
+      authNoAccount: "Нет аккаунта?",
+      authHaveAccount: "Уже есть аккаунт?",
+      authNotConfigured: "Облачная авторизация пока не подключена — вы работаете в локальном демо-режиме.",
+      authCheckEmail: "Проверьте почту и перейдите по ссылке подтверждения, затем войдите в Merux.",
+      demoBanner: "Демо-режим · Войдите, чтобы сохранять данные в облаке",
+      cloudSynced: "Синхронизировано с облаком",
+      rateLimitMsg: (s) => `Слишком много запросов. Подождите ${s} сек. и попробуйте снова.`,
+      fileTooBigMsg: "Файл слишком большой (лимит 10 МБ).",
+      fileTypeMsg: "Неподдерживаемый формат. Разрешены: .csv, .xlsx, .pdf, .png, .jpg.",
+      migratePrompt: "Ваш облачный кабинет пока пуст. Перенести текущие локальные данные в облако или начать с чистого листа?",
+      migrateYes: "Перенести текущие данные",
+      migrateClean: "Начать с чистого листа",
+      resetDemo: "Сбросить демо",
+      chatHeaderTitle: "Merux Аналитик",
+      chatHeaderSub: "Пишите продажи обычным текстом или нажмите кнопку анализа слева",
+      newChat: "Новый чат",
+      placeholder: "Например: «Продал 2 свечи по 6500 по QR» или «Где я теряю деньги?»",
+      snapLabels: { rev: "Чистая выручка", profit: "Чистая прибыль", fees: "Комиссии оплат", reorders: "К дозакупу" },
+      quickActions: [
+        { id: "profit", label: "Полный отчёт по прибыли" },
+        { id: "fees", label: "Аудит комиссий и возвратов" },
+        { id: "products", label: "Топ и слабые товары" },
+        { id: "restock", label: "Что срочно дозакупить?" },
+        { id: "advice", label: "Что улучшить на этой неделе?" }
+      ],
+      composerChips: [
+        "Продал 2 свечи по 6500 по QR",
+        "Расход 4000 доставка",
+        "Возврат 1 коробка 2100",
+        "Где я теряю деньги?"
+      ],
+      welcomeHtml: (biz, opRes) => `
+        <span class="ai-tag">ИИ-аналитик подключён</span>
+        <div>Привет! Я ваш персональный бизнес-аналитик для <strong>${esc(biz)}</strong>.</div>
+        <div style="margin-top:0.45rem;">Сейчас ваш операционный результат за период — <strong>${opRes}</strong>. Вы можете:</div>
+        <ul class="ai-list">
+          <li>Нажать любую кнопку <strong>«Анализ в один клик»</strong> в меню слева.</li>
+          <li>Записать сделку обычным текстом: <em>«Продал 2 свечи по 6500 по QR»</em> или <em>«Расход 4000 реклама»</em>.</li>
+          <li>Спросить напрямую: <em>«Где я теряю деньги?»</em> или <em>«Что нужно дозакупить?»</em></li>
+        </ul>
+      `
+    },
+    KZ: {
+      htmlLang: "kk",
+      xlsx: "../profit_analytics_microbiz_tracker_v1.1_KZ.xlsx",
+      navFeatures: "Мүмкіндіктер",
+      navAnalysis: "Талдау",
+      navLocal: "Қазақстан үшін",
+      navCta: "ИИ-чатты ашу",
+      heroTitle: "Бизнесіңіздің нақты таза пайдасын 30 секундта көріңіз.",
+      heroLead: "Төлем қосымшалары тек айналымды көрсетеді, таза пайданы емес. Merux-қа сатылымды жазыңыз немесе PDF/Excel файлын жүктеңіз — нақты маржаны, комиссияны және таусылып жатқан тауарды 30 секундта көресіз.",
+      heroPrimaryCta: "Пайданы тегін тексеру",
+      heroSecondaryCta: "Қалай жұмыс істейді",
+      stageTitle: "Merux · Тікелей жұмыс үлгісі",
+      stageStatus: "Дайын",
+      exploreTitle: "Сандардағы айқындық — бір терезеде.",
+      exploreSub: "Merux дүкеннің нақты деректерімен қалай жұмыс істейтінін көру үшін сценарийді таңдаңыз.",
+      qTabs: ["Чат-есеп", "Пайда талдауы", "Файлдар мен чектер", "Excel-ге жүктеу"],
+      heroOmniboxPlaceholder: "QR арқылы 2 шамды 6500-ден саттым...",
+      heroUploadLabel: "CSV / PDF / Чек",
+      s4Title: "Банк үзіндісін, Excel немесе чек фотосын жүктеңіз.",
+      s4Text: "Қолмен енгізуге уақыт жоқ па? Файлды чатқа салыңыз — Merux қайталанған жолдарды тазалап, сома мен комиссияны өзі шығарады.",
+      s4Bullets: [
+        "CSV және Excel файлдарындағы бос жолдар мен дубльдерді автотазалау",
+        "PDF үзінділер мен чек фотоларын тану",
+        "«Деректерге қосу» батырмасы арқылы толық бақылау"
+      ],
+      s4Cta: "Merux-қа файл жүктеу",
+      bento: [
+        { dark: true, stat: "100%", title: "Дәл есеп кодта — ИИ қателігінсіз", text: "ИИ мәтінді түсініп кеңес береді, ал әр теңге мен қойма қалдығын дәл формулалар есептейді." },
+        { dark: false, stat: "30 сек", title: "Телефоннан WhatsApp арқылы оңай", text: "Смартфонда ұсақ Excel ұяшықтарын ашудың қажеті жоқ. Сатылымды 30 секундта тіркеңіз." }
+      ],
+      pulse: [
+        ["< 3 сек", "Кез келген сатылымды талдау"],
+        ["QR және карта", "Комиссияны автоесептеу"],
+        ["RU · KZ · EN", "Формуласыз үш тіл"],
+        ["Excel v1.1", "1 батырмамен жүктеу"]
+      ],
+      simLabel: "Симулятор: айына тапсырыс саны",
+      simStats: ["Айлық түсім", "Төлем комиссиясы", "Таза пайда"],
+      heroDemos: [
+        {
+          chip: "Ақшаны қайда жоғалтып жатырмын?",
+          q: "Қазір ақшаны қайда жоғалтып жатырмын және ең тиімді тауар қайсы?",
+          head: "Жеке талдау · Қараша 2026",
+          metrics: [
+            ["Таза пайда", "₸16,190", "pos"],
+            ["Комиссия + қайтару", "₸2,410", "warn"],
+            ["Ең жоғары маржа", "72% (Шам)", "pos"]
+          ],
+          note: "Негізгі табыс көзі — Қолдан жасалған шам (түсімнің 39%-ы). Ал қоймада тек 6 мақта шоппер қалды — тапсырыс беру керек."
+        },
+        {
+          chip: "QR сатылымын тіркеу",
+          q: "QR арқылы 3 шамды 6500-ден саттым, жеңілдік 500",
+          head: "Сатылым автоматты тіркелді",
+          metrics: [
+            ["Таза сома", "₸19,000", "pos"],
+            ["Төлем комиссиясы", "₸180", ""],
+            ["Мәміле пайдасы", "₸13,420", "pos"]
+          ],
+          note: "«Қолдан жасалған шам» қалдығы жаңартылды (32 → 29 дана). Өзіндік құн ₸5,400 автоматты есептелді."
+        },
+        {
+          chip: "Не тапсырыс беру керек?",
+          q: "Қойманы тексер: қай тауарлар таусылуға жақын?",
+          head: "Қойма радары",
+          metrics: [
+            ["Аз қалған тауар", "1 тауар", "warn"],
+            ["Қойма құны", "₸237,450", ""],
+            ["Ұсынылатын тапсырыс", "+15 дана", "pos"]
+          ],
+          note: "«Мақта шоппер» 6 данаға дейін түсті (шегі — 8 дана). Қалған 4 тауар жеткілікті."
+        }
+      ],
+      s1Title: "Есепті WhatsApp-қа жазғандай оңай жүргізіңіз.",
+      s1Text: "Бағандар мен формулаларды іздеудің қажеті жоқ. Бүгін не сатқаныңызды немесе жұмсағаныңызды жай ғана жазыңыз — Merux соманы, жеңілдікті, төлем комиссиясын және қалдықты өзі есептейді.",
+      s1Bullets: [
+        "Қазақша, орысша және ағылшынша еркін мәтінді түсінеді",
+        "Қоймадан тауарды өзі шегеріп, әр сатылымның пайдасын есептейді",
+        "Қайтаруларды бұрынғы тарихты бұзбай бөлек тіркейді"
+      ],
+      s1Cta: "Чатта сатылым жазып көру",
+      s1MockUser: "QR арқылы 2 шамды 6500-ден саттым, жеңілдік 500",
+      s1MockAi: "Дайын! Сатылым журналға қосылды, қойма жаңартылды.",
+      s1MockKvs: [
+        ["Таза сатылым", "₸12,500"],
+        ["Төлем комиссиясы", "₸125"],
+        ["Өзіндік құн", "₸3,600"],
+        ["Таза пайда", "+₸8,775"]
+      ],
+      s2Title: "Бір батырмамен жеке бизнес-талдау.",
+      s2Text: "Не сұрау керегін білмейсіз бе? Дайын батырманы басыңыз — ИИ нақты сатылым, шығын және қалдықтарды тексеріп, апталық нақты кеңестер береді.",
+      s2Chips: ["Пайда есебі", "Комиссия және қайтару аудиті", "Топ және әлсіз тауарлар", "Тапсырыс радары", "Апталық жоспар"],
+      s2Cta: "Тікелей пайда талдауын бастау",
+      s2DiagTitle: "Дүкеннің автоматты диагностикасы",
+      s2DiagRows: [
+        ["Таза түсім (қайтарулардан кейін)", "₸47,200"],
+        ["Жалпы маржа", "64.6%"],
+        ["Операциялық нәтиже", "₸16,190"],
+        ["QR төлемдер үлесі", "50.7%"]
+      ],
+      s2DiagCallout: "ИИ кеңесі: «Қолдан жасалған шам» сатылымын күшейтіңіз және «Мақта шоппер» (6 дана қалды) дозакуп жасаңыз.",
+      s3Title: "Нақты сатушылар үшін үш тілде жасалған.",
+      s3Text: "Теңге, төлем комиссиялары және үш тіл (қазақша, орысша, ағылшынша). Қажет болса, дайын Excel файлын бір батырмамен жүктеп алыңыз.",
+      s3Points: [
+        ["Теңге және комиссиялар есебі", "Төлем әдістері мен QR/карта комиссияларын бөлек бақылау."],
+        ["Күрделі терминсіз үш тіл", "Excel-ді бұрын қолданбаған адамға да түсінікті."],
+        ["Кез келген уақытта Excel v1.1 экспорты", "Барлық 4 .xlsx нұсқасы жүктеуге дайын."]
+      ],
+      s3ExportTitle: "Файл керек пе? Дайын Excel жүктеңіз",
+      s3ExportDesc: "ИИ дәл сол MicroBiz Tracker v1.1 қаржы моделімен жұмыс істейді.",
+      closingTitle: "Бизнесіңіздің нақты қанша табатынын көруге дайынсыз ба?",
+      closingText: "Демо-деректері бар ИИ-чатты ашыңыз: кез келген талдауды басыңыз немесе алғашқы сатылымыңызды жазыңыз.",
+      closingBtn: "Merux Чатын ашу",
+      footerNote: "Шағын бизнеске арналған басқарушылық аналитика · Ресми бухгалтерияны алмастырмайды",
+      backHome: "Басты бет",
+      liveSnapshot: "Бизнестің тікелей көрсеткіштері",
+      oneClickTitle: "Бір батырмамен талдау",
+      exportExcel: "Есепті Excel-де көру",
+      manageData: "Мәмілелер мен каталог",
+      drawerTitle: "Мәмілелер мен каталог",
+      tabTx: "Операциялар",
+      tabCat: "Каталог",
+      applyBtn: "Деректерге қосу",
+      appliedBtn: "Қосылды ✓",
+      signIn: "Кіру",
+      signUp: "Тіркелу",
+      signOut: "Шығу",
+      authSignInTitle: "Merux-қа кіру",
+      authSignUpTitle: "Merux аккаунтын ашу",
+      authSub: "Сатылым, каталог және ИИ тарихын барлық құрылғыда сақтаңыз.",
+      authEmail: "Email",
+      authPassword: "Құпиясөз",
+      authNoAccount: "Аккаунт жоқ па?",
+      authHaveAccount: "Аккаунтыңыз бар ма?",
+      authNotConfigured: "Бұлтты авторизация әлі қосылмаған — жергілікті демо-режимде жұмыс істеп жатырсыз.",
+      authCheckEmail: "Поштаңызды тексеріп, растау сілтемесіне өтіңіз, содан кейін Merux-қа кіріңіз.",
+      demoBanner: "Демо-режим · Деректерді бұлтта сақтау үшін кіріңіз",
+      cloudSynced: "Бұлтпен синхрондалды",
+      rateLimitMsg: (s) => `Сұраныс тым көп. ${s} сек. күтіп қайта көріңіз.`,
+      fileTooBigMsg: "Файл тым үлкен (10 МБ лимит).",
+      fileTypeMsg: "Қолдау көрсетілмейтін формат. Рұқсат: .csv, .xlsx, .pdf, .png, .jpg.",
+      migratePrompt: "Бұлтты кабинетіңіз бос. Қазіргі жергілікті деректерді көшірейік пе, әлде таза күйде бастаймыз ба?",
+      migrateYes: "Деректерді көшіру",
+      migrateClean: "Таза күйде бастау",
+      resetDemo: "Демоны қалпына келтіру",
+      chatHeaderTitle: "Merux Аналитик",
+      chatHeaderSub: "Сатылымды жай мәтінмен жазыңыз немесе сол жақтан талдауды таңдаңыз",
+      newChat: "Жаңа чат",
+      placeholder: "Мысалы: «Саттым 2 шам 6500 QR» немесе «Ақшаны қайда жоғалтып жатырмын?»",
+      snapLabels: { rev: "Таза түсім", profit: "Таза пайда", fees: "Төлем комиссиясы", reorders: "Тапсырысқа" },
+      quickActions: [
+        { id: "profit", label: "Толық пайда есебі" },
+        { id: "fees", label: "Комиссия және қайтару аудиті" },
+        { id: "products", label: "Топ және әлсіз тауарлар" },
+        { id: "restock", label: "Нені шұғыл дозакуп жасау керек?" },
+        { id: "advice", label: "Осы аптада нені жақсарту керек?" }
+      ],
+      composerChips: [
+        "Саттым 2 шам 6500 QR",
+        "Шығын 4000 жеткізу",
+        "Қайтару 1 қорап 2100",
+        "Ақшаны қайда жоғалтып жатырмын?"
+      ],
+      welcomeHtml: (biz, opRes) => `
+        <span class="ai-tag">ИИ-аналитик қосылды</span>
+        <div>Сәлем! Мен <strong>${esc(biz)}</strong> үшін сіздің жеке бизнес-аналитигіңізбін.</div>
+        <div style="margin-top:0.45rem;">Қазіргі операциялық нәтижеңіз — <strong>${opRes}</strong>. Сіз мынаны істей аласыз:</div>
+        <ul class="ai-list">
+          <li>Сол жақтағы <strong>«Бір батырмамен талдау»</strong> батырмаларының бірін басыңыз.</li>
+          <li>Сатылымды жай сөзбен жазыңыз: <em>«Саттым 2 шам 6500 QR»</em> немесе <em>«Шығын 4000 жарнама»</em>.</li>
+          <li>Тікелей сұраңыз: <em>«Ақшаны қайда жоғалтып жатырмын?»</em></li>
+        </ul>
+      `
+    },
+    EN: {
+      htmlLang: "en",
+      xlsx: "../profit_analytics_microbiz_tracker_v1.1_EN.xlsx",
+      navFeatures: "Capabilities",
+      navAnalysis: "Analyses",
+      navLocal: "For Kazakhstan",
+      navCta: "Open AI Chat",
+      heroTitle: "See what your business actually keeps, not just revenue.",
+      heroLead: "Payment apps show gross turnover, not real profit. Message Merux or drop a CSV/PDF statement to see your exact net margin, fees, and low stock in 30 seconds.",
+      heroPrimaryCta: "Check My Profit Free",
+      heroSecondaryCta: "How it works",
+      stageTitle: "Merux · Live Workspace Preview",
+      stageStatus: "Ready",
+      exploreTitle: "Everything you need for profit clarity, in one window.",
+      exploreSub: "Switch scenarios below to see how Merux handles real shop numbers.",
+      qTabs: ["Chat Logging", "Profit Diagnosis", "Files & Receipts", "Excel Export"],
+      heroOmniboxPlaceholder: "Sold 2 candles at 6500 via QR payment...",
+      heroUploadLabel: "CSV / PDF / Receipt",
+      s4Title: "Drop a bank statement, Excel sheet, or receipt photo.",
+      s4Text: "Don't want to type orders manually? Drop any file into chat—Merux removes duplicates, extracts amounts and fees, and lets you confirm before saving.",
+      s4Bullets: [
+        "Deterministic duplicate & empty-row cleanup for CSV and Excel",
+        "Reads PDF statements and receipt photos directly",
+        "Confirm with 'Apply to Live Data' before anything changes"
+      ],
+      s4Cta: "Upload a file in Merux",
+      bento: [
+        { dark: true, stat: "100%", title: "Exact code math, zero AI hallucinations", text: "AI understands messy messages and writes plain advice, while deterministic code computes every tenge of profit and stock." },
+        { dark: false, stat: "30 sec", title: "Built for phones, right from WhatsApp", text: "No pinching tiny spreadsheet cells on mobile. Log a sale or drop a receipt between customers." }
+      ],
+      pulse: [
+        ["< 3 sec", "Plain-text sale parsing"],
+        ["QR & Cards", "Automatic fee tracking"],
+        ["RU · KZ · EN", "Zero spreadsheet jargon"],
+        ["Excel v1.1", "1-click workbook export"]
+      ],
+      simLabel: "Simulate monthly orders",
+      simStats: ["Monthly Revenue", "Payment Fees", "Est. Net Profit"],
+      heroDemos: [
+        {
+          chip: "Where am I losing money?",
+          q: "Where am I losing money right now, and what earns the most?",
+          head: "Personalized Diagnosis · Nov 2026",
+          metrics: [
+            ["Operating Profit", "₸16,190", "pos"],
+            ["Fees + Refunds", "₸2,410", "warn"],
+            ["Top Margin", "72% (Candles)", "pos"]
+          ],
+          note: "Handmade Candles drive 39% of your revenue at high margin. Watch out: Canvas Tote Bags are down to 6 units and need restocking."
+        },
+        {
+          chip: "Log a QR sale",
+          q: "Sold 3 candles at 6500 via QR, 500 discount",
+          head: "Sale logged automatically",
+          metrics: [
+            ["Net Sale", "₸19,000", "pos"],
+            ["Payment Fee (~0.95%)", "₸180", ""],
+            ["Deal Profit", "₸13,420", "pos"]
+          ],
+          note: "Inventory updated for Handmade Candle (32 → 29 units). COGS of ₸5,400 applied automatically."
+        },
+        {
+          chip: "What needs restocking?",
+          q: "Check my inventory: what is running low?",
+          head: "Inventory Restock Radar",
+          metrics: [
+            ["Low Stock Items", "1 item", "warn"],
+            ["Total Stock Value", "₸237,450", ""],
+            ["Suggested Order", "+15 units", "pos"]
+          ],
+          note: "Canvas Tote Bag is at 6 units (reorder level is 8). All other 4 catalog items are healthy."
+        }
+      ],
+      s1Title: "Track sales like messaging a friend.",
+      s1Text: "No hunting for columns or formulas. Simply write what happened today—Merux extracts the product, quantity, discount, and payment fee, then updates your inventory automatically.",
+      s1Bullets: [
+        "Understands natural language in Russian, Kazakh, and English",
+        "Auto-deducts stock and calculates deal profit on the spot",
+        "Logs refunds cleanly without overwriting historical sales"
+      ],
+      s1Cta: "Try logging a sale in chat",
+      s1MockUser: "Sold 2 candles at 6500 via QR, 500 discount",
+      s1MockAi: "Done! Sale recorded and inventory updated.",
+      s1MockKvs: [
+        ["Net Sale", "₸12,500"],
+        ["Payment Fee", "₸125"],
+        ["Est. COGS", "₸3,600"],
+        ["Net Margin", "+₸8,775"]
+      ],
+      s2Title: "Personalized business analyses in one click.",
+      s2Text: "Not sure what to ask? Click a specialized analysis and Merux inspects your real margins, fees, returns, and stock—then gives you a clear weekly action plan.",
+      s2Chips: ["Profit Report", "Fee & Refund Audit", "Best & Worst Products", "Restock Radar", "Weekly Action Plan"],
+      s2Cta: "Run a live profit diagnosis",
+      s2DiagTitle: "Automated Store Diagnostic",
+      s2DiagRows: [
+        ["Net Revenue (after refunds)", "₸47,200"],
+        ["Gross Margin", "64.6%"],
+        ["Operating Result", "₸16,190"],
+        ["QR Payment Share", "50.7%"]
+      ],
+      s2DiagCallout: "AI Recommendation: Double down on Handmade Candles and reorder Canvas Tote Bags (6 left).",
+      s3Title: "Built for real sellers, ready in three languages.",
+      s3Text: "Tailored for everyday microbusinesses: local currency formatting, automatic payment fee tracking, three languages, plus 1-click export to Excel whenever you need a file.",
+      s3Points: [
+        ["Currency & payment fees built in", "Track QR/card commissions and payment mix automatically."],
+        ["Zero accounting jargon", "Designed for busy owners who dislike complex spreadsheets."],
+        ["Export to Excel v1.1 anytime", "All 4 localized .xlsx editions stay ready to download."]
+      ],
+      s3ExportTitle: "Need a file? Download the Excel edition",
+      s3ExportDesc: "Merux runs on the exact same verified financial model as MicroBiz Tracker v1.1.",
+      closingTitle: "Ready to see what your business actually earns?",
+      closingText: "Open the AI workspace with demo data already loaded—run a one-click analysis or type your first sale right now.",
+      closingBtn: "Launch Merux Chat",
+      footerNote: "Operational business intelligence · Not statutory tax or accounting software",
+      backHome: "Home",
+      liveSnapshot: "Live Business Snapshot",
+      oneClickTitle: "1-Click Personalized Analyses",
+      exportExcel: "View Report in Excel",
+      manageData: "Transactions & Catalog",
+      drawerTitle: "Transactions & Catalog",
+      tabTx: "Transactions",
+      tabCat: "Catalog",
+      applyBtn: "Apply to Live Data",
+      appliedBtn: "Applied ✓",
+      signIn: "Sign In",
+      signUp: "Sign Up",
+      signOut: "Sign Out",
+      authSignInTitle: "Sign in to Merux",
+      authSignUpTitle: "Create Merux Account",
+      authSub: "Save your sales, catalog, and AI history across devices.",
+      authEmail: "Email",
+      authPassword: "Password",
+      authNoAccount: "Don't have an account?",
+      authHaveAccount: "Already have an account?",
+      authNotConfigured: "Cloud auth is not configured yet — you are running in local demo mode.",
+      authCheckEmail: "Check your email to confirm your account, then sign in to Merux.",
+      demoBanner: "Demo Mode · Sign in to sync across devices",
+      cloudSynced: "Synced to cloud",
+      rateLimitMsg: (s) => `Too many requests. Please wait ${s}s and try again.`,
+      fileTooBigMsg: "File exceeds the 10 MB limit.",
+      fileTypeMsg: "Unsupported file type. Allowed: .csv, .xlsx, .pdf, .png, .jpg.",
+      migratePrompt: "Your cloud workspace is empty. Migrate your current local data to the cloud or start clean?",
+      migrateYes: "Migrate local data",
+      migrateClean: "Start clean",
+      resetDemo: "Reset Demo",
+      chatHeaderTitle: "Merux Analyst",
+      chatHeaderSub: "Log sales in plain text or pick a 1-click analysis on the left",
+      newChat: "New Chat",
+      placeholder: "Try: 'Sold 2 candles for 6500 via QR' or 'Where am I losing money?'",
+      snapLabels: { rev: "Net Revenue", profit: "Operating Profit", fees: "Payment Fees", reorders: "Low Stock" },
+      quickActions: [
+        { id: "profit", label: "Full Profit Report" },
+        { id: "fees", label: "Payment Fee & Refund Audit" },
+        { id: "products", label: "Top & Weak Products" },
+        { id: "restock", label: "What Needs Restocking?" },
+        { id: "advice", label: "What Should I Fix This Week?" }
+      ],
+      composerChips: [
+        "Sold 2 candles for 6500 via QR",
+        "Spent 4000 on delivery",
+        "Return 1 gift box 2100",
+        "Where am I losing money?"
+      ],
+      welcomeHtml: (biz, opRes) => `
+        <span class="ai-tag">AI Analyst Connected</span>
+        <div>Hi! I'm your personal business analyst for <strong>${esc(biz)}</strong>.</div>
+        <div style="margin-top:0.45rem;">Your current Operating Result for this period is <strong>${opRes}</strong>. You can:</div>
+        <ul class="ai-list">
+          <li>Click any <strong>1-Click Personalized Analysis</strong> in the left sidebar.</li>
+          <li>Log a transaction in plain English: <em>"Sold 2 candles for 6500 via QR"</em> or <em>"Spent 4000 on ads"</em>.</li>
+          <li>Ask directly: <em>"Where am I losing money?"</em> or <em>"What should I restock?"</em></li>
+        </ul>
+      `
+    }
+  };
+
+  function defaultData(lang) {
+    if (lang === "KZ") {
+      return {
+        businessName: "Демо Микробизнес",
+        inventory: [
+          { sku: "MB-001", name: "Көп реттік бөтелке", aliases: ["бөтелке", "бутыл", "bottle"], open: 40, stockIn: 20, adj: -1, reorder: 10, cost: 1500, defaultPrice: 4500 },
+          { sku: "MB-002", name: "Қолдан жасалған шам", aliases: ["шам", "свеч", "candle"], open: 25, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 6500 },
+          { sku: "MB-003", name: "Сыйлық қорабы", aliases: ["қорап", "короб", "box", "gift"], open: 15, stockIn: 5, adj: -1, reorder: 5, cost: 750, defaultPrice: 2200 },
+          { sku: "MB-004", name: "Кофе дәндері 250г", aliases: ["кофе", "coffee"], open: 30, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 3500 },
+          { sku: "MB-005", name: "Мақта шоппер", aliases: ["шоппер", "сөмке", "tote", "bag"], open: 4, stockIn: 2, adj: 0, reorder: 8, cost: 2100, defaultPrice: 5200 }
+        ],
+        sales: [
+          { date: "2026-11-01", product: "Көп реттік бөтелке", qty: 2, price: 4500, discount: 0, costOverride: null, fee: 90, paid: true, method: "QR Payment" },
+          { date: "2026-11-02", product: "Қолдан жасалған шам", qty: 1, price: 6500, discount: 0, costOverride: 1700, fee: 0, paid: true, method: "Қолма-қол" },
+          { date: "2026-11-03", product: "Сыйлық қорабы", qty: 3, price: 2200, discount: 300, costOverride: null, fee: 60, paid: true, method: "Карта" },
+          { date: "2026-11-04", product: "Кофе дәндері 250г", qty: 2, price: 3500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Аударым" },
+          { date: "2026-11-05", product: "Көп реттік бөтелке", qty: 1, price: 4500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Қолма-қол" },
+          { date: "2026-11-06", product: "Қолдан жасалған шам", qty: 2, price: 6500, discount: 500, costOverride: null, fee: 125, paid: true, method: "QR Payment" },
+          { date: "2026-11-07", product: "Сыйлық қорабы", qty: 2, price: 2200, discount: 0, costOverride: null, fee: 0, paid: false, method: "Карта" },
+          { date: "2026-11-30", product: "Кофе дәндері 250г", qty: 1, price: 3500, discount: 0, costOverride: null, fee: 35, paid: true, method: "QR Payment" }
+        ],
+        returns: [{ date: "2026-11-10", product: "Сыйлық қорабы", qty: 1, amount: 2100, restock: true }],
+        expenses: [
+          { cat: "Жалдау", amount: 5000, paid: true },
+          { cat: "Қаптама", amount: 2500, paid: true },
+          { cat: "Жеткізу", amount: 1200, paid: true },
+          { cat: "Коммуналдық", amount: 4500, paid: true },
+          { cat: "Маркетинг", amount: 3000, paid: false },
+          { cat: "Комиссия", amount: 800, paid: true }
+        ]
+      };
+    }
+    if (lang === "EN") {
+      return {
+        businessName: "Demo Microbusiness",
+        inventory: [
+          { sku: "MB-001", name: "Reusable Water Bottle", aliases: ["bottle", "water", "бутыл"], open: 40, stockIn: 20, adj: -1, reorder: 10, cost: 1500, defaultPrice: 4500 },
+          { sku: "MB-002", name: "Handmade Candle", aliases: ["candle", "свеч", "шам"], open: 25, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 6500 },
+          { sku: "MB-003", name: "Gift Box", aliases: ["box", "gift", "короб", "қорап"], open: 15, stockIn: 5, adj: -1, reorder: 5, cost: 750, defaultPrice: 2200 },
+          { sku: "MB-004", name: "Coffee Beans 250g", aliases: ["coffee", "beans", "кофе"], open: 30, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 3500 },
+          { sku: "MB-005", name: "Canvas Tote Bag", aliases: ["tote", "bag", "шоппер"], open: 4, stockIn: 2, adj: 0, reorder: 8, cost: 2100, defaultPrice: 5200 }
+        ],
+        sales: [
+          { date: "2026-11-01", product: "Reusable Water Bottle", qty: 2, price: 4500, discount: 0, costOverride: null, fee: 90, paid: true, method: "QR Payment" },
+          { date: "2026-11-02", product: "Handmade Candle", qty: 1, price: 6500, discount: 0, costOverride: 1700, fee: 0, paid: true, method: "Cash" },
+          { date: "2026-11-03", product: "Gift Box", qty: 3, price: 2200, discount: 300, costOverride: null, fee: 60, paid: true, method: "Card" },
+          { date: "2026-11-04", product: "Coffee Beans 250g", qty: 2, price: 3500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Transfer" },
+          { date: "2026-11-05", product: "Reusable Water Bottle", qty: 1, price: 4500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Cash" },
+          { date: "2026-11-06", product: "Handmade Candle", qty: 2, price: 6500, discount: 500, costOverride: null, fee: 125, paid: true, method: "QR Payment" },
+          { date: "2026-11-07", product: "Gift Box", qty: 2, price: 2200, discount: 0, costOverride: null, fee: 0, paid: false, method: "Card" },
+          { date: "2026-11-30", product: "Coffee Beans 250g", qty: 1, price: 3500, discount: 0, costOverride: null, fee: 35, paid: true, method: "QR Payment" }
+        ],
+        returns: [{ date: "2026-11-10", product: "Gift Box", qty: 1, amount: 2100, restock: true }],
+        expenses: [
+          { cat: "Rent", amount: 5000, paid: true },
+          { cat: "Supplies", amount: 2500, paid: true },
+          { cat: "Transport", amount: 1200, paid: true },
+          { cat: "Utilities", amount: 4500, paid: true },
+          { cat: "Marketing", amount: 3000, paid: false },
+          { cat: "Payment Fees", amount: 800, paid: true }
+        ]
+      };
+    }
+    return {
+      businessName: "Демо Микробизнес",
+      inventory: [
+        { sku: "MB-001", name: "Многоразовая бутылка", aliases: ["бутыл", "бөтелке", "bottle"], open: 40, stockIn: 20, adj: -1, reorder: 10, cost: 1500, defaultPrice: 4500 },
+        { sku: "MB-002", name: "Свеча ручной работы", aliases: ["свеч", "шам", "candle"], open: 25, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 6500 },
+        { sku: "MB-003", name: "Подарочная коробка", aliases: ["короб", "қорап", "box", "gift"], open: 15, stockIn: 5, adj: -1, reorder: 5, cost: 750, defaultPrice: 2200 },
+        { sku: "MB-004", name: "Кофе в зёрнах 250г", aliases: ["кофе", "coffee"], open: 30, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 3500 },
+        { sku: "MB-005", name: "Шоппер из хлопка", aliases: ["шоппер", "сумк", "tote", "bag"], open: 4, stockIn: 2, adj: 0, reorder: 8, cost: 2100, defaultPrice: 5200 }
+      ],
+      sales: [
+        { date: "2026-11-01", product: "Многоразовая бутылка", qty: 2, price: 4500, discount: 0, costOverride: null, fee: 90, paid: true, method: "QR Payment" },
+        { date: "2026-11-02", product: "Свеча ручной работы", qty: 1, price: 6500, discount: 0, costOverride: 1700, fee: 0, paid: true, method: "Наличные" },
+        { date: "2026-11-03", product: "Подарочная коробка", qty: 3, price: 2200, discount: 300, costOverride: null, fee: 60, paid: true, method: "Карта" },
+        { date: "2026-11-04", product: "Кофе в зёрнах 250г", qty: 2, price: 3500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Перевод" },
+        { date: "2026-11-05", product: "Многоразовая бутылка", qty: 1, price: 4500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Наличные" },
+        { date: "2026-11-06", product: "Свеча ручной работы", qty: 2, price: 6500, discount: 500, costOverride: null, fee: 125, paid: true, method: "QR Payment" },
+        { date: "2026-11-07", product: "Подарочная коробка", qty: 2, price: 2200, discount: 0, costOverride: null, fee: 0, paid: false, method: "Карта" },
+        { date: "2026-11-30", product: "Кофе в зёрнах 250г", qty: 1, price: 3500, discount: 0, costOverride: null, fee: 35, paid: true, method: "QR Payment" }
+      ],
+      returns: [{ date: "2026-11-10", product: "Подарочная коробка", qty: 1, amount: 2100, restock: true }],
+      expenses: [
+        { cat: "Аренда", amount: 5000, paid: true },
+        { cat: "Упаковка", amount: 2500, paid: true },
+        { cat: "Доставка", amount: 1200, paid: true },
+        { cat: "Коммунальные", amount: 4500, paid: true },
+        { cat: "Маркетинг", amount: 3000, paid: false },
+        { cat: "Комиссии", amount: 800, paid: true }
+      ]
+    };
+  }
+
+  let lang = "RU";
+  let heroDemoIdx = 0;
+  let data = null;
+  let apiReady = false;
+  let chatHistory = [];
+  let drawerTab = "tx";
+  const pendingUploads = new Map();
+  let uploadSeq = 1;
+
+  // Supabase Auth & Cloud Sync state
+  let sbClient = null;
+  let authUser = null;
+  let accessToken = null;
+  let authMode = "signin"; // "signin" | "signup"
+  let syncTimer = null;
+  let toastTimer = null;
+
+  function showToast(msg, isWarn = false) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = `toast${isWarn ? " toast-warn" : ""}`;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
+  }
+
+  async function apiFetch(url, options = {}) {
+    const headers = { ...(options.headers || {}) };
+    if (accessToken) {
+      headers["Authorization"] = `Bearer ${accessToken}`;
+    }
+    const res = await fetch(url, { ...options, headers });
+    if (res.status === 429) {
+      let sec = 60;
+      try {
+        const j = await res.clone().json();
+        if (j.retryAfterSec) sec = j.retryAfterSec;
+      } catch (_) {}
+      showToast(COPY[lang].rateLimitMsg(sec), true);
+    } else if (res.status === 413) {
+      showToast(COPY[lang].fileTooBigMsg, true);
+    } else if (res.status === 415) {
+      showToast(COPY[lang].fileTypeMsg, true);
+    }
+    return res;
+  }
+
+  let cloudVersion = null;
+
+  function scheduleCloudSync() {
+    if (!accessToken || !authUser) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(async () => {
+      try {
+        const body = { data, chat_history: chatHistory.slice(-20), lang: lang.toLowerCase() };
+        if (Number.isInteger(cloudVersion) && cloudVersion >= 1) body.version = cloudVersion;
+        const res = await apiFetch("/api/workspace", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        if (res.ok) {
+          const out = await res.json().catch(() => ({}));
+          if (Number.isInteger(out.version)) cloudVersion = out.version;
+          const syncEl = document.querySelector(".auth-banner-sync");
+          if (syncEl) syncEl.textContent = COPY[lang].cloudSynced;
+        } else if (res.status === 409) {
+          showToast(lang === "KZ" ? "Деректер басқа қойындыда жаңартылды. Бетті жаңартыңыз." : lang === "EN" ? "Workspace was updated in another tab. Refresh to sync." : "Данные обновлены в другой вкладке. Обновите страницу.", true);
+        }
+      } catch (_) {}
+    }, 800);
+  }
+
+  function esc(str) {
+    return String(str ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function fmtKzt(v) {
+    const n = Number(v) || 0;
+    const s = Math.abs(Math.round(n)).toLocaleString("en-US");
+    return (n < 0 ? "-" : "") + "₸" + s;
+  }
+
+  function storageKey(l) {
+    return `profit_ai_data_${l}`;
+  }
+
+  function loadData(l) {
+    const raw = localStorage.getItem(storageKey(l));
+    if (raw) {
+      try { return JSON.parse(raw); } catch (_) {}
+    }
+    return defaultData(l);
+  }
+
+  function saveData() {
+    localStorage.setItem(storageKey(lang), JSON.stringify(data));
+    scheduleCloudSync();
+  }
+
+  function computeMetrics() {
+    const invMap = new Map();
+    const products = data.inventory.map((p) => {
+      const rec = { ...p, sold: 0, restocked: 0, rev: 0, cogs: 0, profit: 0, onHand: 0, low: false };
+      invMap.set(p.name, rec);
+      return rec;
+    });
+
+    let grossRev = 0, paidCogs = 0, fees = 0, pendingRev = 0, kaspiRev = 0, paidCount = 0;
+    for (const s of data.sales) {
+      const inv = invMap.get(s.product);
+      const net = s.qty * s.price - (s.discount || 0);
+      const ucost = s.costOverride !== null && s.costOverride !== undefined ? s.costOverride : (inv ? inv.cost : 0);
+      const cogs = s.qty * ucost;
+      if (s.paid) {
+        grossRev += net;
+        paidCogs += cogs;
+        fees += s.fee || 0;
+        paidCount += 1;
+        if (/qr|kaspi/i.test(String(s.method))) kaspiRev += net;
+        if (inv) {
+          inv.sold += s.qty;
+          inv.rev += net;
+          inv.cogs += cogs;
+          inv.profit += (net - cogs - (s.fee || 0));
+        }
+      } else {
+        pendingRev += net;
+      }
+    }
+
+    let refunds = 0, restockedCogs = 0;
+    for (const r of data.returns) {
+      refunds += r.amount || 0;
+      const inv = invMap.get(r.product);
+      if (r.restock && inv) {
+        inv.restocked += r.qty;
+        restockedCogs += r.qty * inv.cost;
+      }
+    }
+
+    let stockVal = 0;
+    const lowStock = [];
+    for (const p of products) {
+      p.onHand = p.open + p.stockIn + p.restocked + (p.adj || 0) - p.sold;
+      p.low = p.onHand <= p.reorder;
+      stockVal += p.onHand * p.cost;
+      if (p.low) lowStock.push(p);
+    }
+
+    let paidExp = 0;
+    const expByCat = {};
+    for (const e of data.expenses) {
+      if (e.paid) {
+        paidExp += e.amount;
+        expByCat[e.cat] = (expByCat[e.cat] || 0) + e.amount;
+      }
+    }
+
+    const netRev = grossRev - refunds;
+    const netCogs = paidCogs - restockedCogs;
+    const grossProfit = netRev - netCogs;
+    const opResult = grossProfit - (paidExp + fees);
+    const grossMarginPct = netRev > 0 ? ((grossProfit / netRev) * 100).toFixed(1) : "0.0";
+    const kaspiSharePct = grossRev > 0 ? ((kaspiRev / grossRev) * 100).toFixed(1) : "0.0";
+
+    const ranked = [...products].sort((a, b) => b.profit - a.profit);
+    return {
+      grossRev, refunds, netRev, netCogs, grossProfit, paidExp, fees, opResult,
+      pendingRev, paidCount, stockVal, lowStock, grossMarginPct, kaspiSharePct,
+      ranked, expByCat, products
+    };
+  }
+
+  // ==================== LANDING RENDER ====================
+  function renderLanding() {
+    const c = COPY[lang];
+    document.documentElement.lang = c.htmlLang;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      if (c[k]) el.textContent = c[k];
+    });
+    document.getElementById("nav-cta").textContent = c.navCta;
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+    });
+
+    // Qwen Hero Omnibox & Quick Pills
+    const omniInput = document.getElementById("hero-omnibox-input");
+    if (omniInput) omniInput.placeholder = c.heroOmniboxPlaceholder;
+    const upLbl = document.getElementById("hero-upload-label");
+    if (upLbl) upLbl.textContent = c.heroUploadLabel;
+
+    const quickPillsEl = document.getElementById("hero-quick-pills");
+    if (quickPillsEl) {
+      quickPillsEl.innerHTML = c.heroDemos.map((d) => `
+        <button type="button" class="hero-pill" data-hero-prompt="${esc(d.q)}">${esc(d.chip)}</button>
+      `).join("");
+    }
+
+    // Qwen Tabbed Showcase headers & tabs
+    const expTitle = document.getElementById("explore-title");
+    if (expTitle) expTitle.textContent = c.exploreTitle;
+    const expSub = document.getElementById("explore-sub");
+    if (expSub) expSub.textContent = c.exploreSub;
+    c.qTabs.forEach((lbl, idx) => {
+      const t = document.getElementById(`qtab-${idx}`);
+      if (t) t.textContent = lbl;
+    });
+
+    // Panel 2: Upload Demo Card
+    const s4Title = document.getElementById("s4-title");
+    if (s4Title) s4Title.textContent = c.s4Title;
+    const s4Text = document.getElementById("s4-text");
+    if (s4Text) s4Text.textContent = c.s4Text;
+    const s4Cta = document.getElementById("s4-cta");
+    if (s4Cta) s4Cta.textContent = c.s4Cta;
+    const s4List = document.getElementById("s4-list");
+    if (s4List) s4List.innerHTML = c.s4Bullets.map((b) => `<li>${CHECK_SVG}<span>${esc(b)}</span></li>`).join("");
+    const s4Demo = document.getElementById("s4-demo");
+    if (s4Demo) {
+      s4Demo.innerHTML = `
+        <div class="upload-demo-file"><span>november_sales_export.csv</span><span class="stage-status">Clean · 24 rows</span></div>
+        <div class="ai-card-metrics" style="margin:0;">
+          <div class="ai-metric"><span>Duplicates Removed</span><strong class="warn">2</strong></div>
+          <div class="ai-metric"><span>Sales Extracted</span><strong class="pos">₸148,500</strong></div>
+          <div class="ai-metric"><span>Payment Fees</span><strong>₸1,410</strong></div>
+        </div>
+        <div class="upload-anomaly">${esc(lang === "KZ" ? "2 қайталанған жол табылып, өшірілді." : lang === "EN" ? "Flagged & removed 2 duplicate rows before merging." : "Найдено и удалено 2 дубля перед добавлением в базу.")}</div>
+      `;
+    }
+
+    // Bento Highlights
+    const bentoEl = document.getElementById("bento-grid");
+    if (bentoEl) {
+      bentoEl.innerHTML = c.bento.map((b) => `
+        <article class="bento-card${b.dark ? " bento-dark" : ""}">
+          <div class="bento-stat">${esc(b.stat)}</div>
+          <div>
+            <h3>${esc(b.title)}</h3>
+            <p>${esc(b.text)}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Pulse strip
+    document.getElementById("pulse-strip").innerHTML = c.pulse.map(([k, v]) => `
+      <div class="pulse-item"><strong>${esc(k)}</strong><span>${esc(v)}</span></div>
+    `).join("");
+
+    // Showcase 1
+    document.getElementById("s1-list").innerHTML = c.s1Bullets.map((b) => `<li>${CHECK_SVG}<span>${esc(b)}</span></li>`).join("");
+    document.getElementById("s1-mock").innerHTML = `
+      <div class="mock-bubble-u">${esc(c.s1MockUser)}</div>
+      <div class="mock-bubble-a">
+        <strong>${esc(c.s1MockAi)}</strong>
+        <div class="mock-kv-grid">
+          ${c.s1MockKvs.map(([k, v]) => `<div class="mock-kv"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("")}
+        </div>
+      </div>
+    `;
+
+    // Showcase 2
+    document.getElementById("s2-chips").innerHTML = c.s2Chips.map((ch) => `<span class="analysis-pill">${esc(ch)}</span>`).join("");
+    document.getElementById("s2-diagnostic").innerHTML = `
+      <h3>${esc(c.s2DiagTitle)}</h3>
+      ${c.s2DiagRows.map(([k, v]) => `<div class="diag-row"><span>${esc(k)}</span><span class="diag-num">${esc(v)}</span></div>`).join("")}
+      <div class="diag-callout">${esc(c.s2DiagCallout)}</div>
+    `;
+    renderSimulator();
+
+    // Showcase 3
+    document.getElementById("s3-points").innerHTML = c.s3Points.map(([t, d]) => `
+      <div class="local-point"><strong>${esc(t)}</strong><span>${esc(d)}</span></div>
+    `).join("");
+    document.getElementById("s3-export").innerHTML = `
+      <h3>${esc(c.s3ExportTitle)}</h3>
+      <p>${esc(c.s3ExportDesc)}</p>
+      <div class="export-list">
+        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_RU.xlsx" download>
+          <span>MicroBiz Tracker v1.1 · Русский</span><span class="export-tag">KZT .xlsx</span>
+        </a>
+        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_KZ.xlsx" download>
+          <span>MicroBiz Tracker v1.1 · Қазақша</span><span class="export-tag">KZT .xlsx</span>
+        </a>
+        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_EN.xlsx" download>
+          <span>MicroBiz Tracker v1.1 · English</span><span class="export-tag">KZT .xlsx</span>
+        </a>
+        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_US_Etsy.xlsx" download>
+          <span>MicroBiz Tracker v1.1 · International</span><span class="export-tag">USD .xlsx</span>
+        </a>
+      </div>
+    `;
+  }
+
+  // ==================== CHAT WORKSPACE RENDER ====================
+  function renderAuthBanner() {
+    const c = COPY[lang];
+    const banner = document.getElementById("auth-banner");
+    const navAuth = document.getElementById("btn-nav-auth");
+    if (navAuth) {
+      navAuth.textContent = authUser ? authUser.email.split("@")[0] : c.signIn;
+    }
+    if (!banner) return;
+    if (authUser) {
+      banner.innerHTML = `
+        <div class="auth-banner-user" title="${esc(authUser.email)}">${esc(authUser.email)}</div>
+        <div class="auth-banner-sync">${esc(c.cloudSynced)}</div>
+        <button type="button" class="btn-subtle" id="btn-sign-out">${esc(c.signOut)}</button>
+      `;
+    } else {
+      banner.innerHTML = `
+        <div class="auth-banner-text">${esc(c.demoBanner)}</div>
+        <button type="button" class="btn-subtle" id="btn-sidebar-auth">${esc(c.signIn)}</button>
+      `;
+    }
+  }
+
+  function renderSidebar() {
+    const c = COPY[lang];
+    const m = computeMetrics();
+    renderAuthBanner();
+    document.getElementById("snap-business-name").textContent = data.businessName;
+    document.getElementById("chat-header-sub").textContent = c.chatHeaderSub;
+    document.getElementById("chat-input").placeholder = c.placeholder;
+
+    document.getElementById("snap-grid").innerHTML = `
+      <div class="snap-tile"><span>${esc(c.snapLabels.rev)}</span><strong>${fmtKzt(m.netRev)}</strong></div>
+      <div class="snap-tile"><span>${esc(c.snapLabels.profit)}</span><strong>${fmtKzt(m.opResult)}</strong></div>
+      <div class="snap-tile"><span>${esc(c.snapLabels.fees)}</span><strong>${fmtKzt(m.fees)}</strong></div>
+      <div class="snap-tile ${m.lowStock.length ? "alert" : ""}"><span>${esc(c.snapLabels.reorders)}</span><strong>${m.lowStock.length}</strong></div>
+    `;
+
+    document.getElementById("quick-actions").innerHTML = c.quickActions.map((qa) => `
+      <button type="button" class="quick-btn" data-analysis="${qa.id}">${esc(qa.label)}</button>
+    `).join("");
+
+    document.getElementById("composer-suggestions").innerHTML = c.composerChips.map((txt) => `
+      <button type="button" class="suggestion-chip" data-suggest="${esc(txt)}">${esc(txt)}</button>
+    `).join("");
+  }
+
+  function renderSimulator() {
+    const c = COPY[lang];
+    const slider = document.getElementById("sim-orders");
+    if (!slider) return;
+    const orders = Number(slider.value || 45);
+    const avgOrder = 7040;
+    const rev = orders * avgOrder;
+    const cogs = Math.round(rev * 0.354);
+    const kaspiFee = Math.round(rev * 0.51 * 0.0095);
+    const fixedExp = 14000;
+    const netProfit = rev - cogs - kaspiFee - fixedExp;
+
+    document.getElementById("sim-label").textContent = c.simLabel;
+    document.getElementById("sim-orders-val").textContent = `${orders} / mo`;
+
+    // Build crisp 6-point SVG area curve scaling with orders
+    const pts = [0.42, 0.54, 0.61, 0.76, 0.88, 1.0].map((f, i) => {
+      const x = Math.round((i / 5) * 320);
+      const scale = Math.min(1, orders / 200);
+      const y = Math.round(70 - (14 + scale * 50) * f);
+      return [x, y];
+    });
+    const lineD = pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`).join(" ");
+    const areaD = `${lineD} L320 74 L0 74 Z`;
+    const last = pts[pts.length - 1];
+
+    document.getElementById("sim-svg-wrap").innerHTML = `
+      <svg viewBox="0 0 320 76" width="100%" height="76" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="simGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaD}" fill="url(#simGrad)"/>
+        <path d="${lineD}" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${last[0]}" cy="${last[1]}" r="4" fill="#2563eb"/>
+      </svg>
+    `;
+
+    document.getElementById("sim-summary").innerHTML = `
+      <div class="sim-stat"><span>${esc(c.simStats[0])}</span><strong>${fmtKzt(rev)}</strong></div>
+      <div class="sim-stat"><span>${esc(c.simStats[1])}</span><strong>${fmtKzt(kaspiFee)}</strong></div>
+      <div class="sim-stat"><span>${esc(c.simStats[2])}</span><strong class="pos">${fmtKzt(netProfit)}</strong></div>
+    `;
+  }
+
+  function appendMsg(role, html) {
+    const box = document.getElementById("chat-messages");
+    const div = document.createElement("div");
+    div.className = `msg msg-${role}`;
+    div.innerHTML = `<div class="msg-bubble">${html}</div>`;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    return div;
+  }
+
+  function appendAiWithThinking(html) {
+    const lbl = lang === "KZ" ? "Талдау жүргізілуде..." : lang === "EN" ? "Analyzing..." : "Анализирую...";
+    const node = appendMsg("ai", `<div class="thinking-line"><span class="thinking-bar" aria-hidden="true"></span><span>${lbl}</span></div>`);
+    setTimeout(() => {
+      node.querySelector(".msg-bubble").innerHTML = html;
+      const box = document.getElementById("chat-messages");
+      box.scrollTop = box.scrollHeight;
+    }, 280);
+  }
+
+  function pushHistory(role, content) {
+    const clean = String(content || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    if (!clean) return;
+    chatHistory.push({ role, content: clean.slice(0, 700) });
+    if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
+    scheduleCloudSync();
+  }
+
+  function resetChatThread() {
+    const c = COPY[lang];
+    const m = computeMetrics();
+    chatHistory = [];
+    document.getElementById("chat-messages").innerHTML = "";
+    appendMsg("ai", c.welcomeHtml(data.businessName, fmtKzt(m.opResult)));
+  }
+
+  // ==================== PERSONALIZED AI ENGINE ====================
+  function runAnalysis(id) {
+    const m = computeMetrics();
+    const top = m.ranked[0];
+    const worst = m.ranked[m.ranked.length - 1];
+    const topExp = Object.entries(m.expByCat).sort((a, b) => b[1] - a[1])[0];
+
+    if (id === "profit") {
+      const title = lang === "KZ" ? "Толық пайда есебі" : lang === "EN" ? "Full Profit Report" : "Полный отчёт по прибыли";
+      const insight = lang === "KZ"
+        ? `Жалпы маржаңыз <strong>${m.grossMarginPct}%</strong> — микробизнес үшін өте жақсы көрсеткіш. Ең ірі шығын бабы: <strong>${esc(topExp?.[0] || "—")} (${fmtKzt(topExp?.[1] || 0)})</strong>.`
+        : lang === "EN"
+        ? `Your gross margin is <strong>${m.grossMarginPct}%</strong>, which is strong for a microbusiness. Your biggest operating expense is <strong>${esc(topExp?.[0] || "—")} (${fmtKzt(topExp?.[1] || 0)})</strong>.`
+        : `Ваша валовая маржа — <strong>${m.grossMarginPct}%</strong>, это сильный показатель для микробизнеса. Крупнейшая статья расходов: <strong>${esc(topExp?.[0] || "—")} (${fmtKzt(topExp?.[1] || 0)})</strong>.`;
+      return `
+        <span class="ai-tag">${title}</span>
+        <div class="ai-card-metrics">
+          <div class="ai-metric"><span>Net Revenue</span><strong>${fmtKzt(m.netRev)}</strong></div>
+          <div class="ai-metric"><span>Net COGS</span><strong>${fmtKzt(m.netCogs)}</strong></div>
+          <div class="ai-metric"><span>Expenses + Fees</span><strong>${fmtKzt(m.paidExp + m.fees)}</strong></div>
+          <div class="ai-metric"><span>Operating Result</span><strong class="pos">${fmtKzt(m.opResult)}</strong></div>
+        </div>
+        <div>${insight}</div>
+      `;
+    }
+
+    if (id === "fees") {
+      const title = lang === "KZ" ? "Төлем комиссиясы және қайтару аудиті" : lang === "EN" ? "Payment Fee & Refund Audit" : "Аудит комиссий и возвратов";
+      const totalLeak = m.fees + m.refunds;
+      const body = lang === "KZ"
+        ? `QR төлемдер жалпы сатылымның <strong>${m.kaspiSharePct}%</strong>-ын құрайды. Тікелей комиссиялар мен қайтаруларға <strong>${fmtKzt(totalLeak)}</strong> кетті. Күтілудегі сатылымдар (<strong>${fmtKzt(m.pendingRev)}</strong>) әлі түсімге түспеген — клиенттерге еске салу жіберіңіз.`
+        : lang === "EN"
+        ? `QR payments account for <strong>${m.kaspiSharePct}%</strong> of your paid sales. Fees plus refunds reduced cash flow by <strong>${fmtKzt(totalLeak)}</strong>. You also have <strong>${fmtKzt(m.pendingRev)}</strong> in Pending sales—follow up to convert them.`
+        : `QR-оплаты составляют <strong>${m.kaspiSharePct}%</strong> от всей выручки. На комиссии и возвраты ушло <strong>${fmtKzt(totalLeak)}</strong>. Плюс у вас зависло <strong>${fmtKzt(m.pendingRev)}</strong> в статусе «В ожидании» — напомните клиентам об оплате.`;
+      return `
+        <span class="ai-tag warn">${title}</span>
+        <div class="ai-card-metrics">
+          <div class="ai-metric"><span>Payment Fees</span><strong>${fmtKzt(m.fees)}</strong></div>
+          <div class="ai-metric"><span>Refunds</span><strong class="warn">${fmtKzt(m.refunds)}</strong></div>
+          <div class="ai-metric"><span>Pending Sales</span><strong>${fmtKzt(m.pendingRev)}</strong></div>
+        </div>
+        <div>${body}</div>
+      `;
+    }
+
+    if (id === "products") {
+      const title = lang === "KZ" ? "Топ және әлсіз тауарлар" : lang === "EN" ? "Top & Weak Products" : "Топ и слабые товары";
+      const maxP = Math.max(1, ...m.ranked.map((p) => Math.max(0, p.profit)));
+      const bars = m.ranked.map((p) => {
+        const pct = Math.max(4, Math.round((Math.max(0, p.profit) / maxP) * 100));
+        return `
+          <div class="ai-bar-row">
+            <span><strong>${esc(p.name)}</strong></span>
+            <div class="ai-bar-track"><div class="ai-bar-fill" style="width:${pct}%"></div></div>
+            <span class="ai-bar-val">${fmtKzt(p.profit)}</span>
+          </div>
+        `;
+      }).join("");
+      return `
+        <span class="ai-tag">${title}</span>
+        <div><strong>#1:</strong> ${esc(top.name)} (${fmtKzt(top.profit)}) · <strong>Lowest:</strong> ${esc(worst.name)} (${fmtKzt(worst.profit)})</div>
+        <div class="ai-bars">${bars}</div>
+      `;
+    }
+
+    if (id === "restock") {
+      const title = lang === "KZ" ? "Қойма радары" : lang === "EN" ? "Inventory Restock Radar" : "Радар дозакупа склада";
+      if (!m.lowStock.length) {
+        return `<span class="ai-tag">${title}</span><div>All items are above their reorder threshold. Total stock value: <strong>${fmtKzt(m.stockVal)}</strong>.</div>`;
+      }
+      const list = m.lowStock.map((p) => `<li><strong>${esc(p.name)}</strong> — ${p.onHand} left (reorder level: ${p.reorder}). Suggested restock: <strong>+${Math.max(10, p.reorder * 2 - p.onHand)}</strong> units.</li>`).join("");
+      return `
+        <span class="ai-tag warn">${title}</span>
+        <div class="ai-card-metrics">
+          <div class="ai-metric"><span>Low Stock Alerts</span><strong class="warn">${m.lowStock.length}</strong></div>
+          <div class="ai-metric"><span>Total Stock Value</span><strong>${fmtKzt(m.stockVal)}</strong></div>
+        </div>
+        <ul class="ai-list">${list}</ul>
+      `;
+    }
+
+    // Default: Weekly action plan ("advice")
+    const title = lang === "KZ" ? "Осы аптаға арналған 3 қадам" : lang === "EN" ? "3-Step Weekly Action Plan" : "План действий на эту неделю";
+    return `
+      <span class="ai-tag">${title}</span>
+      <ul class="ai-list">
+        <li><strong>Push your #1 margin winner:</strong> ${esc(top.name)} generated <strong>${fmtKzt(top.profit)}</strong> net profit. Feature it in 2 Reels/Stories this week.</li>
+        <li><strong>Collect pending revenue:</strong> Follow up on <strong>${fmtKzt(m.pendingRev)}</strong> in pending orders to immediately boost cash flow.</li>
+        <li><strong>Prevent stockouts:</strong> ${m.lowStock.length ? `Reorder <strong>${esc(m.lowStock[0].name)}</strong> (${m.lowStock[0].onHand} units remaining).` : "Your inventory levels are healthy across all SKUs."}</li>
+      </ul>
+    `;
+  }
+
+  function applyAiActions(actions) {
+    if (!Array.isArray(actions) || !actions.length) return false;
+    let changed = false;
+    for (const act of actions) {
+      if (act.type === "sale" && (act.qty > 0 || act.price > 0)) {
+        const prod = data.inventory.find((p) => p.name.toLowerCase() === String(act.product || "").toLowerCase()) || data.inventory[0];
+        const qty = Number(act.qty) || 1;
+        const price = Number(act.price) || (prod ? prod.defaultPrice || prod.cost * 2 : 0);
+        const discount = Number(act.discount) || 0;
+        const method = act.method || "QR Payment";
+        const net = qty * price - discount;
+        const fee = act.fee !== undefined ? Number(act.fee) : (String(method).toLowerCase().includes("kaspi") ? Math.round(net * 0.0095) : 0);
+        data.sales.push({
+          date: act.date || new Date().toISOString().slice(0, 10),
+          product: prod ? prod.name : String(act.product || "Item"),
+          qty, price, discount, costOverride: null, fee, paid: true, method
+        });
+        changed = true;
+      } else if (act.type === "update_last_sale" && data.sales.length) {
+        const last = data.sales[data.sales.length - 1];
+        if (act.price !== undefined) last.price = Number(act.price);
+        if (act.qty !== undefined) last.qty = Number(act.qty);
+        if (act.discount !== undefined) last.discount = Number(act.discount);
+        if (act.fee !== undefined) last.fee = Number(act.fee);
+        if (act.method) last.method = act.method;
+        changed = true;
+      } else if (act.type === "expense" && act.amount > 0) {
+        data.expenses.push({ date: act.date || new Date().toISOString().slice(0, 10), cat: act.cat || "Other", amount: Number(act.amount), paid: true });
+        changed = true;
+      } else if (act.type === "update_last_expense" && data.expenses.length) {
+        const last = data.expenses[data.expenses.length - 1];
+        if (act.amount !== undefined) last.amount = Number(act.amount);
+        if (act.cat) last.cat = act.cat;
+        changed = true;
+      } else if (act.type === "return" && act.amount >= 0) {
+        const prod = data.inventory.find((p) => p.name.toLowerCase() === String(act.product || "").toLowerCase()) || data.inventory[0];
+        data.returns.push({
+          date: act.date || new Date().toISOString().slice(0, 10),
+          product: prod ? prod.name : String(act.product || "Item"),
+          qty: Number(act.qty) || 1,
+          amount: Number(act.amount),
+          restock: act.restock !== false
+        });
+        changed = true;
+      }
+    }
+    if (changed) {
+      saveData();
+      renderSidebar();
+      if (!document.getElementById("data-drawer").hidden) renderDrawer();
+    }
+    return changed;
+  }
+
+  async function handleUserMessage(rawText) {
+    const text = rawText.trim();
+    if (!text) return;
+    appendMsg("user", esc(text));
+    const priorHistory = chatHistory.slice(-10);
+    pushHistory("user", text);
+
+    // Try live Merux AI backend first when connected
+    if (apiReady) {
+      const lbl = lang === "KZ" ? "Талдау жүргізілуде..." : lang === "EN" ? "Analyzing..." : "Анализирую...";
+      const node = appendMsg("ai", `<div class="thinking-line"><span class="thinking-bar" aria-hidden="true"></span><span>${lbl}</span></div>`);
+      try {
+        const res = await apiFetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, lang, data, metrics: computeMetrics(), history: priorHistory })
+        });
+        if (res.status === 429) {
+          node.remove();
+          return;
+        }
+        const payload = await res.json();
+        if (payload.mode === "live") {
+          const updated = applyAiActions(payload.actions);
+          const updatedTxt = lang === "KZ" ? "Деректер жаңартылды" : lang === "EN" ? "Data Updated" : "Данные обновлены";
+          const tagText = updated ? `Merux · ${updatedTxt}` : "Merux";
+          const hlHtml = Array.isArray(payload.highlights) && payload.highlights.length
+            ? `<div class="ai-card-metrics">${payload.highlights.slice(0, 4).map((h) => `
+                <div class="ai-metric"><span>${esc(h.label)}</span><strong class="${h.tone === "pos" ? "pos" : h.tone === "warn" ? "warn" : ""}">${esc(h.value)}</strong></div>
+              `).join("")}</div>`
+            : "";
+          const replyHtml = esc(payload.reply || "").replace(/\n/g, "<br/>");
+          node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag">${esc(tagText)}</span>${hlHtml}<div>${replyHtml}</div>`;
+          pushHistory("assistant", payload.reply || "");
+          const box = document.getElementById("chat-messages");
+          box.scrollTop = box.scrollHeight;
+          return;
+        }
+        if (payload.mode === "error") {
+          node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(payload.error)}</div>`;
+          return;
+        }
+        node.remove();
+      } catch (_) {
+        node.remove();
+      }
+    }
+
+    const lower = text.toLowerCase();
+
+    // 1. Detect natural-language SALE logging
+    const isSale = /(продал|продаж|саттым|сатылым|sold|sale)/i.test(lower);
+    const isExpense = /(расход|потратил|купил рекламу|шығын|жұмсадым|spent|expense|paid for)/i.test(lower);
+    const isReturn = /(возврат|вернул|қайтару|қайтарды|return|refund)/i.test(lower);
+    const nums = (text.match(/\d+(?:[.,]\d+)?/g) || []).map((n) => Number(n.replace(",", ".")));
+
+    if (isSale && nums.length >= 1) {
+      const matchedProd = data.inventory.find((p) =>
+        p.name.toLowerCase().includes(lower) || p.aliases.some((a) => lower.includes(a))
+      ) || data.inventory[1] || data.inventory[0];
+
+      let qty = 1, price = matchedProd.defaultPrice || matchedProd.cost * 2, discount = 0;
+      if (nums.length >= 2) {
+        qty = nums[0] < 100 ? nums[0] : 1;
+        price = nums[0] < 100 ? nums[1] : nums[0];
+        if (nums.length >= 3 && /(скид|жеңіл|disc)/i.test(lower)) discount = nums[2];
+      } else if (nums[0] < 100) {
+        qty = nums[0];
+      } else {
+        price = nums[0];
+      }
+
+      const isKaspi = /kaspi|каспи|qr/i.test(lower);
+      const net = qty * price - discount;
+      const fee = isKaspi ? Math.round(net * 0.0095) : 0;
+      const method = isKaspi ? "QR Payment" : (lang === "EN" ? "Cash" : lang === "KZ" ? "Қолма-қол" : "Наличные");
+
+      data.sales.push({
+        date: "2026-11-28",
+        product: matchedProd.name,
+        qty, price, discount, costOverride: null, fee, paid: true, method
+      });
+      saveData();
+      renderSidebar();
+
+      const dealProfit = net - qty * matchedProd.cost - fee;
+      const tag = lang === "KZ" ? "Сатылым тіркелді" : lang === "EN" ? "Sale Logged" : "Продажа записана";
+      appendMsg("ai", `
+        <span class="ai-tag">${tag}</span>
+        <div><strong>${esc(matchedProd.name)}</strong> × ${qty} (${esc(method)})</div>
+        <div class="ai-card-metrics">
+          <div class="ai-metric"><span>Net Sale</span><strong>${fmtKzt(net)}</strong></div>
+          <div class="ai-metric"><span>Fee</span><strong>${fmtKzt(fee)}</strong></div>
+          <div class="ai-metric"><span>Deal Profit</span><strong class="pos">+${fmtKzt(dealProfit)}</strong></div>
+        </div>
+        <div>Your live sidebar snapshot and inventory have been updated automatically.</div>
+      `);
+      return;
+    }
+
+    // 2. Detect natural-language EXPENSE logging
+    if (isExpense && nums.length >= 1) {
+      const amount = Math.max(...nums);
+      const cat = /реклам|таргет|ads|market|жарнама/i.test(lower)
+        ? (lang === "EN" ? "Marketing" : "Маркетинг")
+        : /достав|курьер|жеткіз|deliver/i.test(lower)
+        ? (lang === "EN" ? "Transport" : lang === "KZ" ? "Жеткізу" : "Доставка")
+        : (lang === "EN" ? "Other" : lang === "KZ" ? "Басқа" : "Прочее");
+
+      data.expenses.push({ cat, amount, paid: true });
+      saveData();
+      renderSidebar();
+      const m = computeMetrics();
+      const tag = lang === "KZ" ? "Шығын тіркелді" : lang === "EN" ? "Expense Logged" : "Расход записан";
+      appendMsg("ai", `
+        <span class="ai-tag warn">${tag}</span>
+        <div>Added <strong>${fmtKzt(amount)}</strong> under <strong>${esc(cat)}</strong>.</div>
+        <div class="ai-card-metrics">
+          <div class="ai-metric"><span>New Operating Result</span><strong>${fmtKzt(m.opResult)}</strong></div>
+          <div class="ai-metric"><span>Total Paid Expenses</span><strong>${fmtKzt(m.paidExp)}</strong></div>
+        </div>
+      `);
+      return;
+    }
+
+    // 3. Detect natural-language RETURN logging
+    if (isReturn && nums.length >= 1) {
+      const matchedProd = data.inventory.find((p) =>
+        p.aliases.some((a) => lower.includes(a))
+      ) || data.inventory[2] || data.inventory[0];
+      const qty = nums.length >= 2 && nums[0] < 50 ? nums[0] : 1;
+      const amount = nums.length >= 2 ? nums[1] : (nums[0] >= 50 ? nums[0] : matchedProd.defaultPrice);
+
+      data.returns.push({ date: "2026-11-28", product: matchedProd.name, qty, amount, restock: true });
+      saveData();
+      renderSidebar();
+      const m = computeMetrics();
+      const tag = lang === "KZ" ? "Қайтару тіркелді" : lang === "EN" ? "Return Logged" : "Возврат оформлен";
+      appendMsg("ai", `
+        <span class="ai-tag warn">${tag}</span>
+        <div>Refunded <strong>${fmtKzt(amount)}</strong> for <strong>${esc(matchedProd.name)}</strong> (×${qty}) and restocked inventory automatically.</div>
+        <div class="ai-card-metrics">
+          <div class="ai-metric"><span>Net Revenue</span><strong>${fmtKzt(m.netRev)}</strong></div>
+          <div class="ai-metric"><span>Operating Result</span><strong>${fmtKzt(m.opResult)}</strong></div>
+        </div>
+      `);
+      return;
+    }
+
+    // 4. Route analytical questions
+    if (/kaspi|каспи|комисс|fee|возврат|refund|теряю|жоғалт|losing/i.test(lower)) {
+      appendAiWithThinking(runAnalysis("fees"));
+    } else if (/склад|дозакуп|остат|қойма|тапсырыс|restock|inventory|low/i.test(lower)) {
+      appendAiWithThinking(runAnalysis("restock"));
+    } else if (/топ|лучш|слаб|товар|тауар|best|worst|product/i.test(lower)) {
+      appendAiWithThinking(runAnalysis("products"));
+    } else if (/совет|план|улучш|кеңес|fix|week|advice/i.test(lower)) {
+      appendAiWithThinking(runAnalysis("advice"));
+    } else {
+      appendAiWithThinking(runAnalysis("profit"));
+    }
+  }
+
+  // ==================== VIEW SWITCHING & EVENTS ====================
+  function openChat(autoAction) {
+    document.getElementById("view-landing").hidden = true;
+    document.getElementById("view-chat").hidden = false;
+    renderSidebar();
+    if (!document.getElementById("chat-messages").children.length) {
+      resetChatThread();
+    }
+    if (autoAction === "profit") {
+      appendMsg("ai", runAnalysis("profit"));
+    } else if (autoAction === "log") {
+      document.getElementById("chat-input").value = COPY[lang].composerChips[0];
+      document.getElementById("chat-input").focus();
+    }
+    window.scrollTo({ top: 0 });
+  }
+
+  function openLanding() {
+    document.getElementById("view-chat").hidden = true;
+    document.getElementById("view-landing").hidden = false;
+    document.getElementById("chat-sidebar").classList.remove("open");
+    renderLanding();
+    window.scrollTo({ top: 0 });
+  }
+
+  function switchLanguage(newLang) {
+    lang = newLang;
+    data = loadData(lang);
+    renderLanding();
+    renderSidebar();
+    if (!document.getElementById("view-chat").hidden) {
+      resetChatThread();
+    }
+  }
+
+  // ==================== LIVE EXPORT (.XLSX) ====================
+  async function exportLiveWorkbook() {
+    const btn = document.getElementById("btn-export-live");
+    if (btn) btn.disabled = true;
+    try {
+      const res = await apiFetch("/api/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang, data, metrics: computeMetrics() })
+      });
+      if (res.status === 429) return;
+      if (!res.ok) throw new Error("Export failed");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `merux_live_export_${lang}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (_) {
+      appendMsg("ai", `<span class="ai-tag warn">Merux</span><div>Could not generate .xlsx export. Please try again.</div>`);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  // ==================== MULTIMODAL FILE UPLOAD ====================
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        const comma = res.indexOf(",");
+        resolve(comma !== -1 ? res.slice(comma + 1) : res);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFileUpload(file) {
+    if (!file) return;
+    const c = COPY[lang];
+    appendMsg("user", `${esc(file.name)} (${Math.max(1, Math.round(file.size / 1024))} KB)`);
+    const lbl = lang === "KZ" ? "Файл өңделуде..." : lang === "EN" ? "Analyzing file..." : "Анализирую файл...";
+    const node = appendMsg("ai", `<div class="thinking-line"><span class="thinking-bar" aria-hidden="true"></span><span>${lbl}</span></div>`);
+
+    try {
+      const fd = new FormData();
+      fd.append("lang", lang);
+      fd.append("data", JSON.stringify(data));
+      fd.append("file", file, file.name);
+      const res = await apiFetch("/api/upload", {
+        method: "POST",
+        body: fd
+      });
+      if (res.status === 429 || res.status === 413 || res.status === 415) {
+        node.remove();
+        return;
+      }
+      const payload = await res.json();
+      if (!res.ok || payload.error) {
+        node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(payload.error || "Upload failed")}</div>`;
+        return;
+      }
+
+      const actions = Array.isArray(payload.extracted_actions) ? payload.extracted_actions : [];
+      const uid = `up-${uploadSeq++}`;
+      if (actions.length) pendingUploads.set(uid, actions);
+
+      const hlHtml = Array.isArray(payload.highlights) && payload.highlights.length
+        ? `<div class="ai-card-metrics">${payload.highlights.slice(0, 4).map((h) => `
+            <div class="ai-metric"><span>${esc(h.label)}</span><strong class="${h.tone === "pos" ? "pos" : h.tone === "warn" ? "warn" : ""}">${esc(h.value)}</strong></div>
+          `).join("")}</div>`
+        : "";
+
+      const listHtml = actions.length
+        ? `<ul class="upload-actions-list">${actions.slice(0, 8).map((a) => {
+            const desc = a.type === "sale"
+              ? `${a.product || "Sale"} × ${a.qty || 1} (${a.method || "QR Payment"})`
+              : a.type === "expense"
+              ? `${a.cat || "Expense"}`
+              : `Return: ${a.product || "Item"} × ${a.qty || 1}`;
+            const amt = a.type === "sale" ? (Number(a.qty || 1) * Number(a.price || 0) - Number(a.discount || 0)) : Number(a.amount || 0);
+            return `<li><span><strong>${esc(a.type.toUpperCase())}</strong> · ${esc(desc)}</span><strong class="ai-bar-val">${fmtKzt(amt)}</strong></li>`;
+          }).join("")}${actions.length > 8 ? `<li><span>+${actions.length - 8} more items...</span><span></span></li>` : ""}</ul>`
+        : "";
+
+      const anomHtml = Array.isArray(payload.anomalies) && payload.anomalies.length
+        ? payload.anomalies.map((an) => `<div class="upload-anomaly">${esc(an)}</div>`).join("")
+        : "";
+
+      const applyHtml = actions.length
+        ? `<button type="button" class="btn-apply-upload" data-apply-upload="${uid}">${esc(c.applyBtn)} (${actions.length})</button>`
+        : "";
+
+      node.querySelector(".msg-bubble").innerHTML = `
+        <span class="ai-tag">Merux · ${esc(file.name)}</span>
+        ${hlHtml}
+        <div>${esc(payload.summary || "").replace(/\n/g, "<br/>")}</div>
+        ${listHtml}
+        ${anomHtml}
+        ${applyHtml}
+      `;
+      pushHistory("assistant", `Analyzed uploaded file ${file.name}: ${payload.summary || ""}`);
+      const box = document.getElementById("chat-messages");
+      box.scrollTop = box.scrollHeight;
+    } catch (_) {
+      node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>Could not process the uploaded file.</div>`;
+    }
+  }
+
+  // ==================== TRANSACTIONS & CATALOG DRAWER ====================
+  function openDrawer(tab = drawerTab) {
+    drawerTab = tab;
+    document.getElementById("drawer-backdrop").hidden = false;
+    document.getElementById("data-drawer").hidden = false;
+    renderDrawer();
+  }
+
+  function closeDrawer() {
+    document.getElementById("drawer-backdrop").hidden = true;
+    document.getElementById("data-drawer").hidden = true;
+  }
+
+  function renderDrawer() {
+    document.querySelectorAll("[data-drawer-tab]").forEach((btn) => {
+      btn.setAttribute("aria-selected", String(btn.dataset.drawerTab === drawerTab));
+    });
+    const body = document.getElementById("drawer-body");
+
+    if (drawerTab === "tx") {
+      const salesTitle = lang === "KZ" ? "Сатылымдар" : lang === "EN" ? "Sales" : "Продажи";
+      const expTitle = lang === "KZ" ? "Шығындар" : lang === "EN" ? "Expenses" : "Расходы";
+      const retTitle = lang === "KZ" ? "Қайтарулар" : lang === "EN" ? "Returns" : "Возвраты";
+
+      const salesHtml = data.sales.map((s, i) => `
+        <div class="drawer-row">
+          <div class="drawer-row-top">
+            <span>${esc(s.product)} <span class="hint">· ${esc(s.date || "")}</span></span>
+            <button type="button" class="drawer-del" data-d-del="sale" data-idx="${i}" aria-label="Delete">✕</button>
+          </div>
+          <div class="drawer-row-fields">
+            <label class="drawer-field">Qty <input class="drawer-input" type="number" step="any" min="0.01" value="${s.qty}" data-d-edit="sale-qty" data-idx="${i}" /></label>
+            <label class="drawer-field">Price <input class="drawer-input" type="number" step="any" min="0" value="${s.price}" data-d-edit="sale-price" data-idx="${i}" /></label>
+            <label class="drawer-field">Fee <input class="drawer-input" type="number" step="any" min="0" value="${s.fee || 0}" data-d-edit="sale-fee" data-idx="${i}" /></label>
+            <label class="drawer-field"><input type="checkbox" ${s.paid ? "checked" : ""} data-d-edit="sale-paid" data-idx="${i}" /> Paid</label>
+          </div>
+        </div>
+      `).join("");
+
+      const expHtml = data.expenses.map((e, i) => `
+        <div class="drawer-row">
+          <div class="drawer-row-top">
+            <input class="drawer-input drawer-input-text" type="text" value="${esc(e.cat)}" data-d-edit="exp-cat" data-idx="${i}" />
+            <button type="button" class="drawer-del" data-d-del="exp" data-idx="${i}" aria-label="Delete">✕</button>
+          </div>
+          <div class="drawer-row-fields">
+            <label class="drawer-field">Amount <input class="drawer-input" type="number" step="any" min="0" value="${e.amount}" data-d-edit="exp-amt" data-idx="${i}" /></label>
+            <label class="drawer-field"><input type="checkbox" ${e.paid ? "checked" : ""} data-d-edit="exp-paid" data-idx="${i}" /> Paid</label>
+          </div>
+        </div>
+      `).join("");
+
+      const retHtml = data.returns.map((r, i) => `
+        <div class="drawer-row">
+          <div class="drawer-row-top">
+            <span>${esc(r.product)} <span class="hint">· ×${r.qty}</span></span>
+            <button type="button" class="drawer-del" data-d-del="ret" data-idx="${i}" aria-label="Delete">✕</button>
+          </div>
+          <div class="drawer-row-fields">
+            <label class="drawer-field">Refund <input class="drawer-input" type="number" step="any" min="0" value="${r.amount}" data-d-edit="ret-amt" data-idx="${i}" /></label>
+            <label class="drawer-field"><input type="checkbox" ${r.restock ? "checked" : ""} data-d-edit="ret-restock" data-idx="${i}" /> Restock</label>
+          </div>
+        </div>
+      `).join("");
+
+      body.innerHTML = `
+        <div><div class="drawer-group-title">${salesTitle} (${data.sales.length})</div><div class="drawer-list">${salesHtml || "<div class='hint'>—</div>"}</div></div>
+        <div><div class="drawer-group-title">${expTitle} (${data.expenses.length})</div><div class="drawer-list">${expHtml || "<div class='hint'>—</div>"}</div></div>
+        <div><div class="drawer-group-title">${retTitle} (${data.returns.length})</div><div class="drawer-list">${retHtml || "<div class='hint'>—</div>"}</div></div>
+      `;
+    } else {
+      const m = computeMetrics();
+      const catHtml = m.products.map((p, i) => `
+        <div class="drawer-row">
+          <div class="drawer-row-top">
+            <span>${esc(p.name)} <span class="hint">(${esc(p.sku)} · On hand: ${p.onHand})</span></span>
+            <button type="button" class="drawer-del" data-d-del="inv" data-idx="${i}" aria-label="Delete">✕</button>
+          </div>
+          <div class="drawer-row-fields">
+            <label class="drawer-field">Cost <input class="drawer-input" type="number" step="any" min="0" value="${p.cost}" data-d-edit="inv-cost" data-idx="${i}" /></label>
+            <label class="drawer-field">Stock In <input class="drawer-input" type="number" step="any" min="0" value="${p.stockIn}" data-d-edit="inv-in" data-idx="${i}" /></label>
+            <label class="drawer-field">Reorder <input class="drawer-input" type="number" step="any" min="0" value="${p.reorder}" data-d-edit="inv-reord" data-idx="${i}" /></label>
+          </div>
+        </div>
+      `).join("");
+
+      body.innerHTML = `
+        <div>
+          <div class="drawer-group-title">+ Add Product</div>
+          <form id="drawer-add-prod" class="drawer-add-form">
+            <input id="dp-name" type="text" placeholder="Product name" required />
+            <input id="dp-cost" type="number" step="any" min="0" placeholder="Cost ₸" required />
+            <input id="dp-open" type="number" step="any" min="0" placeholder="Stock" value="10" required />
+            <button type="submit" class="btn-subtle">+</button>
+          </form>
+          <div class="drawer-list">${catHtml}</div>
+        </div>
+      `;
+    }
+  }
+
+  // ==================== SUPABASE AUTH & CLOUD WORKSPACE ====================
+  function openAuthModal(mode = "signin") {
+    authMode = mode;
+    updateAuthModalText();
+    document.getElementById("auth-error").hidden = true;
+    document.getElementById("auth-backdrop").hidden = false;
+    document.getElementById("auth-modal").hidden = false;
+    document.getElementById("auth-email").focus();
+  }
+
+  function closeAuthModal() {
+    document.getElementById("auth-backdrop").hidden = true;
+    document.getElementById("auth-modal").hidden = true;
+  }
+
+  function updateAuthModalText() {
+    const c = COPY[lang];
+    const isUp = authMode === "signup";
+    document.getElementById("auth-modal-title").textContent = isUp ? c.authSignUpTitle : c.authSignInTitle;
+    document.getElementById("auth-modal-sub").textContent = c.authSub;
+    document.getElementById("btn-auth-submit").textContent = isUp ? c.signUp : c.signIn;
+    document.getElementById("auth-switch-prompt").textContent = isUp ? c.authHaveAccount : c.authNoAccount;
+    document.getElementById("btn-auth-mode-toggle").textContent = isUp ? c.signIn : c.signUp;
+  }
+
+  async function hydrateFromCloud() {
+    if (!accessToken || !authUser) return;
+    try {
+      const res = await apiFetch("/api/workspace");
+      if (!res.ok) return;
+      const payload = await res.json();
+      const ws = payload.workspace;
+      cloudVersion = Number.isInteger(ws?.version) ? ws.version : null;
+      if (ws && ws.data && Array.isArray(ws.data.inventory) && ws.data.inventory.length > 0) {
+        if (ws.lang && ["RU", "KZ", "EN"].includes(ws.lang.toUpperCase())) {
+          lang = ws.lang.toUpperCase();
+        }
+        data = ws.data;
+        chatHistory = Array.isArray(ws.chat_history) ? ws.chat_history.slice(-20) : [];
+        localStorage.setItem(storageKey(lang), JSON.stringify(data));
+        renderLanding();
+        renderSidebar();
+        showToast(COPY[lang].cloudSynced);
+      } else {
+        // Cloud workspace is empty — offer to migrate current local data or start clean
+        const c = COPY[lang];
+        if (!document.getElementById("view-chat").hidden) {
+          appendMsg("ai", `
+            <span class="ai-tag">Merux · Cloud</span>
+            <div>${esc(c.migratePrompt)}</div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+              <button type="button" class="btn-apply-upload" style="margin-top:0;" data-cloud-migrate="yes">${esc(c.migrateYes)}</button>
+              <button type="button" class="btn-subtle" data-cloud-migrate="clean">${esc(c.migrateClean)}</button>
+            </div>
+          `);
+        } else {
+          scheduleCloudSync();
+        }
+      }
+    } catch (_) {}
+  }
+
+  async function initAuth() {
+    try {
+      const res = await fetch("/api/config");
+      if (!res.ok) return;
+      const cfg = await res.json();
+      if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase?.createClient) return;
+
+      sbClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+      const { data: sessData } = await sbClient.auth.getSession();
+      if (sessData?.session) {
+        authUser = sessData.session.user;
+        accessToken = sessData.session.access_token;
+        renderAuthBanner();
+        await hydrateFromCloud();
+      }
+
+      sbClient.auth.onAuthStateChange(async (_event, session) => {
+        authUser = session?.user || null;
+        accessToken = session?.access_token || null;
+        renderAuthBanner();
+        if (authUser && accessToken) {
+          await hydrateFromCloud();
+        }
+      });
+    } catch (_) {}
+  }
+
+  async function checkApiStatus() {
+    try {
+      const res = await fetch("/api/status");
+      if (res.ok) {
+        const st = await res.json();
+        apiReady = Boolean(st.ready);
+        const sub = document.getElementById("chat-header-sub");
+        if (!apiReady && sub) {
+          const offlineNote = lang === "KZ"
+            ? "Офлайн-режим (жергілікті есептеу)"
+            : lang === "EN"
+            ? "Offline mode (local engine active)"
+            : "Офлайн-режим (работает локальный движок)";
+          sub.textContent = offlineNote;
+        }
+      }
+    } catch (_) {}
+  }
+
+  function init() {
+    data = loadData(lang);
+    renderLanding();
+    renderAuthBanner();
+    checkApiStatus();
+    initAuth();
+
+    document.addEventListener("click", async (e) => {
+      const openBtn = e.target.closest("[data-open-chat]");
+      if (openBtn) {
+        openChat(openBtn.dataset.openChat || null);
+        return;
+      }
+
+      const langBtn = e.target.closest(".lang-btn");
+      if (langBtn) {
+        switchLanguage(langBtn.dataset.lang);
+        return;
+      }
+
+      const heroPromptBtn = e.target.closest("[data-hero-prompt]");
+      if (heroPromptBtn) {
+        const promptText = heroPromptBtn.dataset.heroPrompt;
+        openChat(null);
+        handleUserMessage(promptText);
+        return;
+      }
+
+      const qTabBtn = e.target.closest("[data-qtab]");
+      if (qTabBtn) {
+        const targetIdx = qTabBtn.dataset.qtab;
+        document.querySelectorAll("[data-qtab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.qtab === targetIdx)));
+        document.querySelectorAll("[data-qpanel]").forEach((p) => { p.hidden = p.dataset.qpanel !== targetIdx; });
+        return;
+      }
+
+      const qaBtn = e.target.closest("[data-analysis]");
+      if (qaBtn) {
+        const qa = COPY[lang].quickActions.find((x) => x.id === qaBtn.dataset.analysis);
+        appendMsg("user", esc(qa ? qa.label : qaBtn.dataset.analysis));
+        appendAiWithThinking(runAnalysis(qaBtn.dataset.analysis));
+        document.getElementById("chat-sidebar").classList.remove("open");
+        return;
+      }
+
+      const sugBtn = e.target.closest("[data-suggest]");
+      if (sugBtn) {
+        handleUserMessage(sugBtn.dataset.suggest);
+        return;
+      }
+
+      const applyBtn = e.target.closest("[data-apply-upload]");
+      if (applyBtn) {
+        const uid = applyBtn.dataset.applyUpload;
+        const acts = pendingUploads.get(uid);
+        if (acts) {
+          applyAiActions(acts);
+          pendingUploads.delete(uid);
+          applyBtn.disabled = true;
+          applyBtn.textContent = COPY[lang].appliedBtn;
+        }
+        return;
+      }
+
+      const dTab = e.target.closest("[data-drawer-tab]");
+      if (dTab) {
+        drawerTab = dTab.dataset.drawerTab;
+        renderDrawer();
+        return;
+      }
+
+      const dDel = e.target.closest("[data-d-del]");
+      if (dDel) {
+        const kind = dDel.dataset.dDel;
+        const idx = Number(dDel.dataset.idx);
+        if (kind === "sale") data.sales.splice(idx, 1);
+        else if (kind === "exp") data.expenses.splice(idx, 1);
+        else if (kind === "ret") data.returns.splice(idx, 1);
+        else if (kind === "inv") data.inventory.splice(idx, 1);
+        saveData();
+        renderSidebar();
+        renderDrawer();
+        return;
+      }
+
+      if (e.target.closest("#btn-sidebar-auth") || e.target.closest("#btn-nav-auth")) {
+        if (authUser) {
+          openChat(null);
+        } else {
+          openAuthModal("signin");
+        }
+        return;
+      }
+
+      if (e.target.closest("#btn-sign-out")) {
+        if (sbClient) await sbClient.auth.signOut();
+        authUser = null;
+        accessToken = null;
+        renderAuthBanner();
+        showToast(COPY[lang].signOut);
+        return;
+      }
+
+      const migBtn = e.target.closest("[data-cloud-migrate]");
+      if (migBtn) {
+        const choice = migBtn.dataset.cloudMigrate;
+        if (choice === "clean") {
+          data = { businessName: data.businessName, inventory: [], sales: [], returns: [], expenses: [] };
+          chatHistory = [];
+        }
+        saveData();
+        renderSidebar();
+        showToast(COPY[lang].cloudSynced);
+        migBtn.closest("div").remove();
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      const edit = e.target.dataset.dEdit;
+      if (!edit) return;
+      const idx = Number(e.target.dataset.idx);
+      if (edit === "sale-qty") data.sales[idx].qty = Math.max(0.01, Number(e.target.value || 1));
+      else if (edit === "sale-price") data.sales[idx].price = Math.max(0, Number(e.target.value || 0));
+      else if (edit === "sale-fee") data.sales[idx].fee = Math.max(0, Number(e.target.value || 0));
+      else if (edit === "sale-paid") data.sales[idx].paid = Boolean(e.target.checked);
+      else if (edit === "exp-cat") data.expenses[idx].cat = e.target.value.trim() || "Other";
+      else if (edit === "exp-amt") data.expenses[idx].amount = Math.max(0, Number(e.target.value || 0));
+      else if (edit === "exp-paid") data.expenses[idx].paid = Boolean(e.target.checked);
+      else if (edit === "ret-amt") data.returns[idx].amount = Math.max(0, Number(e.target.value || 0));
+      else if (edit === "ret-restock") data.returns[idx].restock = Boolean(e.target.checked);
+      else if (edit === "inv-cost") data.inventory[idx].cost = Math.max(0, Number(e.target.value || 0));
+      else if (edit === "inv-in") data.inventory[idx].stockIn = Math.max(0, Number(e.target.value || 0));
+      else if (edit === "inv-reord") data.inventory[idx].reorder = Math.max(0, Number(e.target.value || 0));
+      saveData();
+      renderSidebar();
+      if (edit.startsWith("inv-")) renderDrawer();
+    });
+
+    document.addEventListener("submit", (e) => {
+      if (e.target.id === "drawer-add-prod") {
+        e.preventDefault();
+        const name = document.getElementById("dp-name").value.trim();
+        const cost = Number(document.getElementById("dp-cost").value || 0);
+        const open = Number(document.getElementById("dp-open").value || 0);
+        if (!name) return;
+        const sku = `MB-${String(data.inventory.length + 1).padStart(3, "0")}`;
+        data.inventory.push({ sku, name, aliases: [name.toLowerCase()], open, stockIn: 0, adj: 0, reorder: 5, cost, defaultPrice: cost * 2 });
+        saveData();
+        renderSidebar();
+        renderDrawer();
+      }
+    });
+
+    document.getElementById("btn-export-live").addEventListener("click", exportLiveWorkbook);
+    document.getElementById("btn-open-drawer").addEventListener("click", () => openDrawer("tx"));
+    document.getElementById("btn-close-drawer").addEventListener("click", closeDrawer);
+    document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+    document.getElementById("btn-close-auth").addEventListener("click", closeAuthModal);
+    document.getElementById("auth-backdrop").addEventListener("click", closeAuthModal);
+    document.getElementById("btn-auth-mode-toggle").addEventListener("click", () => {
+      authMode = authMode === "signin" ? "signup" : "signin";
+      updateAuthModalText();
+    });
+    document.getElementById("auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("auth-error");
+      errEl.hidden = true;
+      if (!sbClient) {
+        errEl.textContent = COPY[lang].authNotConfigured;
+        errEl.hidden = false;
+        return;
+      }
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const btn = document.getElementById("btn-auth-submit");
+      btn.disabled = true;
+      try {
+        const fn = authMode === "signup"
+          ? sbClient.auth.signUp({ email, password, options: { data: { language: lang.toLowerCase() } } })
+          : sbClient.auth.signInWithPassword({ email, password });
+        const { data: resData, error } = await fn;
+        if (error) {
+          errEl.textContent = error.message;
+          errEl.className = "auth-error";
+          errEl.hidden = false;
+        } else if (authMode === "signup" && !resData?.session) {
+          errEl.textContent = COPY[lang].authCheckEmail;
+          errEl.className = "auth-error auth-info";
+          errEl.hidden = false;
+        } else {
+          if (resData?.session) {
+            authUser = resData.session.user;
+            accessToken = resData.session.access_token;
+          }
+          closeAuthModal();
+          renderAuthBanner();
+          showToast(COPY[lang].cloudSynced);
+        }
+      } catch (err) {
+        errEl.textContent = err.message || "Authentication failed.";
+        errEl.hidden = false;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!document.getElementById("data-drawer").hidden) closeDrawer();
+        if (!document.getElementById("auth-modal").hidden) closeAuthModal();
+      }
+    });
+
+    const heroForm = document.getElementById("hero-omnibox");
+    if (heroForm) {
+      heroForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("hero-omnibox-input");
+        const val = input ? input.value.trim() : "";
+        if (input) input.value = "";
+        openChat(null);
+        if (val) {
+          handleUserMessage(val);
+        }
+      });
+    }
+
+    const triggerUploadFromLanding = () => {
+      openChat(null);
+      setTimeout(() => document.getElementById("chat-file-input")?.click(), 80);
+    };
+    document.getElementById("hero-upload-btn")?.addEventListener("click", triggerUploadFromLanding);
+    document.getElementById("btn-panel-upload")?.addEventListener("click", triggerUploadFromLanding);
+
+    const fileInput = document.getElementById("chat-file-input");
+    document.getElementById("btn-upload-file").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files && fileInput.files[0]) {
+        handleFileUpload(fileInput.files[0]);
+        fileInput.value = "";
+      }
+    });
+
+    const chatMain = document.getElementById("chat-main");
+    chatMain.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      chatMain.classList.add("drag-over");
+    });
+    chatMain.addEventListener("dragleave", () => chatMain.classList.remove("drag-over"));
+    chatMain.addEventListener("drop", (e) => {
+      e.preventDefault();
+      chatMain.classList.remove("drag-over");
+      const file = e.dataTransfer?.files?.[0];
+      if (file) handleFileUpload(file);
+    });
+
+    document.getElementById("btn-back-home").addEventListener("click", openLanding);
+    document.getElementById("btn-home-text").addEventListener("click", openLanding);
+    document.getElementById("btn-clear-thread").addEventListener("click", resetChatThread);
+    document.getElementById("btn-reset-chat").addEventListener("click", () => {
+      localStorage.removeItem(storageKey(lang));
+      data = loadData(lang);
+      renderSidebar();
+      resetChatThread();
+    });
+    document.getElementById("btn-toggle-sidebar").addEventListener("click", () => {
+      document.getElementById("chat-sidebar").classList.toggle("open");
+    });
+
+    const simSlider = document.getElementById("sim-orders");
+    if (simSlider) {
+      simSlider.addEventListener("input", renderSimulator);
+    }
+
+    // Scroll progress hairline
+    const prog = document.getElementById("scroll-progress");
+    window.addEventListener("scroll", () => {
+      if (!prog || document.getElementById("view-landing").hidden) return;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      prog.style.width = `${Math.min(100, (window.scrollY / maxScroll) * 100).toFixed(1)}%`;
+    }, { passive: true });
+
+    // Subtle scroll reveal for showcase visual blocks
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && reveals.length) {
+      reveals.forEach((el) => el.classList.add("pre-reveal"));
+      const io = new IntersectionObserver((entries) => {
+        for (const ent of entries) {
+          if (ent.isIntersecting) {
+            ent.target.classList.remove("pre-reveal");
+            io.unobserve(ent.target);
+          }
+        }
+      }, { threshold: 0.12 });
+      reveals.forEach((el) => io.observe(el));
+    }
+
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const val = input.value;
+      input.value = "";
+      handleUserMessage(val);
+    });
+  }
+
+  init();
+})();
