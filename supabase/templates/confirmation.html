@@ -1,0 +1,13 @@
+{{ if eq .Data.language "kz" }}
+<h2>Merux — Электрондық поштаны растау</h2>
+<p>Сәлем! Тіркелуді аяқтау үшін төмендегі сілтемеге өтіңіз:</p>
+<p><a href="{{ .ConfirmationURL }}">Поштаны растау</a></p>
+{{ else if eq .Data.language "en" }}
+<h2>Merux — Confirm your email</h2>
+<p>Hi! Click the link below to finish setting up your Merux workspace:</p>
+<p><a href="{{ .ConfirmationURL }}">Confirm email</a></p>
+{{ else }}
+<h2>Merux — Подтверждение почты</h2>
+<p>Привет! Перейдите по ссылке ниже, чтобы завершить регистрацию в Merux:</p>
+<p><a href="{{ .ConfirmationURL }}">Подтвердить почту</a></p>
+{{ end }}
