@@ -7,7 +7,6 @@ additional_redirect_urls = [
   "http://localhost:8080/**"
 ]
 
-# Uncomment after configuring Custom SMTP (Resend/Postmark) in Supabase Dashboard:
-# [auth.email.template.confirmation]
-# subject = "Merux — Подтвердите почту / Поштаңызды растаңыз / Confirm email"
-# content_path = "./supabase/templates/confirmation.html"
+[auth.email.template.confirmation]
+subject = "Merux — Подтвердите почту / Поштаңызды растаңыз / Confirm email"
+content_path = "./supabase/templates/confirmation.html"
