@@ -163,20 +163,14 @@
         { id: "advice", label: "Что улучшить на этой неделе?" }
       ],
       composerChips: [
-        "Продал 2 свечи по 6500 по QR",
-        "Расход 4000 доставка",
-        "Возврат 1 коробка 2100",
-        "Где я теряю деньги?"
+        "Где я теряю деньги?",
+        "Какой товар приносит больше всего прибыли?",
+        "Что нужно срочно дозакупить?"
       ],
       welcomeHtml: (biz, opRes) => `
-        <span class="ai-tag">ИИ-аналитик подключён</span>
-        <div>Привет! Я ваш персональный бизнес-аналитик для <strong>${esc(biz)}</strong>.</div>
-        <div style="margin-top:0.45rem;">Сейчас ваш операционный результат за период — <strong>${opRes}</strong>. Вы можете:</div>
-        <ul class="ai-list">
-          <li>Нажать любую кнопку <strong>«Анализ в один клик»</strong> в меню слева.</li>
-          <li>Записать сделку обычным текстом: <em>«Продал 2 свечи по 6500 по QR»</em> или <em>«Расход 4000 реклама»</em>.</li>
-          <li>Спросить напрямую: <em>«Где я теряю деньги?»</em> или <em>«Что нужно дозакупить?»</em></li>
-        </ul>
+        <span class="ai-tag">Merux готов к работе</span>
+        <div>Привет! Чистая прибыль по <strong>${esc(biz)}</strong> сейчас — <strong>${opRes}</strong>.</div>
+        <div style="margin-top:0.35rem;color:var(--ink-2);">Задайте вопрос, загрузите таблицу или чек через скрепку, либо выберите подсказку ниже.</div>
       `
     },
     KZ: {
@@ -337,20 +331,14 @@
         { id: "advice", label: "Осы аптада нені жақсарту керек?" }
       ],
       composerChips: [
-        "Саттым 2 шам 6500 QR",
-        "Шығын 4000 жеткізу",
-        "Қайтару 1 қорап 2100",
-        "Ақшаны қайда жоғалтып жатырмын?"
+        "Ақшаны қайда жоғалтып жатырмын?",
+        "Қай тауар ең көп пайда әкеледі?",
+        "Нені шұғыл дозакуп жасау керек?"
       ],
       welcomeHtml: (biz, opRes) => `
-        <span class="ai-tag">ИИ-аналитик қосылды</span>
-        <div>Сәлем! Мен <strong>${esc(biz)}</strong> үшін сіздің жеке бизнес-аналитигіңізбін.</div>
-        <div style="margin-top:0.45rem;">Қазіргі операциялық нәтижеңіз — <strong>${opRes}</strong>. Сіз мынаны істей аласыз:</div>
-        <ul class="ai-list">
-          <li>Сол жақтағы <strong>«Бір батырмамен талдау»</strong> батырмаларының бірін басыңыз.</li>
-          <li>Сатылымды жай сөзбен жазыңыз: <em>«Саттым 2 шам 6500 QR»</em> немесе <em>«Шығын 4000 жарнама»</em>.</li>
-          <li>Тікелей сұраңыз: <em>«Ақшаны қайда жоғалтып жатырмын?»</em></li>
-        </ul>
+        <span class="ai-tag">Merux жұмысқа дайын</span>
+        <div>Сәлем! <strong>${esc(biz)}</strong> бойынша қазіргі таза пайда — <strong>${opRes}</strong>.</div>
+        <div style="margin-top:0.35rem;color:var(--ink-2);">Сұрақ жазыңыз, кесте немесе чек жүктеңіз, не төмендегі сұрақты таңдаңыз.</div>
       `
     },
     EN: {
@@ -511,20 +499,14 @@
         { id: "advice", label: "What Should I Fix This Week?" }
       ],
       composerChips: [
-        "Sold 2 candles for 6500 via QR",
-        "Spent 4000 on delivery",
-        "Return 1 gift box 2100",
-        "Where am I losing money?"
+        "Where am I losing money?",
+        "Which product brings the most profit?",
+        "What needs restocking right now?"
       ],
       welcomeHtml: (biz, opRes) => `
-        <span class="ai-tag">AI Analyst Connected</span>
-        <div>Hi! I'm your personal business analyst for <strong>${esc(biz)}</strong>.</div>
-        <div style="margin-top:0.45rem;">Your current Operating Result for this period is <strong>${opRes}</strong>. You can:</div>
-        <ul class="ai-list">
-          <li>Click any <strong>1-Click Personalized Analysis</strong> in the left sidebar.</li>
-          <li>Log a transaction in plain English: <em>"Sold 2 candles for 6500 via QR"</em> or <em>"Spent 4000 on ads"</em>.</li>
-          <li>Ask directly: <em>"Where am I losing money?"</em> or <em>"What should I restock?"</em></li>
-        </ul>
+        <span class="ai-tag">Merux is ready</span>
+        <div>Hi! Current net profit for <strong>${esc(biz)}</strong> is <strong>${opRes}</strong>.</div>
+        <div style="margin-top:0.35rem;color:var(--ink-2);">Ask a question, attach a spreadsheet or receipt, or pick a prompt below.</div>
       `
     }
   };
