@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Merux — понятный учёт продаж, комиссий, расходов и склада для малого бизнеса. Загрузите выписку или напишите в чат — получите чистую прибыль без формул." />
   <title>Merux — Чистая прибыль и учёт для малого бизнеса</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,11 +21,12 @@
       <nav class="nav" aria-label="Primary navigation">
         <a href="#top" class="brand" id="nav-home">
           <span class="brand-glyph" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
-              <polygon points="16,3 27,11.5 23,26.5 9,26.5 5,11.5" fill="#059669" stroke="#A7F3D0" stroke-width="1.5" stroke-linejoin="round"/>
-              <polygon points="16,3 5,11.5 16,16" fill="#A7F3D0"/>
-              <polygon points="16,3 27,11.5 16,16" fill="#34D399"/>
-              <polygon points="16,16 23,26.5 16,23 9,26.5" fill="#047857"/>
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+              <polygon points="7,7 12.5,5 16,10 19.5,5 25,7 27,16 16,27.5 5,16" fill="#10B981" stroke="#A7F3D0" stroke-width="1.3" stroke-linejoin="round"/>
+              <polygon points="7,7 12.5,5 16,10 19.5,5 25,7 22,12.5 16,13.5 10,12.5" fill="#A7F3D0"/>
+              <rect x="9.5" y="13.5" width="13" height="6.8" rx="3.4" fill="#022C22"/>
+              <rect x="12" y="15.4" width="2.5" height="3.2" rx="1.25" fill="#6EE7B7"/>
+              <rect x="17.5" y="15.4" width="2.5" height="3.2" rx="1.25" fill="#6EE7B7"/>
             </svg>
           </span>
           <span class="brand-name">Merux</span>
@@ -62,19 +63,41 @@
 
         <div class="hero-inner">
           <div class="meru-hero-badge" aria-hidden="true">
-            <svg class="meru-mascot" data-state="idle" width="42" height="42" viewBox="0 0 40 40" fill="none">
+            <svg class="meru-mascot meru-mascot-hero" data-state="idle" width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <defs>
+                <linearGradient id="mh-body" x1="12" y1="8" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6EE7B7"/>
+                  <stop offset="48%" stop-color="#10B981"/>
+                  <stop offset="100%" stop-color="#047857"/>
+                </linearGradient>
+                <linearGradient id="mh-crown" x1="12" y1="8" x2="44" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ECFDF5"/>
+                  <stop offset="55%" stop-color="#A7F3D0"/>
+                  <stop offset="100%" stop-color="#34D399"/>
+                </linearGradient>
+              </defs>
+              <!-- Subtle ground shadow -->
+              <ellipse class="meru-shadow" cx="28" cy="51.5" rx="11" ry="2.2" fill="#042F2E" fill-opacity="0.14"/>
+              <!-- Floating prism orbit shards -->
+              <polygon class="meru-shard meru-shard-l" points="6,23 9.5,20 9,27.5 5.5,26" fill="#34D399" stroke="#065F46" stroke-width="0.9" stroke-linejoin="round"/>
+              <polygon class="meru-shard meru-shard-r" points="50,21 46.5,18 47,25.5 50.5,24" fill="#6EE7B7" stroke="#065F46" stroke-width="0.9" stroke-linejoin="round"/>
               <g class="meru-body">
-                <polygon class="meru-shell" points="20,3 34,13.5 29,35 11,35 6,13.5" fill="#059669" stroke="#065F46" stroke-width="1.4" stroke-linejoin="round"/>
-                <polygon class="meru-facet-left" points="20,3 6,13.5 20,19" fill="#A7F3D0"/>
-                <polygon class="meru-facet-top" points="20,3 34,13.5 20,19" fill="#34D399"/>
-                <polygon class="meru-facet-side" points="6,13.5 11,35 20,29.5 20,19" fill="#10B981"/>
-                <polygon class="meru-core" points="20,19 29,35 20,29.5 11,35" fill="#047857"/>
-                <polygon class="meru-spark" points="20,19 25.5,28 20,25.5 14.5,28" fill="#6EE7B7"/>
+                <!-- Iconic twin-peak M-crown crystal silhouette -->
+                <polygon class="meru-shell" points="13,12 21,8.5 28,16 35,8.5 43,12 46,27 28,46.5 10,27" fill="url(#mh-body)" stroke="#065F46" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Upper M-crown light facets -->
+                <polygon points="13,12 21,8.5 28,16 20,21 10,27" fill="url(#mh-crown)" fill-opacity="0.88"/>
+                <polygon points="43,12 35,8.5 28,16 36,21 46,27" fill="#34D399" fill-opacity="0.72"/>
+                <!-- Lower refraction ridge -->
+                <polygon class="meru-core" points="28,34 38,35.5 28,46 18,35.5" fill="#065F46" fill-opacity="0.48"/>
+                <polygon class="meru-spark" points="28,35.5 33,37 28,43.5 23,37" fill="#A7F3D0"/>
+                <!-- Deep obsidian-pine crystal visor -->
+                <rect class="meru-visor" x="16.5" y="21.5" width="23" height="11.5" rx="5.75" fill="#022C22" stroke="#065F46" stroke-width="1"/>
+                <!-- Expressive luminous mint eyes -->
                 <g class="meru-eyes">
-                  <rect class="meru-eye" x="14.2" y="16.2" width="3.2" height="4.4" rx="1.6" fill="#022C22"/>
-                  <rect class="meru-eye" x="22.6" y="16.2" width="3.2" height="4.4" rx="1.6" fill="#022C22"/>
-                  <circle cx="15.3" cy="17.5" r="0.8" fill="#ECFDF5"/>
-                  <circle cx="23.7" cy="17.5" r="0.8" fill="#ECFDF5"/>
+                  <rect class="meru-eye" x="21" y="24.5" width="4.2" height="5.6" rx="2.1" fill="#6EE7B7"/>
+                  <rect class="meru-eye" x="30.8" y="24.5" width="4.2" height="5.6" rx="2.1" fill="#6EE7B7"/>
+                  <circle cx="22.5" cy="26.1" r="1.1" fill="#ECFDF5"/>
+                  <circle cx="32.3" cy="26.1" r="1.1" fill="#ECFDF5"/>
                 </g>
               </g>
             </svg>
@@ -262,11 +285,12 @@
       <div class="sidebar-top">
         <button type="button" class="brand brand-btn" id="btn-back-home">
           <span class="brand-glyph" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 32 32" fill="none">
-              <polygon points="16,3 27,11.5 23,26.5 9,26.5 5,11.5" fill="#059669" stroke="#A7F3D0" stroke-width="1.5" stroke-linejoin="round"/>
-              <polygon points="16,3 5,11.5 16,16" fill="#A7F3D0"/>
-              <polygon points="16,3 27,11.5 16,16" fill="#34D399"/>
-              <polygon points="16,16 23,26.5 16,23 9,26.5" fill="#047857"/>
+            <svg width="21" height="21" viewBox="0 0 32 32" fill="none">
+              <polygon points="7,7 12.5,5 16,10 19.5,5 25,7 27,16 16,27.5 5,16" fill="#10B981" stroke="#A7F3D0" stroke-width="1.3" stroke-linejoin="round"/>
+              <polygon points="7,7 12.5,5 16,10 19.5,5 25,7 22,12.5 16,13.5 10,12.5" fill="#A7F3D0"/>
+              <rect x="9.5" y="13.5" width="13" height="6.8" rx="3.4" fill="#022C22"/>
+              <rect x="12" y="15.4" width="2.5" height="3.2" rx="1.25" fill="#6EE7B7"/>
+              <rect x="17.5" y="15.4" width="2.5" height="3.2" rx="1.25" fill="#6EE7B7"/>
             </svg>
           </span>
           <span class="brand-name">Merux</span>
@@ -315,19 +339,34 @@
           <button type="button" class="mobile-menu-btn" id="btn-toggle-sidebar" aria-label="Toggle sidebar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
-          <svg id="meru-mascot" class="meru-mascot meru-mascot-chat" data-state="idle" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <svg id="meru-mascot" class="meru-mascot meru-mascot-chat" data-state="idle" width="42" height="42" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="mc-body" x1="12" y1="8" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6EE7B7"/>
+                <stop offset="48%" stop-color="#10B981"/>
+                <stop offset="100%" stop-color="#047857"/>
+              </linearGradient>
+              <linearGradient id="mc-crown" x1="12" y1="8" x2="44" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ECFDF5"/>
+                <stop offset="55%" stop-color="#A7F3D0"/>
+                <stop offset="100%" stop-color="#34D399"/>
+              </linearGradient>
+            </defs>
+            <ellipse class="meru-shadow" cx="28" cy="51.5" rx="11" ry="2.2" fill="#042F2E" fill-opacity="0.14"/>
+            <polygon class="meru-shard meru-shard-l" points="6,23 9.5,20 9,27.5 5.5,26" fill="#34D399" stroke="#065F46" stroke-width="0.9" stroke-linejoin="round"/>
+            <polygon class="meru-shard meru-shard-r" points="50,21 46.5,18 47,25.5 50.5,24" fill="#6EE7B7" stroke="#065F46" stroke-width="0.9" stroke-linejoin="round"/>
             <g class="meru-body">
-              <polygon class="meru-shell" points="20,3 34,13.5 29,35 11,35 6,13.5" fill="#059669" stroke="#065F46" stroke-width="1.4" stroke-linejoin="round"/>
-              <polygon class="meru-facet-left" points="20,3 6,13.5 20,19" fill="#A7F3D0"/>
-              <polygon class="meru-facet-top" points="20,3 34,13.5 20,19" fill="#34D399"/>
-              <polygon class="meru-facet-side" points="6,13.5 11,35 20,29.5 20,19" fill="#10B981"/>
-              <polygon class="meru-core" points="20,19 29,35 20,29.5 11,35" fill="#047857"/>
-              <polygon class="meru-spark" points="20,19 25.5,28 20,25.5 14.5,28" fill="#6EE7B7"/>
+              <polygon class="meru-shell" points="13,12 21,8.5 28,16 35,8.5 43,12 46,27 28,46.5 10,27" fill="url(#mc-body)" stroke="#065F46" stroke-width="1.5" stroke-linejoin="round"/>
+              <polygon points="13,12 21,8.5 28,16 20,21 10,27" fill="url(#mc-crown)" fill-opacity="0.88"/>
+              <polygon points="43,12 35,8.5 28,16 36,21 46,27" fill="#34D399" fill-opacity="0.72"/>
+              <polygon class="meru-core" points="28,34 38,35.5 28,46 18,35.5" fill="#065F46" fill-opacity="0.48"/>
+              <polygon class="meru-spark" points="28,35.5 33,37 28,43.5 23,37" fill="#A7F3D0"/>
+              <rect class="meru-visor" x="16.5" y="21.5" width="23" height="11.5" rx="5.75" fill="#022C22" stroke="#065F46" stroke-width="1"/>
               <g class="meru-eyes">
-                <rect class="meru-eye" x="14.2" y="16.2" width="3.2" height="4.4" rx="1.6" fill="#022C22"/>
-                <rect class="meru-eye" x="22.6" y="16.2" width="3.2" height="4.4" rx="1.6" fill="#022C22"/>
-                <circle cx="15.3" cy="17.5" r="0.8" fill="#ECFDF5"/>
-                <circle cx="23.7" cy="17.5" r="0.8" fill="#ECFDF5"/>
+                <rect class="meru-eye" x="21" y="24.5" width="4.2" height="5.6" rx="2.1" fill="#6EE7B7"/>
+                <rect class="meru-eye" x="30.8" y="24.5" width="4.2" height="5.6" rx="2.1" fill="#6EE7B7"/>
+                <circle cx="22.5" cy="26.1" r="1.1" fill="#ECFDF5"/>
+                <circle cx="32.3" cy="26.1" r="1.1" fill="#ECFDF5"/>
               </g>
             </g>
           </svg>

@@ -2292,7 +2292,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
 }
 
 .meru-mascot {
@@ -2302,59 +2302,112 @@ body {
 }
 
 .meru-mascot .meru-body {
-  transform-origin: 20px 20px;
+  transform-origin: 28px 28px;
+  animation: meru-float 3.8s ease-in-out infinite;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.meru-mascot .meru-shadow {
+  transform-origin: 28px 51.5px;
+  animation: meru-shadow 3.8s ease-in-out infinite;
+}
+
+.meru-mascot .meru-shard {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.meru-mascot .meru-shard-l {
+  animation: meru-shard-l 3.2s ease-in-out infinite;
+}
+
+.meru-mascot .meru-shard-r {
+  animation: meru-shard-r 3.5s ease-in-out infinite;
+}
+
 .meru-mascot .meru-core,
-.meru-mascot .meru-spark {
+.meru-mascot .meru-spark,
+.meru-mascot .meru-eye {
   transition: fill 0.3s ease;
 }
 
 .meru-mascot .meru-eye {
   transform-origin: center;
   transform-box: fill-box;
-  animation: meru-blink 5.2s ease-in-out infinite;
+  animation: meru-blink 4.8s ease-in-out infinite;
 }
 
 .meru-mascot[data-state="thinking"] .meru-body {
-  animation: meru-think 1.4s ease-in-out infinite;
+  animation: meru-think 1.3s ease-in-out infinite;
 }
 
+.meru-mascot[data-state="thinking"] .meru-eye,
 .meru-mascot[data-state="thinking"] .meru-spark {
   fill: #38bdf8;
 }
 
-.meru-mascot[data-state="alert"] .meru-core {
-  fill: #b45309;
-}
-
+.meru-mascot[data-state="alert"] .meru-eye,
 .meru-mascot[data-state="alert"] .meru-spark {
   fill: #fbbf24;
 }
 
+.meru-mascot[data-state="alert"] .meru-core {
+  fill: #b45309;
+  fill-opacity: 0.7;
+}
+
+.meru-mascot[data-state="positive"] .meru-body {
+  animation: meru-hop 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1, meru-float 3.8s ease-in-out 0.6s infinite;
+}
+
+.meru-mascot[data-state="positive"] .meru-eye,
 .meru-mascot[data-state="positive"] .meru-spark {
   fill: #a7f3d0;
 }
 
-.meru-mascot[data-state="positive"] .meru-body {
-  transform: translateY(-2px) scale(1.04);
+@keyframes meru-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.8px); }
+}
+
+@keyframes meru-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.14; }
+  50% { transform: scaleX(0.84); opacity: 0.09; }
+}
+
+@keyframes meru-shard-l {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3.5px) rotate(-10deg); }
+}
+
+@keyframes meru-shard-r {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(3px) rotate(12deg); }
 }
 
 @keyframes meru-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95%, 97% { transform: scaleY(0.12); }
+  0%, 91%, 100% { transform: scaleY(1); }
+  94%, 97% { transform: scaleY(0.12); }
 }
 
 @keyframes meru-think {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  25% { transform: translateY(-2px) rotate(-5deg); }
-  75% { transform: translateY(-2px) rotate(5deg); }
+  0%, 100% { transform: translateY(-1px) rotate(0deg); }
+  25% { transform: translateY(-3.5px) rotate(-6deg); }
+  75% { transform: translateY(-3.5px) rotate(6deg); }
+}
+
+@keyframes meru-hop {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-6px) scale(1.06); }
+  100% { transform: translateY(0) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .meru-mascot .meru-eye,
-  .meru-mascot[data-state="thinking"] .meru-body {
+  .meru-mascot .meru-body,
+  .meru-mascot .meru-shadow,
+  .meru-mascot .meru-shard-l,
+  .meru-mascot .meru-shard-r,
+  .meru-mascot .meru-eye {
     animation: none;
   }
 }
