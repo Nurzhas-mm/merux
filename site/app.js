@@ -85,26 +85,26 @@
         "Учитывает возвраты, не ломая историю прошлых продаж"
       ],
       s1Cta: "Попробовать записать продажу в чате",
-      s1MockUser: "Продал 10 аромасвечей по 12 500 ₸ через QR",
-      s1MockAi: "Готово! Продажа добавлена в журнал, склад обновлён.",
+      s1MockUser: "Что даёт Merux владельцу бизнеса",
+      s1MockAi: "Точная финансовая картина вместо ручных таблиц:",
       s1MockKvs: [
-        ["Чистая продажа", "₸125,000"],
-        ["Комиссия оплаты", "₸1,190"],
-        ["Себестоимость", "₸48,000"],
-        ["Чистая маржа", "+₸75,810"]
+        ["Математика без ошибок", "Считает код, а не ИИ «на глаз»"],
+        ["P&L и Cash Flow отдельно", "Сразу видно кассовый разрыв"],
+        ["Чистка дублей и возвратов", "Учитывает невозвратную логистику"],
+        ["3 языка и Excel в 1 клик", "RU / KZ / EN прямо с телефона"]
       ],
       s2Title: "Персональная аналитика бизнеса в один клик.",
-      s2Text: "Не знаете, что спросить у аналитика? Просто нажмите на готовый сценарий — ИИ проверит ваши реальные продажи, расходы, комиссии и остатки и выдаст понятный план действий на неделю.",
+      s2Text: "Не знаете, что спросить у аналитика? Просто нажмите на готовый сценарий — Merux проверит ваши реальные продажи, расходы, комиссии и остатки и выдаст понятный план действий на неделю.",
       s2Chips: ["Отчёт по прибыли", "Аудит комиссий и возвратов", "Топ и слабые товары", "Радар дозакупа", "План действий на неделю"],
       s2Cta: "Запустить живой разбор прибыли",
-      s2DiagTitle: "Автоматическая диагностика магазина",
+      s2DiagTitle: "Что Merux проверяет автоматически",
       s2DiagRows: [
-        ["Чистая выручка (после возвратов)", "₸4,568,800"],
-        ["Валовая маржа бизнеса", "58.3%"],
-        ["Операционный результат", "₸1,330,120"],
-        ["Доля безналичных QR/карт", "55.2%"]
+        ["Дубликаты заказов и накладных", "Отсекаются до расчёта"],
+        ["Возвраты и обратная доставка", "Выручка 0, логистика в убыток"],
+        ["Убыточные товары и каналы", "Отрицательная маржа сразу видна"],
+        ["Закупы, CapEx и сверка кассы", "Отдельный расчёт Cash Flow"]
       ],
-      s2DiagCallout: "Рекомендация ИИ: Сделайте упор на «Аромасвеча Premium» и дозакупите «Эко-шоппер Плотный» (осталось 32 шт. при пороге 35).",
+      s2DiagCallout: "Вся арифметика выполняется детерминированным движком на сервере — ИИ объясняет факты, а не придумывает цифры.",
       s3Title: "Создано для реальных продавцов, на трёх языках.",
       s3Text: "Учтены все повседневные задачи малого бизнеса: учёт в тенге, комиссии оплат и эквайринга, три языка (русский, казахский, английский) и выгрузка в Excel в один клик.",
       s3Points: [
@@ -115,7 +115,7 @@
       s3ExportTitle: "Нужен файл? Выгрузите готовый Excel",
       s3ExportDesc: "ИИ работает на той же точной финансовой модели, что и шаблоны Merux v1.1.",
       closingTitle: "Готовы увидеть, сколько ваш бизнес зарабатывает на самом деле?",
-      closingText: "Откройте ИИ-чат с уже загруженными демо-данными: нажмите на любой анализ или напишите свою первую продажу.",
+      closingText: "Откройте рабочее пространство Merux: загрузите первую таблицу или чек — или просто напишите о своём бизнесе в чат.",
       closingBtn: "Открыть Merux Чат",
       footerNote: "Управленческая аналитика для малого бизнеса · Не заменяет официальную бухгалтерию",
       // Chat workspace
@@ -139,9 +139,9 @@
       authPassword: "Пароль",
       authNoAccount: "Нет аккаунта?",
       authHaveAccount: "Уже есть аккаунт?",
-      authNotConfigured: "Облачная авторизация пока не подключена — вы работаете в локальном демо-режиме.",
+      authNotConfigured: "Облачная авторизация пока не подключена — вы работаете в локальном режиме.",
       authCheckEmail: "Проверьте почту и перейдите по ссылке подтверждения, затем войдите в Merux.",
-      demoBanner: "Демо-режим · Войдите, чтобы сохранять данные в облаке",
+      demoBanner: "Локальный режим · Войдите, чтобы сохранять данные в облаке",
       cloudSynced: "Синхронизировано с облаком",
       rateLimitMsg: (s) => `Слишком много запросов. Подождите ${s} сек. и попробуйте снова.`,
       fileTooBigMsg: "Файл слишком большой (лимит 10 МБ).",
@@ -149,7 +149,7 @@
       migratePrompt: "Ваш облачный кабинет пока пуст. Перенести текущие локальные данные в облако или начать с чистого листа?",
       migrateYes: "Перенести текущие данные",
       migrateClean: "Начать с чистого листа",
-      resetDemo: "Сбросить демо",
+      resetDemo: "Очистить данные",
       chatHeaderTitle: "Merux Аналитик",
       chatHeaderSub: "Пишите продажи обычным текстом или нажмите кнопку анализа слева",
       newChat: "Новый чат",
@@ -163,14 +163,14 @@
         { id: "advice", label: "Что улучшить на этой неделе?" }
       ],
       composerChips: [
-        "Где я теряю деньги?",
-        "Какой товар приносит больше всего прибыли?",
-        "Что нужно срочно дозакупить?"
+        "Что ты умеешь и с чего начать?",
+        "Как загрузить таблицу или чек?",
+        "Как ты отличаешь прибыль от кассового разрыва?"
       ],
-      welcomeHtml: (biz, opRes) => `
-        <span class="ai-tag">Merux готов к работе</span>
-        <div>Привет! Чистая прибыль по <strong>${esc(biz)}</strong> сейчас — <strong>${opRes}</strong>.</div>
-        <div style="margin-top:0.35rem;color:var(--ink-2);">Задайте вопрос, загрузите таблицу или чек через скрепку, либо выберите подсказку ниже.</div>
+      welcomeHtml: () => `
+        <span class="ai-tag">Merux · ИИ-аналитик бизнеса</span>
+        <div>Привет! Я <strong>Merux</strong> — ваш ИИ-аналитик прибыли и финансов. Я разбираю таблицы (Excel/CSV), фото чеков и PDF-выписки, отделяю чистую прибыль от кассовых разрывов, нахожу дубликаты и убыточные товары и собираю готовый отчёт в Excel.</div>
+        <div style="margin-top:0.45rem;color:var(--ink-2);">Загрузите первый файл через скрепку ниже, запишите операцию текстом или выберите вопрос.</div>
       `
     },
     KZ: {
@@ -254,26 +254,26 @@
         "Қайтаруларды бұрынғы тарихты бұзбай бөлек тіркейді"
       ],
       s1Cta: "Чатта сатылым жазып көру",
-      s1MockUser: "QR арқылы 10 аромашамды 12 500 ₸-ден саттым",
-      s1MockAi: "Дайын! Сатылым журналға қосылды, қойма жаңартылды.",
+      s1MockUser: "Merux бизнес иесіне не береді",
+      s1MockAi: "Қолмен кесте жүргізудің орнына нақты қаржы көрінісі:",
       s1MockKvs: [
-        ["Таза сатылым", "₸125,000"],
-        ["Төлем комиссиясы", "₸1,190"],
-        ["Өзіндік құн", "₸48,000"],
-        ["Таза пайда", "+₸75,810"]
+        ["Қатесіз математика", "Сандарды нақты код есептейді"],
+        ["P&L және Cash Flow бөлек", "Кассалық алшақтық бірден көрінеді"],
+        ["Дубликат пен қайтару аудиті", "Жеткізу шығыны нақты ескеріледі"],
+        ["3 тіл және Excel 1 батырмада", "RU / KZ / EN телефоннан"]
       ],
       s2Title: "Бір батырмамен жеке бизнес-талдау.",
-      s2Text: "Не сұрау керегін білмейсіз бе? Дайын батырманы басыңыз — ИИ нақты сатылым, шығын және қалдықтарды тексеріп, апталық нақты кеңестер береді.",
+      s2Text: "Не сұрау керегін білмейсіз бе? Дайын батырманы басыңыз — Merux нақты сатылым, шығын және қалдықтарды тексеріп, апталық нақты кеңестер береді.",
       s2Chips: ["Пайда есебі", "Комиссия және қайтару аудиті", "Топ және әлсіз тауарлар", "Тапсырыс радары", "Апталық жоспар"],
       s2Cta: "Тікелей пайда талдауын бастау",
-      s2DiagTitle: "Дүкеннің автоматты диагностикасы",
+      s2DiagTitle: "Merux автоматты түрде нені тексереді",
       s2DiagRows: [
-        ["Таза түсім (қайтарулардан кейін)", "₸4,568,800"],
-        ["Жалпы маржа", "58.3%"],
-        ["Операциялық нәтиже", "₸1,330,120"],
-        ["QR/карта төлемдер үлесі", "55.2%"]
+        ["Қайталанған тапсырыстар", "Есепке дейін өшіріледі"],
+        ["Қайтару және логистика", "Түсім 0, жеткізу шығынға"],
+        ["Тиімсіз тауар мен арна", "Теріс маржа бірден белгіленеді"],
+        ["Сатып алу және касса сәйкестігі", "Cash Flow бөлек есептеледі"]
       ],
-      s2DiagCallout: "ИИ кеңесі: «Премиум аромашам» сатылымын күшейтіңіз және «Тығыз эко-шоппер» (32 дана қалды) дозакуп жасаңыз.",
+      s2DiagCallout: "Барлық есеп серверде нақты формуламен жүргізіледі — ЖИ сандарды ойдан шығармайды, тек фактіні түсіндіреді.",
       s3Title: "Нақты сатушылар үшін үш тілде жасалған.",
       s3Text: "Теңге, төлем комиссиялары және үш тіл (қазақша, орысша, ағылшынша). Қажет болса, дайын Excel файлын бір батырмамен жүктеп алыңыз.",
       s3Points: [
@@ -284,7 +284,7 @@
       s3ExportTitle: "Файл керек пе? Дайын Excel жүктеңіз",
       s3ExportDesc: "ИИ дәл сол Merux v1.1 қаржы моделімен жұмыс істейді.",
       closingTitle: "Бизнесіңіздің нақты қанша табатынын көруге дайынсыз ба?",
-      closingText: "Демо-деректері бар ИИ-чатты ашыңыз: кез келген талдауды басыңыз немесе алғашқы сатылымыңызды жазыңыз.",
+      closingText: "Merux жұмыс кеңістігін ашыңыз: алғашқы кесте немесе чекті жүктеңіз — немесе бизнесіңіз туралы чатқа жазыңыз.",
       closingBtn: "Merux Чатын ашу",
       footerNote: "Шағын бизнеске арналған басқарушылық аналитика · Ресми бухгалтерияны алмастырмайды",
       backHome: "Басты бет",
@@ -307,9 +307,9 @@
       authPassword: "Құпиясөз",
       authNoAccount: "Аккаунт жоқ па?",
       authHaveAccount: "Аккаунтыңыз бар ма?",
-      authNotConfigured: "Бұлтты авторизация әлі қосылмаған — жергілікті демо-режимде жұмыс істеп жатырсыз.",
+      authNotConfigured: "Бұлтты авторизация әлі қосылмаған — жергілікті режимде жұмыс істеп жатырсыз.",
       authCheckEmail: "Поштаңызды тексеріп, растау сілтемесіне өтіңіз, содан кейін Merux-қа кіріңіз.",
-      demoBanner: "Демо-режим · Деректерді бұлтта сақтау үшін кіріңіз",
+      demoBanner: "Жергілікті режим · Деректерді бұлтта сақтау үшін кіріңіз",
       cloudSynced: "Бұлтпен синхрондалды",
       rateLimitMsg: (s) => `Сұраныс тым көп. ${s} сек. күтіп қайта көріңіз.`,
       fileTooBigMsg: "Файл тым үлкен (10 МБ лимит).",
@@ -317,7 +317,7 @@
       migratePrompt: "Бұлтты кабинетіңіз бос. Қазіргі жергілікті деректерді көшірейік пе, әлде таза күйде бастаймыз ба?",
       migrateYes: "Деректерді көшіру",
       migrateClean: "Таза күйде бастау",
-      resetDemo: "Демоны қалпына келтіру",
+      resetDemo: "Деректерді тазарту",
       chatHeaderTitle: "Merux Аналитик",
       chatHeaderSub: "Сатылымды жай мәтінмен жазыңыз немесе сол жақтан талдауды таңдаңыз",
       newChat: "Жаңа чат",
@@ -331,14 +331,14 @@
         { id: "advice", label: "Осы аптада нені жақсарту керек?" }
       ],
       composerChips: [
-        "Ақшаны қайда жоғалтып жатырмын?",
-        "Қай тауар ең көп пайда әкеледі?",
-        "Нені шұғыл дозакуп жасау керек?"
+        "Сен не істей аласың және неден бастау керек?",
+        "Кесте немесе чекті қалай жүктеймін?",
+        "Пайда мен кассалық алшақтықты қалай ажыратасың?"
       ],
-      welcomeHtml: (biz, opRes) => `
-        <span class="ai-tag">Merux жұмысқа дайын</span>
-        <div>Сәлем! <strong>${esc(biz)}</strong> бойынша қазіргі таза пайда — <strong>${opRes}</strong>.</div>
-        <div style="margin-top:0.35rem;color:var(--ink-2);">Сұрақ жазыңыз, кесте немесе чек жүктеңіз, не төмендегі сұрақты таңдаңыз.</div>
+      welcomeHtml: () => `
+        <span class="ai-tag">Merux · Бизнес ЖИ-аналитигі</span>
+        <div>Сәлем! Мен <strong>Merux</strong> — сіздің пайда мен қаржы бойынша ЖИ-аналитигіңізбін. Кестелерді (Excel/CSV), чектер мен PDF-үзінділерді талдаймын, таза пайданы кассалық алшақтықтан ажыратамын, дубликаттар мен тиімсіз тауарларды тауып, дайын Excel есебін құрастырамын.</div>
+        <div style="margin-top:0.45rem;color:var(--ink-2);">Бастау үшін төмендегі түйме арқылы файл жүктеңіз, операция жазыңыз немесе сұрақ таңдаңыз.</div>
       `
     },
     EN: {
@@ -422,26 +422,26 @@
         "Logs refunds cleanly without overwriting historical sales"
       ],
       s1Cta: "Try logging a sale in chat",
-      s1MockUser: "Sold 10 artisan candle sets at 12,500 ₸ via QR",
-      s1MockAi: "Done! Sale recorded and inventory updated.",
+      s1MockUser: "What Merux delivers for business owners",
+      s1MockAi: "Verified financial clarity instead of manual spreadsheets:",
       s1MockKvs: [
-        ["Net Sale", "₸125,000"],
-        ["Payment Fee", "₸1,190"],
-        ["Est. COGS", "₸48,000"],
-        ["Net Margin", "+₸75,810"]
+        ["Deterministic Math", "Exact code engine — zero LLM guesswork"],
+        ["P&L vs Cash Flow", "Spots cash gaps before they hurt"],
+        ["Duplicate & Return Audit", "Tracks non-refundable delivery losses"],
+        ["3 Languages + Excel", "RU / KZ / EN right from your phone"]
       ],
       s2Title: "Personalized business analyses in one click.",
       s2Text: "Not sure what to ask? Click a specialized analysis and Merux inspects your real margins, fees, returns, and stock—then gives you a clear weekly action plan.",
       s2Chips: ["Profit Report", "Fee & Refund Audit", "Best & Worst Products", "Restock Radar", "Weekly Action Plan"],
       s2Cta: "Run a live profit diagnosis",
-      s2DiagTitle: "Automated Store Diagnostic",
+      s2DiagTitle: "What Merux audits automatically",
       s2DiagRows: [
-        ["Net Revenue (after refunds)", "₸4,568,800"],
-        ["Gross Margin", "58.3%"],
-        ["Operating Result", "₸1,330,120"],
-        ["QR & Card Share", "55.2%"]
+        ["Duplicate Orders & Rows", "Removed before totals are summed"],
+        ["Returns & Delivery Loss", "Zeroes revenue, keeps delivery as loss"],
+        ["Loss-Making SKUs & Channels", "Negative margin flagged immediately"],
+        ["Inventory Prepayments & CapEx", "Separated into Net Cash Flow"]
       ],
-      s2DiagCallout: "AI Recommendation: Double down on Artisan Candle Sets and reorder Heavyweight Tote Bags (32 left vs 35 threshold).",
+      s2DiagCallout: "Every total is computed deterministically on the server—the AI explains verified facts instead of guessing numbers.",
       s3Title: "Built for real sellers, ready in three languages.",
       s3Text: "Tailored for everyday microbusinesses: local currency formatting, automatic payment fee tracking, three languages, plus 1-click export to Excel whenever you need a file.",
       s3Points: [
@@ -452,7 +452,7 @@
       s3ExportTitle: "Need a file? Download the Excel edition",
       s3ExportDesc: "Merux runs on the exact same verified financial model as Merux Workbook v1.1.",
       closingTitle: "Ready to see what your business actually earns?",
-      closingText: "Open the AI workspace with demo data already loaded—run a one-click analysis or type your first sale right now.",
+      closingText: "Open your Merux workspace: upload your first spreadsheet or receipt, or tell the analyst about your business.",
       closingBtn: "Launch Merux Chat",
       footerNote: "Operational business intelligence · Not statutory tax or accounting software",
       backHome: "Home",
@@ -475,9 +475,9 @@
       authPassword: "Password",
       authNoAccount: "Don't have an account?",
       authHaveAccount: "Already have an account?",
-      authNotConfigured: "Cloud auth is not configured yet — you are running in local demo mode.",
+      authNotConfigured: "Cloud auth is not configured yet — you are running in local mode.",
       authCheckEmail: "Check your email to confirm your account, then sign in to Merux.",
-      demoBanner: "Demo Mode · Sign in to sync across devices",
+      demoBanner: "Local Mode · Sign in to sync across devices",
       cloudSynced: "Synced to cloud",
       rateLimitMsg: (s) => `Too many requests. Please wait ${s}s and try again.`,
       fileTooBigMsg: "File exceeds the 10 MB limit.",
@@ -485,7 +485,7 @@
       migratePrompt: "Your cloud workspace is empty. Migrate your current local data to the cloud or start clean?",
       migrateYes: "Migrate local data",
       migrateClean: "Start clean",
-      resetDemo: "Reset Demo",
+      resetDemo: "Clear Data",
       chatHeaderTitle: "Merux Analyst",
       chatHeaderSub: "Log sales in plain text or pick a 1-click analysis on the left",
       newChat: "New Chat",
@@ -499,109 +499,26 @@
         { id: "advice", label: "What Should I Fix This Week?" }
       ],
       composerChips: [
-        "Where am I losing money?",
-        "Which product brings the most profit?",
-        "What needs restocking right now?"
+        "What can you do and how do I start?",
+        "How do I upload a spreadsheet or receipt?",
+        "How do you separate Net Profit from Cash Flow?"
       ],
-      welcomeHtml: (biz, opRes) => `
-        <span class="ai-tag">Merux is ready</span>
-        <div>Hi! Current net profit for <strong>${esc(biz)}</strong> is <strong>${opRes}</strong>.</div>
-        <div style="margin-top:0.35rem;color:var(--ink-2);">Ask a question, attach a spreadsheet or receipt, or pick a prompt below.</div>
+      welcomeHtml: () => `
+        <span class="ai-tag">Merux · AI Business Analyst</span>
+        <div>Hi! I'm <strong>Merux</strong>, your AI profit and finance analyst. I clean spreadsheets (Excel/CSV), read receipt photos and PDFs, separate real Net Profit from Cash Flow gaps, flag duplicates and loss-making items, and export clean Excel reports.</div>
+        <div style="margin-top:0.45rem;color:var(--ink-2);">Attach your first file below, type a transaction, or pick a question to begin.</div>
       `
     }
   };
 
   function defaultData(lang) {
-    if (lang === "KZ") {
-      return {
-        businessName: "Демо Merux",
-        inventory: [
-          { sku: "MX-001", name: "Термобөтелке Pro 750мл", aliases: ["бөтелке", "бутыл", "bottle"], open: 180, stockIn: 120, adj: -2, reorder: 40, cost: 4200, defaultPrice: 9500 },
-          { sku: "MX-002", name: "Премиум аромашам", aliases: ["шам", "свеч", "candle"], open: 150, stockIn: 90, adj: 0, reorder: 35, cost: 4800, defaultPrice: 12500 },
-          { sku: "MX-003", name: "Luxe сыйлық боксы", aliases: ["қорап", "бокс", "box", "gift"], open: 110, stockIn: 60, adj: -2, reorder: 25, cost: 3400, defaultPrice: 8900 },
-          { sku: "MX-004", name: "Спешелти кофе 1 кг", aliases: ["кофе", "coffee"], open: 140, stockIn: 80, adj: 0, reorder: 30, cost: 6500, defaultPrice: 14500 },
-          { sku: "MX-005", name: "Тығыз эко-шоппер", aliases: ["шоппер", "сөмке", "tote", "bag"], open: 22, stockIn: 10, adj: 0, reorder: 35, cost: 3100, defaultPrice: 7800 }
-        ],
-        sales: [
-          { date: "2026-11-04", product: "Термобөтелке Pro 750мл", qty: 92, price: 9500, discount: 0, costOverride: null, fee: 8300, paid: true, method: "QR Payment" },
-          { date: "2026-11-08", product: "Премиум аромашам", qty: 68, price: 12500, discount: 0, costOverride: 4600, fee: 0, paid: true, method: "Қолма-қол" },
-          { date: "2026-11-12", product: "Luxe сыйлық боксы", qty: 74, price: 8900, discount: 18600, fee: 6400, paid: true, method: "Карта" },
-          { date: "2026-11-16", product: "Спешелти кофе 1 кг", qty: 56, price: 14500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Аударым" },
-          { date: "2026-11-19", product: "Термобөтелке Pro 750мл", qty: 48, price: 9500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Қолма-қол" },
-          { date: "2026-11-23", product: "Премиум аромашам", qty: 54, price: 12500, discount: 15000, costOverride: null, fee: 6270, paid: true, method: "QR Payment" },
-          { date: "2026-11-26", product: "Luxe сыйлық боксы", qty: 28, price: 8900, discount: 0, costOverride: null, fee: 0, paid: false, method: "Карта" },
-          { date: "2026-11-30", product: "Спешелти кофе 1 кг", qty: 24, price: 14500, discount: 0, costOverride: null, fee: 3310, paid: true, method: "QR Payment" }
-        ],
-        returns: [{ date: "2026-11-21", product: "Luxe сыйлық боксы", qty: 8, amount: 71200, restock: true }],
-        expenses: [
-          { cat: "Жалдау", amount: 480000, paid: true },
-          { cat: "Еңбекақы қоры", amount: 560000, paid: true },
-          { cat: "Қаптама", amount: 95000, paid: true },
-          { cat: "Жеткізу", amount: 110000, paid: true },
-          { cat: "Коммуналдық", amount: 65000, paid: true },
-          { cat: "Маркетинг", amount: 180000, paid: false }
-        ]
-      };
-    }
-    if (lang === "EN") {
-      return {
-        businessName: "Merux Demo",
-        inventory: [
-          { sku: "MX-001", name: "Insulated Bottle Pro 750ml", aliases: ["bottle", "water", "бутыл"], open: 180, stockIn: 120, adj: -2, reorder: 40, cost: 4200, defaultPrice: 9500 },
-          { sku: "MX-002", name: "Artisan Candle Set", aliases: ["candle", "свеч", "шам"], open: 150, stockIn: 90, adj: 0, reorder: 35, cost: 4800, defaultPrice: 12500 },
-          { sku: "MX-003", name: "Luxe Gift Box", aliases: ["box", "gift", "короб", "қорап"], open: 110, stockIn: 60, adj: -2, reorder: 25, cost: 3400, defaultPrice: 8900 },
-          { sku: "MX-004", name: "Specialty Coffee 1kg", aliases: ["coffee", "beans", "кофе"], open: 140, stockIn: 80, adj: 0, reorder: 30, cost: 6500, defaultPrice: 14500 },
-          { sku: "MX-005", name: "Heavyweight Tote Bag", aliases: ["tote", "bag", "шоппер"], open: 22, stockIn: 10, adj: 0, reorder: 35, cost: 3100, defaultPrice: 7800 }
-        ],
-        sales: [
-          { date: "2026-11-04", product: "Insulated Bottle Pro 750ml", qty: 92, price: 9500, discount: 0, costOverride: null, fee: 8300, paid: true, method: "QR Payment" },
-          { date: "2026-11-08", product: "Artisan Candle Set", qty: 68, price: 12500, discount: 0, costOverride: 4600, fee: 0, paid: true, method: "Cash" },
-          { date: "2026-11-12", product: "Luxe Gift Box", qty: 74, price: 8900, discount: 18600, fee: 6400, paid: true, method: "Card" },
-          { date: "2026-11-16", product: "Specialty Coffee 1kg", qty: 56, price: 14500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Transfer" },
-          { date: "2026-11-19", product: "Insulated Bottle Pro 750ml", qty: 48, price: 9500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Cash" },
-          { date: "2026-11-23", product: "Artisan Candle Set", qty: 54, price: 12500, discount: 15000, costOverride: null, fee: 6270, paid: true, method: "QR Payment" },
-          { date: "2026-11-26", product: "Luxe Gift Box", qty: 28, price: 8900, discount: 0, costOverride: null, fee: 0, paid: false, method: "Card" },
-          { date: "2026-11-30", product: "Specialty Coffee 1kg", qty: 24, price: 14500, discount: 0, costOverride: null, fee: 3310, paid: true, method: "QR Payment" }
-        ],
-        returns: [{ date: "2026-11-21", product: "Luxe Gift Box", qty: 8, amount: 71200, restock: true }],
-        expenses: [
-          { cat: "Rent", amount: 480000, paid: true },
-          { cat: "Payroll", amount: 560000, paid: true },
-          { cat: "Packaging", amount: 95000, paid: true },
-          { cat: "Delivery", amount: 110000, paid: true },
-          { cat: "Utilities", amount: 65000, paid: true },
-          { cat: "Marketing", amount: 180000, paid: false }
-        ]
-      };
-    }
+    const businessName = lang === "KZ" ? "Менің бизнесім" : lang === "EN" ? "My Business" : "Мой бизнес";
     return {
-      businessName: "Демо Merux",
-      inventory: [
-        { sku: "MX-001", name: "Термобутылка Pro 750мл", aliases: ["бутыл", "бөтелке", "bottle"], open: 180, stockIn: 120, adj: -2, reorder: 40, cost: 4200, defaultPrice: 9500 },
-        { sku: "MX-002", name: "Аромасвеча Premium", aliases: ["свеч", "шам", "candle"], open: 150, stockIn: 90, adj: 0, reorder: 35, cost: 4800, defaultPrice: 12500 },
-        { sku: "MX-003", name: "Подарочный бокс Luxe", aliases: ["короб", "бокс", "қорап", "box"], open: 110, stockIn: 60, adj: -2, reorder: 25, cost: 3400, defaultPrice: 8900 },
-        { sku: "MX-004", name: "Кофе Спешелти 1 кг", aliases: ["кофе", "coffee"], open: 140, stockIn: 80, adj: 0, reorder: 30, cost: 6500, defaultPrice: 14500 },
-        { sku: "MX-005", name: "Эко-шоппер Плотный", aliases: ["шоппер", "сумк", "tote", "bag"], open: 22, stockIn: 10, adj: 0, reorder: 35, cost: 3100, defaultPrice: 7800 }
-      ],
-      sales: [
-        { date: "2026-11-04", product: "Термобутылка Pro 750мл", qty: 92, price: 9500, discount: 0, costOverride: null, fee: 8300, paid: true, method: "QR Payment" },
-        { date: "2026-11-08", product: "Аромасвеча Premium", qty: 68, price: 12500, discount: 0, costOverride: 4600, fee: 0, paid: true, method: "Наличные" },
-        { date: "2026-11-12", product: "Подарочный бокс Luxe", qty: 74, price: 8900, discount: 18600, fee: 6400, paid: true, method: "Карта" },
-        { date: "2026-11-16", product: "Кофе Спешелти 1 кг", qty: 56, price: 14500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Перевод" },
-        { date: "2026-11-19", product: "Термобутылка Pro 750мл", qty: 48, price: 9500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Наличные" },
-        { date: "2026-11-23", product: "Аромасвеча Premium", qty: 54, price: 12500, discount: 15000, costOverride: null, fee: 6270, paid: true, method: "QR Payment" },
-        { date: "2026-11-26", product: "Подарочный бокс Luxe", qty: 28, price: 8900, discount: 0, costOverride: null, fee: 0, paid: false, method: "Карта" },
-        { date: "2026-11-30", product: "Кофе Спешелти 1 кг", qty: 24, price: 14500, discount: 0, costOverride: null, fee: 3310, paid: true, method: "QR Payment" }
-      ],
-      returns: [{ date: "2026-11-21", product: "Подарочный бокс Luxe", qty: 8, amount: 71200, restock: true }],
-      expenses: [
-        { cat: "Аренда", amount: 480000, paid: true },
-        { cat: "ФОТ", amount: 560000, paid: true },
-        { cat: "Упаковка", amount: 95000, paid: true },
-        { cat: "Доставка", amount: 110000, paid: true },
-        { cat: "Коммунальные", amount: 65000, paid: true },
-        { cat: "Маркетинг", amount: 180000, paid: false }
-      ]
+      businessName,
+      inventory: [],
+      sales: [],
+      returns: [],
+      expenses: []
     };
   }
 
@@ -694,7 +611,7 @@
   }
 
   function storageKey(l) {
-    return `merux_data_v2_${l}`;
+    return `merux_data_v3_${l}`;
   }
 
   function loadData(l) {
@@ -833,14 +750,21 @@
     if (s4List) s4List.innerHTML = c.s4Bullets.map((b) => `<li>${CHECK_SVG}<span>${esc(b)}</span></li>`).join("");
     const s4Demo = document.getElementById("s4-demo");
     if (s4Demo) {
+      const fTitle = lang === "KZ" ? "Қолдау көрсетілетін форматтар мен қорғаныс" : lang === "EN" ? "Supported Formats & Data Safety" : "Поддерживаемые форматы и защита";
+      const fBadge = lang === "KZ" ? "10 МБ дейін" : lang === "EN" ? "Up to 10 MB" : "До 10 МБ";
+      const fNote = lang === "KZ"
+        ? "Алдымен алдын ала қарау көрсетіледі — деректер тек сіз растағаннан кейін қосылады. Әр аккаунт RLS арқылы оқшауланған."
+        : lang === "EN"
+        ? "Preview before apply — nothing is saved until you confirm. Every workspace is strictly isolated via Row Level Security."
+        : "Сначала показываем предпросмотр — данные сохраняются только после вашего подтверждения. Каждый аккаунт изолирован через RLS.";
       s4Demo.innerHTML = `
-        <div class="upload-demo-file"><span>november_sales_export.csv</span><span class="stage-status">Clean · 186 rows</span></div>
+        <div class="upload-demo-file"><span>${esc(fTitle)}</span><span class="stage-status">${esc(fBadge)}</span></div>
         <div class="ai-card-metrics" style="margin:0;">
-          <div class="ai-metric"><span>Duplicates Removed</span><strong class="warn">4</strong></div>
-          <div class="ai-metric"><span>Sales Extracted</span><strong class="pos">₸4,640,000</strong></div>
-          <div class="ai-metric"><span>Payment Fees</span><strong>₸24,280</strong></div>
+          <div class="ai-metric"><span>${esc(lang === "KZ" ? "Кестелер" : lang === "EN" ? "Spreadsheets" : "Таблицы")}</span><strong class="pos">.CSV · .XLSX</strong></div>
+          <div class="ai-metric"><span>${esc(lang === "KZ" ? "Құжаттар" : lang === "EN" ? "Documents" : "Документы")}</span><strong class="pos">.PDF</strong></div>
+          <div class="ai-metric"><span>${esc(lang === "KZ" ? "Чек фотосы" : lang === "EN" ? "Receipts" : "Фото чеков")}</span><strong class="pos">.PNG · .JPG</strong></div>
         </div>
-        <div class="upload-anomaly">${esc(lang === "KZ" ? "4 қайталанған жол (₸312,000) табылып, өшірілді." : lang === "EN" ? "Flagged & removed 4 duplicate rows (₸312,000) before merging." : "Найдено и удалено 4 дубля (₸312,000) перед добавлением в базу.")}</div>
+        <div class="upload-anomaly">${esc(fNote)}</div>
       `;
     }
 
@@ -1040,6 +964,14 @@
 
   // ==================== PERSONALIZED AI ENGINE ====================
   function runAnalysis(id) {
+    if (!data.sales.length && !data.expenses.length && !data.inventory.length) {
+      const emptyMsg = lang === "KZ"
+        ? "Жұмыс кеңістігі әзірге бос. Төмендегі скрепка арқылы Excel/CSV немесе чек жүктеңіз, не алғашқы сатылым/шығыныңызды жазыңыз — мен бірден нақты талдау жасаймын."
+        : lang === "EN"
+        ? "Your workspace is clean and ready. Attach an Excel/CSV file or receipt below, or type your first sale/expense — I'll run the analysis right away."
+        : "Рабочее пространство пока чистое. Загрузите первую таблицу (Excel/CSV) или чек через скрепку ниже, либо напишите о продажах и расходах в чат — я сразу сделаю точный разбор.";
+      return `<span class="ai-tag">Merux</span><div>${emptyMsg}</div>`;
+    }
     const m = computeMetrics();
     const top = m.ranked[0];
     const worst = m.ranked[m.ranked.length - 1];
