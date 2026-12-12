@@ -759,7 +759,7 @@ async function buildLiveWorkbookBuffer(lang, data, metrics) {
   wb.created = new Date();
 
   const kpiVals = {
-    biz: sanitizeExcelCell(data?.businessName || "Demo Microbusiness"),
+    biz: sanitizeExcelCell(data?.businessName || "Merux Demo"),
     exportedAt: new Date().toISOString().slice(0, 10),
     grossRev: Number(metrics?.grossRev || 0),
     refunds: Number(metrics?.refunds || 0),

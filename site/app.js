@@ -113,7 +113,7 @@
         ["Экспорт в Excel v1.1 в любой момент", "Все 4 локализованные версии .xlsx готовы к скачиванию."]
       ],
       s3ExportTitle: "Нужен файл? Выгрузите готовый Excel",
-      s3ExportDesc: "ИИ работает на той же точной финансовой модели, что и наши таблицы MicroBiz Tracker v1.1.",
+      s3ExportDesc: "ИИ работает на той же точной финансовой модели, что и шаблоны Merux v1.1.",
       closingTitle: "Готовы увидеть, сколько ваш бизнес зарабатывает на самом деле?",
       closingText: "Откройте ИИ-чат с уже загруженными демо-данными: нажмите на любой анализ или напишите свою первую продажу.",
       closingBtn: "Открыть Merux Чат",
@@ -288,7 +288,7 @@
         ["Кез келген уақытта Excel v1.1 экспорты", "Барлық 4 .xlsx нұсқасы жүктеуге дайын."]
       ],
       s3ExportTitle: "Файл керек пе? Дайын Excel жүктеңіз",
-      s3ExportDesc: "ИИ дәл сол MicroBiz Tracker v1.1 қаржы моделімен жұмыс істейді.",
+      s3ExportDesc: "ИИ дәл сол Merux v1.1 қаржы моделімен жұмыс істейді.",
       closingTitle: "Бизнесіңіздің нақты қанша табатынын көруге дайынсыз ба?",
       closingText: "Демо-деректері бар ИИ-чатты ашыңыз: кез келген талдауды басыңыз немесе алғашқы сатылымыңызды жазыңыз.",
       closingBtn: "Merux Чатын ашу",
@@ -462,7 +462,7 @@
         ["Export to Excel v1.1 anytime", "All 4 localized .xlsx editions stay ready to download."]
       ],
       s3ExportTitle: "Need a file? Download the Excel edition",
-      s3ExportDesc: "Merux runs on the exact same verified financial model as MicroBiz Tracker v1.1.",
+      s3ExportDesc: "Merux runs on the exact same verified financial model as Merux Workbook v1.1.",
       closingTitle: "Ready to see what your business actually earns?",
       closingText: "Open the AI workspace with demo data already loaded—run a one-click analysis or type your first sale right now.",
       closingBtn: "Launch Merux Chat",
@@ -532,7 +532,7 @@
   function defaultData(lang) {
     if (lang === "KZ") {
       return {
-        businessName: "Демо Микробизнес",
+        businessName: "Демо Merux",
         inventory: [
           { sku: "MB-001", name: "Көп реттік бөтелке", aliases: ["бөтелке", "бутыл", "bottle"], open: 40, stockIn: 20, adj: -1, reorder: 10, cost: 1500, defaultPrice: 4500 },
           { sku: "MB-002", name: "Қолдан жасалған шам", aliases: ["шам", "свеч", "candle"], open: 25, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 6500 },
@@ -593,7 +593,7 @@
       };
     }
     return {
-      businessName: "Демо Микробизнес",
+      businessName: "Демо Merux",
       inventory: [
         { sku: "MB-001", name: "Многоразовая бутылка", aliases: ["бутыл", "бөтелке", "bottle"], open: 40, stockIn: 20, adj: -1, reorder: 10, cost: 1500, defaultPrice: 4500 },
         { sku: "MB-002", name: "Свеча ручной работы", aliases: ["свеч", "шам", "candle"], open: 25, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 6500 },
@@ -910,17 +910,17 @@
       <h3>${esc(c.s3ExportTitle)}</h3>
       <p>${esc(c.s3ExportDesc)}</p>
       <div class="export-list">
-        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_RU.xlsx" download>
-          <span>MicroBiz Tracker v1.1 · Русский</span><span class="export-tag">KZT .xlsx</span>
+        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_RU.xlsx" download="Merux_Template_v1.1_RU.xlsx">
+          <span>Merux Шаблон v1.1 · Русский</span><span class="export-tag">KZT .xlsx</span>
         </a>
-        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_KZ.xlsx" download>
-          <span>MicroBiz Tracker v1.1 · Қазақша</span><span class="export-tag">KZT .xlsx</span>
+        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_KZ.xlsx" download="Merux_Template_v1.1_KZ.xlsx">
+          <span>Merux Үлгі v1.1 · Қазақша</span><span class="export-tag">KZT .xlsx</span>
         </a>
-        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_EN.xlsx" download>
-          <span>MicroBiz Tracker v1.1 · English</span><span class="export-tag">KZT .xlsx</span>
+        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_EN.xlsx" download="Merux_Template_v1.1_EN.xlsx">
+          <span>Merux Workbook v1.1 · English</span><span class="export-tag">KZT .xlsx</span>
         </a>
-        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_US_Etsy.xlsx" download>
-          <span>MicroBiz Tracker v1.1 · International</span><span class="export-tag">USD .xlsx</span>
+        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_US_Etsy.xlsx" download="Merux_Template_v1.1_USD.xlsx">
+          <span>Merux Workbook v1.1 · International</span><span class="export-tag">USD .xlsx</span>
         </a>
       </div>
     `;
