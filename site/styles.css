@@ -2286,3 +2286,70 @@ body {
     place-items: center;
   }
 }
+
+/* ==================== MERU CRYSTAL AGENT MASCOT ==================== */
+.meru-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.meru-mascot {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.meru-mascot .meru-body {
+  transform-origin: 20px 20px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.meru-mascot .meru-core {
+  transition: fill 0.3s ease;
+}
+
+.meru-mascot .meru-eye {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: meru-blink 5.2s ease-in-out infinite;
+}
+
+.meru-mascot[data-state="thinking"] .meru-body {
+  animation: meru-think 1.4s ease-in-out infinite;
+}
+
+.meru-mascot[data-state="thinking"] .meru-core {
+  fill: #38bdf8;
+}
+
+.meru-mascot[data-state="alert"] .meru-core {
+  fill: #d97706;
+}
+
+.meru-mascot[data-state="positive"] .meru-core {
+  fill: #059669;
+}
+
+.meru-mascot[data-state="positive"] .meru-body {
+  transform: translateY(-2px) scale(1.04);
+}
+
+@keyframes meru-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%, 97% { transform: scaleY(0.12); }
+}
+
+@keyframes meru-think {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2px) rotate(-5deg); }
+  75% { transform: translateY(-2px) rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meru-mascot .meru-eye,
+  .meru-mascot[data-state="thinking"] .meru-body {
+    animation: none;
+  }
+}

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Merux — понятный учёт продаж, комиссий, расходов и склада для малого бизнеса. Загрузите выписку или напишите в чат — получите чистую прибыль без формул." />
   <title>Merux — Чистая прибыль и учёт для малого бизнеса</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -20,8 +21,10 @@
       <nav class="nav" aria-label="Primary navigation">
         <a href="#top" class="brand" id="nav-home">
           <span class="brand-glyph" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 18V6l8 7 8-7v12" />
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+              <polygon points="16,3 27,11.5 23,26.5 9,26.5 5,11.5" fill="rgba(255,255,255,0.12)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="16,3 27,11.5 16,16" fill="currentColor" fill-opacity="0.92"/>
+              <polygon points="16,16 23,26.5 16,23 9,26.5" fill="#10B981"/>
             </svg>
           </span>
           <span class="brand-name">Merux</span>
@@ -57,6 +60,20 @@
         </div>
 
         <div class="hero-inner">
+          <div class="meru-hero-badge" aria-hidden="true">
+            <svg class="meru-mascot" data-state="idle" width="38" height="38" viewBox="0 0 40 40" fill="none">
+              <g class="meru-body">
+                <polygon class="meru-shell" points="20,3 34,13.5 29,34 11,34 6,13.5" fill="#0B1220" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="round"/>
+                <polygon class="meru-facet-top" points="20,3 34,13.5 20,19" fill="#1E293B"/>
+                <polygon class="meru-facet-left" points="20,3 6,13.5 20,19" fill="#334155"/>
+                <polygon class="meru-core" points="20,19 29,34 20,29.5 11,34" fill="#10B981"/>
+                <g class="meru-eyes">
+                  <rect class="meru-eye" x="14.5" y="16.5" width="3" height="4.2" rx="1.5" fill="#F8FAFC"/>
+                  <rect class="meru-eye" x="22.5" y="16.5" width="3" height="4.2" rx="1.5" fill="#F8FAFC"/>
+                </g>
+              </g>
+            </svg>
+          </div>
           <h1 class="hero-title" data-i18n="heroTitle">Узнайте, сколько бизнес зарабатывает на самом деле.</h1>
           <p class="hero-lead" data-i18n="heroLead">
             Платёжные приложения показывают оборот, а не чистую прибыль. Напишите Merux о продажах или скиньте выписку PDF/Excel — через 30 секунд увидите реальную маржу, комиссии и товары к дозакупу.
@@ -240,8 +257,10 @@
       <div class="sidebar-top">
         <button type="button" class="brand brand-btn" id="btn-back-home">
           <span class="brand-glyph" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 18V6l8 7 8-7v12" />
+            <svg width="19" height="19" viewBox="0 0 32 32" fill="none">
+              <polygon points="16,3 27,11.5 23,26.5 9,26.5 5,11.5" fill="rgba(255,255,255,0.12)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="16,3 27,11.5 16,16" fill="currentColor" fill-opacity="0.92"/>
+              <polygon points="16,16 23,26.5 16,23 9,26.5" fill="#10B981"/>
             </svg>
           </span>
           <span class="brand-name">Merux</span>
@@ -290,6 +309,18 @@
           <button type="button" class="mobile-menu-btn" id="btn-toggle-sidebar" aria-label="Toggle sidebar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
+          <svg id="meru-mascot" class="meru-mascot meru-mascot-chat" data-state="idle" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <g class="meru-body">
+              <polygon class="meru-shell" points="20,3 34,13.5 29,34 11,34 6,13.5" fill="#0B1220" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="round"/>
+              <polygon class="meru-facet-top" points="20,3 34,13.5 20,19" fill="#1E293B"/>
+              <polygon class="meru-facet-left" points="20,3 6,13.5 20,19" fill="#334155"/>
+              <polygon class="meru-core" points="20,19 29,34 20,29.5 11,34" fill="#10B981"/>
+              <g class="meru-eyes">
+                <rect class="meru-eye" x="14.5" y="16.5" width="3" height="4.2" rx="1.5" fill="#F8FAFC"/>
+                <rect class="meru-eye" x="22.5" y="16.5" width="3" height="4.2" rx="1.5" fill="#F8FAFC"/>
+              </g>
+            </g>
+          </svg>
           <div>
             <div class="chat-title" data-i18n="chatHeaderTitle">Merux Analyst</div>
             <div class="chat-sub" id="chat-header-sub"></div>

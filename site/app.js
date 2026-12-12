@@ -1210,8 +1210,20 @@
     const priorHistory = chatHistory.slice(-10);
     pushHistory("user", text);
 
-    // Try live Merux AI backend first when connected
+  let meruStateTimer = null;
+  function setMeruState(state, autoResetMs = 0) {
+    const el = document.getElementById("meru-mascot");
+    if (!el) return;
+    clearTimeout(meruStateTimer);
+    el.setAttribute("data-state", state);
+    if (autoResetMs > 0) {
+      meruStateTimer = setTimeout(() => el.setAttribute("data-state", "idle"), autoResetMs);
+    }
+  }
+
+  // Try live Merux AI backend first when connected
     if (apiReady) {
+      setMeruState("thinking");
       const lbl = lang === "KZ" ? "Талдау жүргізілуде..." : lang === "EN" ? "Analyzing..." : "Анализирую...";
       const node = appendMsg("ai", `<div class="thinking-line"><span class="thinking-bar" aria-hidden="true"></span><span>${lbl}</span></div>`);
       try {
@@ -1221,6 +1233,7 @@
           body: JSON.stringify({ message: text, lang, data, metrics: computeMetrics(), history: priorHistory })
         });
         if (res.status === 429) {
+          setMeruState("alert", 4000);
           node.remove();
           return;
         }
@@ -1236,17 +1249,22 @@
             : "";
           const replyHtml = esc(payload.reply || "").replace(/\n/g, "<br/>");
           node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag">${esc(tagText)}</span>${hlHtml}<div>${replyHtml}</div>`;
+          const hasWarn = Array.isArray(payload.highlights) && payload.highlights.some((h) => h.tone === "warn");
+          setMeruState(hasWarn ? "alert" : "positive", 3800);
           pushHistory("assistant", payload.reply || "");
           const box = document.getElementById("chat-messages");
           box.scrollTop = box.scrollHeight;
           return;
         }
-        if (payload.mode === "error") {
+        if (payload.mode === "error" || payload.mode === "unavailable") {
+          setMeruState("alert", 4500);
           node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(payload.error)}</div>`;
           return;
         }
+        setMeruState("idle");
         node.remove();
       } catch (_) {
+        setMeruState("idle");
         node.remove();
       }
     }
@@ -1448,6 +1466,7 @@
     const c = COPY[lang];
     appendMsg("user", `${esc(file.name)} (${Math.max(1, Math.round(file.size / 1024))} KB)`);
     const lbl = lang === "KZ" ? "Файл өңделуде..." : lang === "EN" ? "Analyzing file..." : "Анализирую файл...";
+    setMeruState("thinking");
     const node = appendMsg("ai", `<div class="thinking-line"><span class="thinking-bar" aria-hidden="true"></span><span>${lbl}</span></div>`);
 
     try {
@@ -1460,14 +1479,17 @@
         body: fd
       });
       if (res.status === 429 || res.status === 413 || res.status === 415) {
+        setMeruState("alert", 4000);
         node.remove();
         return;
       }
       const payload = await res.json();
       if (!res.ok || payload.error) {
+        setMeruState("alert", 4500);
         node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(payload.error || "Upload failed")}</div>`;
         return;
       }
+      setMeruState(Array.isArray(payload.anomalies) && payload.anomalies.length ? "alert" : "positive", 4000);
 
       const actions = Array.isArray(payload.extracted_actions) ? payload.extracted_actions : [];
       const uid = `up-${uploadSeq++}`;
