@@ -85,13 +85,13 @@
         "Учитывает возвраты, не ломая историю прошлых продаж"
       ],
       s1Cta: "Попробовать записать продажу в чате",
-      s1MockUser: "Продал 2 свечи по 6500 по QR, скидка 500",
+      s1MockUser: "Продал 10 аромасвечей по 12 500 ₸ через QR",
       s1MockAi: "Готово! Продажа добавлена в журнал, склад обновлён.",
       s1MockKvs: [
-        ["Чистая продажа", "₸12,500"],
-        ["Комиссия оплаты", "₸125"],
-        ["Себестоимость", "₸3,600"],
-        ["Чистая маржа", "+₸8,775"]
+        ["Чистая продажа", "₸125,000"],
+        ["Комиссия оплаты", "₸1,190"],
+        ["Себестоимость", "₸48,000"],
+        ["Чистая маржа", "+₸75,810"]
       ],
       s2Title: "Персональная аналитика бизнеса в один клик.",
       s2Text: "Не знаете, что спросить у аналитика? Просто нажмите на готовый сценарий — ИИ проверит ваши реальные продажи, расходы, комиссии и остатки и выдаст понятный план действий на неделю.",
@@ -99,12 +99,12 @@
       s2Cta: "Запустить живой разбор прибыли",
       s2DiagTitle: "Автоматическая диагностика магазина",
       s2DiagRows: [
-        ["Чистая выручка (после возвратов)", "₸47,200"],
-        ["Валовая маржа бизнеса", "64.6%"],
-        ["Операционный результат", "₸16,190"],
-        ["Доля безналичных QR-оплат", "50.7%"]
+        ["Чистая выручка (после возвратов)", "₸4,568,800"],
+        ["Валовая маржа бизнеса", "58.3%"],
+        ["Операционный результат", "₸1,330,120"],
+        ["Доля безналичных QR/карт", "55.2%"]
       ],
-      s2DiagCallout: "Рекомендация ИИ: Сделайте упор на «Свеча ручной работы» и дозакупите «Шоппер из хлопка» (осталось 6 шт.).",
+      s2DiagCallout: "Рекомендация ИИ: Сделайте упор на «Аромасвеча Premium» и дозакупите «Эко-шоппер Плотный» (осталось 32 шт. при пороге 35).",
       s3Title: "Создано для реальных продавцов, на трёх языках.",
       s3Text: "Учтены все повседневные задачи малого бизнеса: учёт в тенге, комиссии оплат и эквайринга, три языка (русский, казахский, английский) и выгрузка в Excel в один клик.",
       s3Points: [
@@ -260,13 +260,13 @@
         "Қайтаруларды бұрынғы тарихты бұзбай бөлек тіркейді"
       ],
       s1Cta: "Чатта сатылым жазып көру",
-      s1MockUser: "QR арқылы 2 шамды 6500-ден саттым, жеңілдік 500",
+      s1MockUser: "QR арқылы 10 аромашамды 12 500 ₸-ден саттым",
       s1MockAi: "Дайын! Сатылым журналға қосылды, қойма жаңартылды.",
       s1MockKvs: [
-        ["Таза сатылым", "₸12,500"],
-        ["Төлем комиссиясы", "₸125"],
-        ["Өзіндік құн", "₸3,600"],
-        ["Таза пайда", "+₸8,775"]
+        ["Таза сатылым", "₸125,000"],
+        ["Төлем комиссиясы", "₸1,190"],
+        ["Өзіндік құн", "₸48,000"],
+        ["Таза пайда", "+₸75,810"]
       ],
       s2Title: "Бір батырмамен жеке бизнес-талдау.",
       s2Text: "Не сұрау керегін білмейсіз бе? Дайын батырманы басыңыз — ИИ нақты сатылым, шығын және қалдықтарды тексеріп, апталық нақты кеңестер береді.",
@@ -274,12 +274,12 @@
       s2Cta: "Тікелей пайда талдауын бастау",
       s2DiagTitle: "Дүкеннің автоматты диагностикасы",
       s2DiagRows: [
-        ["Таза түсім (қайтарулардан кейін)", "₸47,200"],
-        ["Жалпы маржа", "64.6%"],
-        ["Операциялық нәтиже", "₸16,190"],
-        ["QR төлемдер үлесі", "50.7%"]
+        ["Таза түсім (қайтарулардан кейін)", "₸4,568,800"],
+        ["Жалпы маржа", "58.3%"],
+        ["Операциялық нәтиже", "₸1,330,120"],
+        ["QR/карта төлемдер үлесі", "55.2%"]
       ],
-      s2DiagCallout: "ИИ кеңесі: «Қолдан жасалған шам» сатылымын күшейтіңіз және «Мақта шоппер» (6 дана қалды) дозакуп жасаңыз.",
+      s2DiagCallout: "ИИ кеңесі: «Премиум аромашам» сатылымын күшейтіңіз және «Тығыз эко-шоппер» (32 дана қалды) дозакуп жасаңыз.",
       s3Title: "Нақты сатушылар үшін үш тілде жасалған.",
       s3Text: "Теңге, төлем комиссиялары және үш тіл (қазақша, орысша, ағылшынша). Қажет болса, дайын Excel файлын бір батырмамен жүктеп алыңыз.",
       s3Points: [
@@ -434,13 +434,13 @@
         "Logs refunds cleanly without overwriting historical sales"
       ],
       s1Cta: "Try logging a sale in chat",
-      s1MockUser: "Sold 2 candles at 6500 via QR, 500 discount",
+      s1MockUser: "Sold 10 artisan candle sets at 12,500 ₸ via QR",
       s1MockAi: "Done! Sale recorded and inventory updated.",
       s1MockKvs: [
-        ["Net Sale", "₸12,500"],
-        ["Payment Fee", "₸125"],
-        ["Est. COGS", "₸3,600"],
-        ["Net Margin", "+₸8,775"]
+        ["Net Sale", "₸125,000"],
+        ["Payment Fee", "₸1,190"],
+        ["Est. COGS", "₸48,000"],
+        ["Net Margin", "+₸75,810"]
       ],
       s2Title: "Personalized business analyses in one click.",
       s2Text: "Not sure what to ask? Click a specialized analysis and Merux inspects your real margins, fees, returns, and stock—then gives you a clear weekly action plan.",
@@ -448,12 +448,12 @@
       s2Cta: "Run a live profit diagnosis",
       s2DiagTitle: "Automated Store Diagnostic",
       s2DiagRows: [
-        ["Net Revenue (after refunds)", "₸47,200"],
-        ["Gross Margin", "64.6%"],
-        ["Operating Result", "₸16,190"],
-        ["QR Payment Share", "50.7%"]
+        ["Net Revenue (after refunds)", "₸4,568,800"],
+        ["Gross Margin", "58.3%"],
+        ["Operating Result", "₸1,330,120"],
+        ["QR & Card Share", "55.2%"]
       ],
-      s2DiagCallout: "AI Recommendation: Double down on Handmade Candles and reorder Canvas Tote Bags (6 left).",
+      s2DiagCallout: "AI Recommendation: Double down on Artisan Candle Sets and reorder Heavyweight Tote Bags (32 left vs 35 threshold).",
       s3Title: "Built for real sellers, ready in three languages.",
       s3Text: "Tailored for everyday microbusinesses: local currency formatting, automatic payment fee tracking, three languages, plus 1-click export to Excel whenever you need a file.",
       s3Points: [
@@ -534,91 +534,91 @@
       return {
         businessName: "Демо Merux",
         inventory: [
-          { sku: "MB-001", name: "Көп реттік бөтелке", aliases: ["бөтелке", "бутыл", "bottle"], open: 40, stockIn: 20, adj: -1, reorder: 10, cost: 1500, defaultPrice: 4500 },
-          { sku: "MB-002", name: "Қолдан жасалған шам", aliases: ["шам", "свеч", "candle"], open: 25, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 6500 },
-          { sku: "MB-003", name: "Сыйлық қорабы", aliases: ["қорап", "короб", "box", "gift"], open: 15, stockIn: 5, adj: -1, reorder: 5, cost: 750, defaultPrice: 2200 },
-          { sku: "MB-004", name: "Кофе дәндері 250г", aliases: ["кофе", "coffee"], open: 30, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 3500 },
-          { sku: "MB-005", name: "Мақта шоппер", aliases: ["шоппер", "сөмке", "tote", "bag"], open: 4, stockIn: 2, adj: 0, reorder: 8, cost: 2100, defaultPrice: 5200 }
+          { sku: "MX-001", name: "Термобөтелке Pro 750мл", aliases: ["бөтелке", "бутыл", "bottle"], open: 180, stockIn: 120, adj: -2, reorder: 40, cost: 4200, defaultPrice: 9500 },
+          { sku: "MX-002", name: "Премиум аромашам", aliases: ["шам", "свеч", "candle"], open: 150, stockIn: 90, adj: 0, reorder: 35, cost: 4800, defaultPrice: 12500 },
+          { sku: "MX-003", name: "Luxe сыйлық боксы", aliases: ["қорап", "бокс", "box", "gift"], open: 110, stockIn: 60, adj: -2, reorder: 25, cost: 3400, defaultPrice: 8900 },
+          { sku: "MX-004", name: "Спешелти кофе 1 кг", aliases: ["кофе", "coffee"], open: 140, stockIn: 80, adj: 0, reorder: 30, cost: 6500, defaultPrice: 14500 },
+          { sku: "MX-005", name: "Тығыз эко-шоппер", aliases: ["шоппер", "сөмке", "tote", "bag"], open: 22, stockIn: 10, adj: 0, reorder: 35, cost: 3100, defaultPrice: 7800 }
         ],
         sales: [
-          { date: "2026-11-01", product: "Көп реттік бөтелке", qty: 2, price: 4500, discount: 0, costOverride: null, fee: 90, paid: true, method: "QR Payment" },
-          { date: "2026-11-02", product: "Қолдан жасалған шам", qty: 1, price: 6500, discount: 0, costOverride: 1700, fee: 0, paid: true, method: "Қолма-қол" },
-          { date: "2026-11-03", product: "Сыйлық қорабы", qty: 3, price: 2200, discount: 300, costOverride: null, fee: 60, paid: true, method: "Карта" },
-          { date: "2026-11-04", product: "Кофе дәндері 250г", qty: 2, price: 3500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Аударым" },
-          { date: "2026-11-05", product: "Көп реттік бөтелке", qty: 1, price: 4500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Қолма-қол" },
-          { date: "2026-11-06", product: "Қолдан жасалған шам", qty: 2, price: 6500, discount: 500, costOverride: null, fee: 125, paid: true, method: "QR Payment" },
-          { date: "2026-11-07", product: "Сыйлық қорабы", qty: 2, price: 2200, discount: 0, costOverride: null, fee: 0, paid: false, method: "Карта" },
-          { date: "2026-11-30", product: "Кофе дәндері 250г", qty: 1, price: 3500, discount: 0, costOverride: null, fee: 35, paid: true, method: "QR Payment" }
+          { date: "2026-11-04", product: "Термобөтелке Pro 750мл", qty: 92, price: 9500, discount: 0, costOverride: null, fee: 8300, paid: true, method: "QR Payment" },
+          { date: "2026-11-08", product: "Премиум аромашам", qty: 68, price: 12500, discount: 0, costOverride: 4600, fee: 0, paid: true, method: "Қолма-қол" },
+          { date: "2026-11-12", product: "Luxe сыйлық боксы", qty: 74, price: 8900, discount: 18600, fee: 6400, paid: true, method: "Карта" },
+          { date: "2026-11-16", product: "Спешелти кофе 1 кг", qty: 56, price: 14500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Аударым" },
+          { date: "2026-11-19", product: "Термобөтелке Pro 750мл", qty: 48, price: 9500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Қолма-қол" },
+          { date: "2026-11-23", product: "Премиум аромашам", qty: 54, price: 12500, discount: 15000, costOverride: null, fee: 6270, paid: true, method: "QR Payment" },
+          { date: "2026-11-26", product: "Luxe сыйлық боксы", qty: 28, price: 8900, discount: 0, costOverride: null, fee: 0, paid: false, method: "Карта" },
+          { date: "2026-11-30", product: "Спешелти кофе 1 кг", qty: 24, price: 14500, discount: 0, costOverride: null, fee: 3310, paid: true, method: "QR Payment" }
         ],
-        returns: [{ date: "2026-11-10", product: "Сыйлық қорабы", qty: 1, amount: 2100, restock: true }],
+        returns: [{ date: "2026-11-21", product: "Luxe сыйлық боксы", qty: 8, amount: 71200, restock: true }],
         expenses: [
-          { cat: "Жалдау", amount: 5000, paid: true },
-          { cat: "Қаптама", amount: 2500, paid: true },
-          { cat: "Жеткізу", amount: 1200, paid: true },
-          { cat: "Коммуналдық", amount: 4500, paid: true },
-          { cat: "Маркетинг", amount: 3000, paid: false },
-          { cat: "Комиссия", amount: 800, paid: true }
+          { cat: "Жалдау", amount: 480000, paid: true },
+          { cat: "Еңбекақы қоры", amount: 560000, paid: true },
+          { cat: "Қаптама", amount: 95000, paid: true },
+          { cat: "Жеткізу", amount: 110000, paid: true },
+          { cat: "Коммуналдық", amount: 65000, paid: true },
+          { cat: "Маркетинг", amount: 180000, paid: false }
         ]
       };
     }
     if (lang === "EN") {
       return {
-        businessName: "Demo Microbusiness",
+        businessName: "Merux Demo",
         inventory: [
-          { sku: "MB-001", name: "Reusable Water Bottle", aliases: ["bottle", "water", "бутыл"], open: 40, stockIn: 20, adj: -1, reorder: 10, cost: 1500, defaultPrice: 4500 },
-          { sku: "MB-002", name: "Handmade Candle", aliases: ["candle", "свеч", "шам"], open: 25, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 6500 },
-          { sku: "MB-003", name: "Gift Box", aliases: ["box", "gift", "короб", "қорап"], open: 15, stockIn: 5, adj: -1, reorder: 5, cost: 750, defaultPrice: 2200 },
-          { sku: "MB-004", name: "Coffee Beans 250g", aliases: ["coffee", "beans", "кофе"], open: 30, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 3500 },
-          { sku: "MB-005", name: "Canvas Tote Bag", aliases: ["tote", "bag", "шоппер"], open: 4, stockIn: 2, adj: 0, reorder: 8, cost: 2100, defaultPrice: 5200 }
+          { sku: "MX-001", name: "Insulated Bottle Pro 750ml", aliases: ["bottle", "water", "бутыл"], open: 180, stockIn: 120, adj: -2, reorder: 40, cost: 4200, defaultPrice: 9500 },
+          { sku: "MX-002", name: "Artisan Candle Set", aliases: ["candle", "свеч", "шам"], open: 150, stockIn: 90, adj: 0, reorder: 35, cost: 4800, defaultPrice: 12500 },
+          { sku: "MX-003", name: "Luxe Gift Box", aliases: ["box", "gift", "короб", "қорап"], open: 110, stockIn: 60, adj: -2, reorder: 25, cost: 3400, defaultPrice: 8900 },
+          { sku: "MX-004", name: "Specialty Coffee 1kg", aliases: ["coffee", "beans", "кофе"], open: 140, stockIn: 80, adj: 0, reorder: 30, cost: 6500, defaultPrice: 14500 },
+          { sku: "MX-005", name: "Heavyweight Tote Bag", aliases: ["tote", "bag", "шоппер"], open: 22, stockIn: 10, adj: 0, reorder: 35, cost: 3100, defaultPrice: 7800 }
         ],
         sales: [
-          { date: "2026-11-01", product: "Reusable Water Bottle", qty: 2, price: 4500, discount: 0, costOverride: null, fee: 90, paid: true, method: "QR Payment" },
-          { date: "2026-11-02", product: "Handmade Candle", qty: 1, price: 6500, discount: 0, costOverride: 1700, fee: 0, paid: true, method: "Cash" },
-          { date: "2026-11-03", product: "Gift Box", qty: 3, price: 2200, discount: 300, costOverride: null, fee: 60, paid: true, method: "Card" },
-          { date: "2026-11-04", product: "Coffee Beans 250g", qty: 2, price: 3500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Transfer" },
-          { date: "2026-11-05", product: "Reusable Water Bottle", qty: 1, price: 4500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Cash" },
-          { date: "2026-11-06", product: "Handmade Candle", qty: 2, price: 6500, discount: 500, costOverride: null, fee: 125, paid: true, method: "QR Payment" },
-          { date: "2026-11-07", product: "Gift Box", qty: 2, price: 2200, discount: 0, costOverride: null, fee: 0, paid: false, method: "Card" },
-          { date: "2026-11-30", product: "Coffee Beans 250g", qty: 1, price: 3500, discount: 0, costOverride: null, fee: 35, paid: true, method: "QR Payment" }
+          { date: "2026-11-04", product: "Insulated Bottle Pro 750ml", qty: 92, price: 9500, discount: 0, costOverride: null, fee: 8300, paid: true, method: "QR Payment" },
+          { date: "2026-11-08", product: "Artisan Candle Set", qty: 68, price: 12500, discount: 0, costOverride: 4600, fee: 0, paid: true, method: "Cash" },
+          { date: "2026-11-12", product: "Luxe Gift Box", qty: 74, price: 8900, discount: 18600, fee: 6400, paid: true, method: "Card" },
+          { date: "2026-11-16", product: "Specialty Coffee 1kg", qty: 56, price: 14500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Transfer" },
+          { date: "2026-11-19", product: "Insulated Bottle Pro 750ml", qty: 48, price: 9500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Cash" },
+          { date: "2026-11-23", product: "Artisan Candle Set", qty: 54, price: 12500, discount: 15000, costOverride: null, fee: 6270, paid: true, method: "QR Payment" },
+          { date: "2026-11-26", product: "Luxe Gift Box", qty: 28, price: 8900, discount: 0, costOverride: null, fee: 0, paid: false, method: "Card" },
+          { date: "2026-11-30", product: "Specialty Coffee 1kg", qty: 24, price: 14500, discount: 0, costOverride: null, fee: 3310, paid: true, method: "QR Payment" }
         ],
-        returns: [{ date: "2026-11-10", product: "Gift Box", qty: 1, amount: 2100, restock: true }],
+        returns: [{ date: "2026-11-21", product: "Luxe Gift Box", qty: 8, amount: 71200, restock: true }],
         expenses: [
-          { cat: "Rent", amount: 5000, paid: true },
-          { cat: "Supplies", amount: 2500, paid: true },
-          { cat: "Transport", amount: 1200, paid: true },
-          { cat: "Utilities", amount: 4500, paid: true },
-          { cat: "Marketing", amount: 3000, paid: false },
-          { cat: "Payment Fees", amount: 800, paid: true }
+          { cat: "Rent", amount: 480000, paid: true },
+          { cat: "Payroll", amount: 560000, paid: true },
+          { cat: "Packaging", amount: 95000, paid: true },
+          { cat: "Delivery", amount: 110000, paid: true },
+          { cat: "Utilities", amount: 65000, paid: true },
+          { cat: "Marketing", amount: 180000, paid: false }
         ]
       };
     }
     return {
       businessName: "Демо Merux",
       inventory: [
-        { sku: "MB-001", name: "Многоразовая бутылка", aliases: ["бутыл", "бөтелке", "bottle"], open: 40, stockIn: 20, adj: -1, reorder: 10, cost: 1500, defaultPrice: 4500 },
-        { sku: "MB-002", name: "Свеча ручной работы", aliases: ["свеч", "шам", "candle"], open: 25, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 6500 },
-        { sku: "MB-003", name: "Подарочная коробка", aliases: ["короб", "қорап", "box", "gift"], open: 15, stockIn: 5, adj: -1, reorder: 5, cost: 750, defaultPrice: 2200 },
-        { sku: "MB-004", name: "Кофе в зёрнах 250г", aliases: ["кофе", "coffee"], open: 30, stockIn: 10, adj: 0, reorder: 8, cost: 1800, defaultPrice: 3500 },
-        { sku: "MB-005", name: "Шоппер из хлопка", aliases: ["шоппер", "сумк", "tote", "bag"], open: 4, stockIn: 2, adj: 0, reorder: 8, cost: 2100, defaultPrice: 5200 }
+        { sku: "MX-001", name: "Термобутылка Pro 750мл", aliases: ["бутыл", "бөтелке", "bottle"], open: 180, stockIn: 120, adj: -2, reorder: 40, cost: 4200, defaultPrice: 9500 },
+        { sku: "MX-002", name: "Аромасвеча Premium", aliases: ["свеч", "шам", "candle"], open: 150, stockIn: 90, adj: 0, reorder: 35, cost: 4800, defaultPrice: 12500 },
+        { sku: "MX-003", name: "Подарочный бокс Luxe", aliases: ["короб", "бокс", "қорап", "box"], open: 110, stockIn: 60, adj: -2, reorder: 25, cost: 3400, defaultPrice: 8900 },
+        { sku: "MX-004", name: "Кофе Спешелти 1 кг", aliases: ["кофе", "coffee"], open: 140, stockIn: 80, adj: 0, reorder: 30, cost: 6500, defaultPrice: 14500 },
+        { sku: "MX-005", name: "Эко-шоппер Плотный", aliases: ["шоппер", "сумк", "tote", "bag"], open: 22, stockIn: 10, adj: 0, reorder: 35, cost: 3100, defaultPrice: 7800 }
       ],
       sales: [
-        { date: "2026-11-01", product: "Многоразовая бутылка", qty: 2, price: 4500, discount: 0, costOverride: null, fee: 90, paid: true, method: "QR Payment" },
-        { date: "2026-11-02", product: "Свеча ручной работы", qty: 1, price: 6500, discount: 0, costOverride: 1700, fee: 0, paid: true, method: "Наличные" },
-        { date: "2026-11-03", product: "Подарочная коробка", qty: 3, price: 2200, discount: 300, costOverride: null, fee: 60, paid: true, method: "Карта" },
-        { date: "2026-11-04", product: "Кофе в зёрнах 250г", qty: 2, price: 3500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Перевод" },
-        { date: "2026-11-05", product: "Многоразовая бутылка", qty: 1, price: 4500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Наличные" },
-        { date: "2026-11-06", product: "Свеча ручной работы", qty: 2, price: 6500, discount: 500, costOverride: null, fee: 125, paid: true, method: "QR Payment" },
-        { date: "2026-11-07", product: "Подарочная коробка", qty: 2, price: 2200, discount: 0, costOverride: null, fee: 0, paid: false, method: "Карта" },
-        { date: "2026-11-30", product: "Кофе в зёрнах 250г", qty: 1, price: 3500, discount: 0, costOverride: null, fee: 35, paid: true, method: "QR Payment" }
+        { date: "2026-11-04", product: "Термобутылка Pro 750мл", qty: 92, price: 9500, discount: 0, costOverride: null, fee: 8300, paid: true, method: "QR Payment" },
+        { date: "2026-11-08", product: "Аромасвеча Premium", qty: 68, price: 12500, discount: 0, costOverride: 4600, fee: 0, paid: true, method: "Наличные" },
+        { date: "2026-11-12", product: "Подарочный бокс Luxe", qty: 74, price: 8900, discount: 18600, fee: 6400, paid: true, method: "Карта" },
+        { date: "2026-11-16", product: "Кофе Спешелти 1 кг", qty: 56, price: 14500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Перевод" },
+        { date: "2026-11-19", product: "Термобутылка Pro 750мл", qty: 48, price: 9500, discount: 0, costOverride: null, fee: 0, paid: true, method: "Наличные" },
+        { date: "2026-11-23", product: "Аромасвеча Premium", qty: 54, price: 12500, discount: 15000, costOverride: null, fee: 6270, paid: true, method: "QR Payment" },
+        { date: "2026-11-26", product: "Подарочный бокс Luxe", qty: 28, price: 8900, discount: 0, costOverride: null, fee: 0, paid: false, method: "Карта" },
+        { date: "2026-11-30", product: "Кофе Спешелти 1 кг", qty: 24, price: 14500, discount: 0, costOverride: null, fee: 3310, paid: true, method: "QR Payment" }
       ],
-      returns: [{ date: "2026-11-10", product: "Подарочная коробка", qty: 1, amount: 2100, restock: true }],
+      returns: [{ date: "2026-11-21", product: "Подарочный бокс Luxe", qty: 8, amount: 71200, restock: true }],
       expenses: [
-        { cat: "Аренда", amount: 5000, paid: true },
-        { cat: "Упаковка", amount: 2500, paid: true },
-        { cat: "Доставка", amount: 1200, paid: true },
-        { cat: "Коммунальные", amount: 4500, paid: true },
-        { cat: "Маркетинг", amount: 3000, paid: false },
-        { cat: "Комиссии", amount: 800, paid: true }
+        { cat: "Аренда", amount: 480000, paid: true },
+        { cat: "ФОТ", amount: 560000, paid: true },
+        { cat: "Упаковка", amount: 95000, paid: true },
+        { cat: "Доставка", amount: 110000, paid: true },
+        { cat: "Коммунальные", amount: 65000, paid: true },
+        { cat: "Маркетинг", amount: 180000, paid: false }
       ]
     };
   }
@@ -712,7 +712,7 @@
   }
 
   function storageKey(l) {
-    return `profit_ai_data_${l}`;
+    return `merux_data_v2_${l}`;
   }
 
   function loadData(l) {
@@ -852,13 +852,13 @@
     const s4Demo = document.getElementById("s4-demo");
     if (s4Demo) {
       s4Demo.innerHTML = `
-        <div class="upload-demo-file"><span>november_sales_export.csv</span><span class="stage-status">Clean · 24 rows</span></div>
+        <div class="upload-demo-file"><span>november_sales_export.csv</span><span class="stage-status">Clean · 186 rows</span></div>
         <div class="ai-card-metrics" style="margin:0;">
-          <div class="ai-metric"><span>Duplicates Removed</span><strong class="warn">2</strong></div>
-          <div class="ai-metric"><span>Sales Extracted</span><strong class="pos">₸148,500</strong></div>
-          <div class="ai-metric"><span>Payment Fees</span><strong>₸1,410</strong></div>
+          <div class="ai-metric"><span>Duplicates Removed</span><strong class="warn">4</strong></div>
+          <div class="ai-metric"><span>Sales Extracted</span><strong class="pos">₸4,640,000</strong></div>
+          <div class="ai-metric"><span>Payment Fees</span><strong>₸24,280</strong></div>
         </div>
-        <div class="upload-anomaly">${esc(lang === "KZ" ? "2 қайталанған жол табылып, өшірілді." : lang === "EN" ? "Flagged & removed 2 duplicate rows before merging." : "Найдено и удалено 2 дубля перед добавлением в базу.")}</div>
+        <div class="upload-anomaly">${esc(lang === "KZ" ? "4 қайталанған жол (₸312,000) табылып, өшірілді." : lang === "EN" ? "Flagged & removed 4 duplicate rows (₸312,000) before merging." : "Найдено и удалено 4 дубля (₸312,000) перед добавлением в базу.")}</div>
       `;
     }
 
@@ -977,12 +977,12 @@
     const c = COPY[lang];
     const slider = document.getElementById("sim-orders");
     if (!slider) return;
-    const orders = Number(slider.value || 45);
-    const avgOrder = 7040;
+    const orders = Number(slider.value || 320);
+    const avgOrder = 14800;
     const rev = orders * avgOrder;
-    const cogs = Math.round(rev * 0.354);
-    const kaspiFee = Math.round(rev * 0.51 * 0.0095);
-    const fixedExp = 14000;
+    const cogs = Math.round(rev * 0.417);
+    const kaspiFee = Math.round(rev * 0.55 * 0.0095);
+    const fixedExp = 1310000;
     const netProfit = rev - cogs - kaspiFee - fixedExp;
 
     document.getElementById("sim-label").textContent = c.simLabel;
