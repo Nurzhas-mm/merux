@@ -1,17 +1,17 @@
 :root {
   --bg: #ffffff;
-  --bg-soft: #f6f8fb;
-  --bg-obsidian: #0b1220;
-  --bg-obsidian-2: #121c30;
-  --ink: #0b1220;
-  --ink-2: #334155;
-  --ink-3: #4b5a70;
-  --border: #e5eaf1;
-  --border-strong: #cfd8e4;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: #eff6ff;
-  --emerald: #0f766e;
+  --bg-soft: #f4faf7;
+  --bg-obsidian: #052e26;
+  --bg-obsidian-2: #0a3d33;
+  --ink: #07221c;
+  --ink-2: #2f4b44;
+  --ink-3: #47635c;
+  --border: #e1ece7;
+  --border-strong: #c5dad1;
+  --accent: #047857;
+  --accent-hover: #065f46;
+  --accent-soft: #ecfdf5;
+  --emerald: #059669;
   --emerald-bg: #ecfdf5;
   --amber: #b45309;
   --amber-bg: #fffbeb;
@@ -20,8 +20,8 @@
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
-  --shadow-soft: 0 10px 34px -10px rgb(11 18 32 / 0.08), 0 2px 8px -2px rgb(11 18 32 / 0.04);
-  --shadow-stage: 0 28px 64px -20px rgb(11 18 32 / 0.14), 0 4px 16px -4px rgb(11 18 32 / 0.06);
+  --shadow-soft: 0 10px 34px -10px rgb(5 46 38 / 0.08), 0 2px 8px -2px rgb(5 46 38 / 0.04);
+  --shadow-stage: 0 28px 64px -20px rgb(5 46 38 / 0.14), 0 4px 16px -4px rgb(5 46 38 / 0.06);
   --font-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -45,7 +45,7 @@ body {
 }
 
 ::selection {
-  background: #dbeafe;
+  background: #d1fae5;
   color: var(--ink);
 }
 
@@ -288,7 +288,7 @@ body {
   position: relative;
   overflow: hidden;
   padding: 4.8rem 1.5rem 4.6rem;
-  background: radial-gradient(70% 58% at 50% 0%, #eff6ff 0%, #ffffff 74%);
+  background: radial-gradient(70% 58% at 50% 0%, #ecfdf5 0%, #ffffff 74%);
 }
 
 .hero-backdrop {
@@ -301,7 +301,7 @@ body {
 .hero-grid-pattern {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-image: radial-gradient(#a7c9bc 1px, transparent 1px);
   background-size: 26px 26px;
   opacity: 0.55;
   mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 10%, transparent 80%);
@@ -1233,7 +1233,7 @@ body {
 .export-tag {
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: #93c5fd;
+  color: #6ee7b7;
 }
 
 /* Closing CTA */
@@ -2343,7 +2343,7 @@ body {
 
 .meru-mascot[data-state="thinking"] .meru-eye,
 .meru-mascot[data-state="thinking"] .meru-spark {
-  fill: #38bdf8;
+  fill: #34d399;
 }
 
 .meru-mascot[data-state="alert"] .meru-eye,
