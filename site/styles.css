@@ -2306,7 +2306,8 @@ body {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.meru-mascot .meru-core {
+.meru-mascot .meru-core,
+.meru-mascot .meru-spark {
   transition: fill 0.3s ease;
 }
 
@@ -2320,16 +2321,20 @@ body {
   animation: meru-think 1.4s ease-in-out infinite;
 }
 
-.meru-mascot[data-state="thinking"] .meru-core {
+.meru-mascot[data-state="thinking"] .meru-spark {
   fill: #38bdf8;
 }
 
 .meru-mascot[data-state="alert"] .meru-core {
-  fill: #d97706;
+  fill: #b45309;
 }
 
-.meru-mascot[data-state="positive"] .meru-core {
-  fill: #059669;
+.meru-mascot[data-state="alert"] .meru-spark {
+  fill: #fbbf24;
+}
+
+.meru-mascot[data-state="positive"] .meru-spark {
+  fill: #a7f3d0;
 }
 
 .meru-mascot[data-state="positive"] .meru-body {
