@@ -40,8 +40,35 @@
         ["RU · KZ · EN", "Три языка без формул"],
         ["Excel v1.1", "Выгрузка в 1 клик"]
       ],
-      simLabel: "Симулятор: заказов в месяц",
-      simStats: ["Выручка / мес", "Комиссии оплат", "Чистая прибыль"],
+      diagExpLabel: "Интерактивный разбор сценариев",
+      diagExpBadge: "Без выдуманных цифр",
+      diagStepLabels: ["Что проверяет", "Что находит", "Что вы получаете"],
+      diagScenarios: [
+        {
+          tab: "P&L и касса",
+          checks: "Выручку, себестоимость, закупы товара и авансы.",
+          finds: "Почему прибыль на бумаге есть, а свободных денег в кассе не хватает.",
+          result: "Чёткое разделение операционной прибыли и реального Cash Flow."
+        },
+        {
+          tab: "Комиссии и возвраты",
+          checks: "Эквайринг, обратную логистику, скидки и отменённые заказы.",
+          finds: "Заказы, в которых доставка и комиссии съедают всю торговую наценку.",
+          result: "Точная картина скрытых потерь по каждому каналу продаж."
+        },
+        {
+          tab: "Слабые товары",
+          checks: "Маржинальность и долю прибыли по каждой позиции каталога.",
+          finds: "Товары, которые продаются в минус или замораживают оборотные деньги.",
+          result: "Понятный список позиций на пересмотр цены или вывод из продажи."
+        },
+        {
+          tab: "Чистота учёта",
+          checks: "Дубликаты строк, разные названия одного SKU и сверку кассы.",
+          finds: "Задвоенные сделки, расхождения в отчётах и незамеченные недостачи.",
+          result: "Очищенная финансовая база без часов ручной сверки в таблицах."
+        }
+      ],
       heroDemos: [
         {
           chip: "Где я теряю деньги?",
@@ -100,7 +127,7 @@
       s2DiagTitle: "Что Merux проверяет автоматически",
       s2DiagRows: [
         ["Дубликаты заказов и накладных", "Отсекаются до расчёта"],
-        ["Возвраты и обратная доставка", "Выручка 0, логистика в убыток"],
+        ["Возвраты и обратная доставка", "Выручка обнуляется, логистика в убыток"],
         ["Убыточные товары и каналы", "Отрицательная маржа сразу видна"],
         ["Закупы, CapEx и сверка кассы", "Отдельный расчёт Cash Flow"]
       ],
@@ -209,8 +236,35 @@
         ["RU · KZ · EN", "Формуласыз үш тіл"],
         ["Excel v1.1", "1 батырмамен жүктеу"]
       ],
-      simLabel: "Симулятор: айына тапсырыс саны",
-      simStats: ["Айлық түсім", "Төлем комиссиясы", "Таза пайда"],
+      diagExpLabel: "Сценарийлер бойынша интерактивті талдау",
+      diagExpBadge: "Ойдан шығарылған сансыз",
+      diagStepLabels: ["Нені тексереді", "Нені анықтайды", "Нәтижесі"],
+      diagScenarios: [
+        {
+          tab: "P&L және касса",
+          checks: "Түсім, өзіндік құн, тауар сатып алу және алдын ала төлемдер.",
+          finds: "Қағазда пайда бар, бірақ кассада бос ақша неге жетпейтінін.",
+          result: "Операциялық пайда мен нақты Cash Flow бөлек әрі анық көрінеді."
+        },
+        {
+          tab: "Комиссия мен қайтару",
+          checks: "Эквайринг, кері жеткізу, жеңілдік және бас тартылған тапсырыстар.",
+          finds: "Жеткізу мен комиссия бүкіл үстемеақыны жеп қоятын сатылымдар.",
+          result: "Әр сату арнасы бойынша жасырын шығындардың нақты картасы."
+        },
+        {
+          tab: "Әлсіз тауарлар",
+          checks: "Каталогтағы әр позицияның маржасы мен пайдадағы үлесі.",
+          finds: "Зиянға сатылып жатқан немесе айналым ақшасын байлап тұрған тауарлар.",
+          result: "Бағаны қайта қарауға немесе алып тастауға дайын тізім."
+        },
+        {
+          tab: "Есеп тазалығы",
+          checks: "Қайталанған жолдар, бір тауардың әртүрлі атауы және касса сәйкестігі.",
+          finds: "Қосарланған мәмілелер, есептегі ауытқулар мен байқалмаған жетіспеушілік.",
+          result: "Кестеде қолмен салыстырмай-ақ тазартылған нақты қаржы базасы."
+        }
+      ],
       heroDemos: [
         {
           chip: "Ақшаны қайда жоғалтып жатырмын?",
@@ -269,7 +323,7 @@
       s2DiagTitle: "Merux автоматты түрде нені тексереді",
       s2DiagRows: [
         ["Қайталанған тапсырыстар", "Есепке дейін өшіріледі"],
-        ["Қайтару және логистика", "Түсім 0, жеткізу шығынға"],
+        ["Қайтару және логистика", "Түсім нөлденеді, жеткізу шығынға"],
         ["Тиімсіз тауар мен арна", "Теріс маржа бірден белгіленеді"],
         ["Сатып алу және касса сәйкестігі", "Cash Flow бөлек есептеледі"]
       ],
@@ -377,8 +431,35 @@
         ["RU · KZ · EN", "Zero spreadsheet jargon"],
         ["Excel v1.1", "1-click workbook export"]
       ],
-      simLabel: "Simulate monthly orders",
-      simStats: ["Monthly Revenue", "Payment Fees", "Est. Net Profit"],
+      diagExpLabel: "Interactive Diagnostic Scenarios",
+      diagExpBadge: "Zero Fake Numbers",
+      diagStepLabels: ["Inspects", "Uncovers", "Delivers"],
+      diagScenarios: [
+        {
+          tab: "P&L vs Cash Flow",
+          checks: "Revenue, COGS, stock prepayments, and capital expenses.",
+          finds: "Why paper profit looks healthy while cash in the register feels tight.",
+          result: "Clean separation between operating profit and real cash flow."
+        },
+        {
+          tab: "Fees & Returns",
+          checks: "Payment processing fees, reverse logistics, discounts, and cancellations.",
+          finds: "Orders where delivery costs and commissions silently erase margin.",
+          result: "A clear breakdown of hidden leaks across every sales channel."
+        },
+        {
+          tab: "Weak SKUs",
+          checks: "Unit margin and profit contribution for every product in your catalog.",
+          finds: "Items selling at a loss or locking up working capital.",
+          result: "An actionable shortlist to reprice, bundle, or discontinue."
+        },
+        {
+          tab: "Data Hygiene",
+          checks: "Duplicate rows, inconsistent SKU names, and register reconciliation.",
+          finds: "Double-counted orders, split product labels, and unnoticed shortages.",
+          result: "A clean, verified ledger without hours of manual spreadsheet checks."
+        }
+      ],
       heroDemos: [
         {
           chip: "Where am I losing money?",
@@ -524,6 +605,7 @@
 
   let lang = "RU";
   let heroDemoIdx = 0;
+  let activeDiagIdx = 0;
   let data = null;
   let apiReady = false;
   let chatHistory = [];
@@ -806,7 +888,7 @@
       ${c.s2DiagRows.map(([k, v]) => `<div class="diag-row"><span>${esc(k)}</span><span class="diag-num">${esc(v)}</span></div>`).join("")}
       <div class="diag-callout">${esc(c.s2DiagCallout)}</div>
     `;
-    renderSimulator();
+    renderDiagExplorer();
 
     // Showcase 3
     document.getElementById("s3-points").innerHTML = c.s3Points.map(([t, d]) => `
@@ -879,50 +961,44 @@
     `).join("");
   }
 
-  function renderSimulator() {
+  function renderDiagExplorer() {
     const c = COPY[lang];
-    const slider = document.getElementById("sim-orders");
-    if (!slider) return;
-    const orders = Number(slider.value || 320);
-    const avgOrder = 14800;
-    const rev = orders * avgOrder;
-    const cogs = Math.round(rev * 0.417);
-    const kaspiFee = Math.round(rev * 0.55 * 0.0095);
-    const fixedExp = 1310000;
-    const netProfit = rev - cogs - kaspiFee - fixedExp;
+    const pillsEl = document.getElementById("diag-exp-pills");
+    const flowEl = document.getElementById("diag-exp-flow");
+    if (!pillsEl || !flowEl || !c.diagScenarios) return;
 
-    document.getElementById("sim-label").textContent = c.simLabel;
-    document.getElementById("sim-orders-val").textContent = `${orders} / mo`;
+    const lblEl = document.getElementById("diag-exp-label");
+    const badgeEl = document.getElementById("diag-exp-badge");
+    if (lblEl) lblEl.textContent = c.diagExpLabel;
+    if (badgeEl) badgeEl.textContent = c.diagExpBadge;
 
-    // Build crisp 6-point SVG area curve scaling with orders
-    const pts = [0.42, 0.54, 0.61, 0.76, 0.88, 1.0].map((f, i) => {
-      const x = Math.round((i / 5) * 320);
-      const scale = Math.min(1, orders / 200);
-      const y = Math.round(70 - (14 + scale * 50) * f);
-      return [x, y];
+    if (activeDiagIdx >= c.diagScenarios.length) activeDiagIdx = 0;
+    const sc = c.diagScenarios[activeDiagIdx];
+
+    pillsEl.innerHTML = c.diagScenarios.map((item, idx) => `
+      <button type="button" class="diag-exp-pill${idx === activeDiagIdx ? " active" : ""}" role="tab" aria-selected="${idx === activeDiagIdx ? "true" : "false"}" data-diag-idx="${idx}">${esc(item.tab)}</button>
+    `).join("");
+
+    pillsEl.querySelectorAll("[data-diag-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDiagIdx = Number(btn.getAttribute("data-diag-idx")) || 0;
+        renderDiagExplorer();
+      });
     });
-    const lineD = pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`).join(" ");
-    const areaD = `${lineD} L320 74 L0 74 Z`;
-    const last = pts[pts.length - 1];
 
-    document.getElementById("sim-svg-wrap").innerHTML = `
-      <svg viewBox="0 0 320 76" width="100%" height="76" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="simGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01"/>
-          </linearGradient>
-        </defs>
-        <path d="${areaD}" fill="url(#simGrad)"/>
-        <path d="${lineD}" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="${last[0]}" cy="${last[1]}" r="4" fill="#2563eb"/>
-      </svg>
-    `;
-
-    document.getElementById("sim-summary").innerHTML = `
-      <div class="sim-stat"><span>${esc(c.simStats[0])}</span><strong>${fmtKzt(rev)}</strong></div>
-      <div class="sim-stat"><span>${esc(c.simStats[1])}</span><strong>${fmtKzt(kaspiFee)}</strong></div>
-      <div class="sim-stat"><span>${esc(c.simStats[2])}</span><strong class="pos">${fmtKzt(netProfit)}</strong></div>
+    flowEl.innerHTML = `
+      <div class="diag-step">
+        <span class="diag-step-kicker">${esc(c.diagStepLabels[0])}</span>
+        <p>${esc(sc.checks)}</p>
+      </div>
+      <div class="diag-step">
+        <span class="diag-step-kicker">${esc(c.diagStepLabels[1])}</span>
+        <p>${esc(sc.finds)}</p>
+      </div>
+      <div class="diag-step outcome">
+        <span class="diag-step-kicker">${esc(c.diagStepLabels[2])}</span>
+        <p>${esc(sc.result)}</p>
+      </div>
     `;
   }
 
@@ -1928,11 +2004,6 @@
     document.getElementById("btn-toggle-sidebar").addEventListener("click", () => {
       document.getElementById("chat-sidebar").classList.toggle("open");
     });
-
-    const simSlider = document.getElementById("sim-orders");
-    if (simSlider) {
-      simSlider.addEventListener("input", renderSimulator);
-    }
 
     // Scroll progress hairline
     const prog = document.getElementById("scroll-progress");
