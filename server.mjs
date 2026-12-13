@@ -1305,15 +1305,20 @@ function serveStatic(req, res, urlPath) {
     return;
   }
   const ROOT_ICON_MAP = {
-    "/favicon.ico": "/site/favicon.ico",
-    "/favicon.png": "/site/merux-favicon-64.png",
-    "/merux-favicon-64.png": "/site/merux-favicon-64.png",
-    "/merux-favicon-32.png": "/site/merux-favicon-32.png",
-    "/merux-apple-icon.png": "/site/merux-apple-icon.png",
-    "/apple-touch-icon.png": "/site/merux-apple-icon.png",
-    "/apple-touch-icon-precomposed.png": "/site/merux-apple-icon.png",
-    "/apple-touch-icon-180x180.png": "/site/merux-apple-icon.png",
-    "/apple-touch-icon-180x180-precomposed.png": "/site/merux-apple-icon.png"
+    "/favicon.ico": "/site/merux-crystal-v5.ico",
+    "/merux-crystal-v5.ico": "/site/merux-crystal-v5.ico",
+    "/merux-crystal-16.png": "/site/merux-crystal-16.png",
+    "/merux-crystal-32.png": "/site/merux-crystal-32.png",
+    "/merux-crystal-64.png": "/site/merux-crystal-64.png",
+    "/merux-crystal-180.png": "/site/merux-crystal-180.png",
+    "/favicon.png": "/site/merux-crystal-64.png",
+    "/merux-favicon-64.png": "/site/merux-crystal-64.png",
+    "/merux-favicon-32.png": "/site/merux-crystal-32.png",
+    "/merux-apple-icon.png": "/site/merux-crystal-180.png",
+    "/apple-touch-icon.png": "/site/merux-crystal-180.png",
+    "/apple-touch-icon-precomposed.png": "/site/merux-crystal-180.png",
+    "/apple-touch-icon-180x180.png": "/site/merux-crystal-180.png",
+    "/apple-touch-icon-180x180-precomposed.png": "/site/merux-crystal-180.png"
   };
   if (ROOT_ICON_MAP[cleanPath]) cleanPath = ROOT_ICON_MAP[cleanPath];
   if (cleanPath.endsWith("/")) cleanPath += "index.html";
@@ -1333,12 +1338,17 @@ function serveStatic(req, res, urlPath) {
     }
     const ext = path.extname(fullPath).toLowerCase();
     const isIcon = ext === ".ico" || ext === ".png" || ext === ".svg";
+    const isCodeOrHtml = ext === ".html" || ext === ".js" || ext === ".mjs" || ext === ".css";
     const headers = {
       ...SECURITY_HEADERS,
       "Content-Type": MIME[ext] || "application/octet-stream",
       "Content-Length": stat.size
     };
-    if (isIcon) headers["Cache-Control"] = "public, max-age=3600";
+    if (isCodeOrHtml) {
+      headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
+    } else if (isIcon) {
+      headers["Cache-Control"] = "public, max-age=3600";
+    }
     res.writeHead(200, headers);
     if (req.method === "HEAD") {
       res.end();

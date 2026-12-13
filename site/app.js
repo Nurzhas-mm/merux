@@ -2041,15 +2041,23 @@
   }
 
   function refreshTabFavicon() {
-    // Force WebKit/Safari & Chromium to evict stale host monogram ("R") and repaint tab icon
     const head = document.head;
     if (!head) return;
-    const link = document.createElement("link");
-    link.rel = "icon";
-    link.type = "image/png";
-    link.sizes = "64x64";
-    link.href = "/merux-favicon-64.png?v=4";
-    head.appendChild(link);
+    head.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach((el) => el.remove());
+    const icons = [
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/merux-crystal-32.png" },
+      { rel: "icon", type: "image/png", sizes: "16x16", href: "/merux-crystal-16.png" },
+      { rel: "icon", type: "image/png", sizes: "64x64", href: "/merux-crystal-64.png" },
+      { rel: "shortcut icon", type: "image/x-icon", sizes: "any", href: "/merux-crystal-v5.ico" }
+    ];
+    for (const ic of icons) {
+      const link = document.createElement("link");
+      link.rel = ic.rel;
+      link.type = ic.type;
+      link.sizes = ic.sizes;
+      link.href = ic.href;
+      head.appendChild(link);
+    }
   }
 
   function initMascotEyeTracking() {

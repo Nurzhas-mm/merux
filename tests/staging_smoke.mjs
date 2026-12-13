@@ -18,9 +18,9 @@ async function smoke() {
   console.log(`Running Merux Staging Smoke Suite against ${BASE}...\n`);
   const tests = [
     { name: "health", url: `${BASE}/api/health`, expect: 200 },
-    { name: "favicon_ico", url: `${BASE}/favicon.ico`, expect: 200, assertBytesMin: 1000 },
-    { name: "favicon_png64", url: `${BASE}/merux-favicon-64.png`, expect: 200, assertBytesMin: 1000 },
-    { name: "apple_touch_icon", url: `${BASE}/apple-touch-icon-precomposed.png`, expect: 200, assertBytesMin: 1000 },
+    { name: "favicon_ico_v5", url: `${BASE}/merux-crystal-v5.ico`, expect: 200, assertBytesMin: 10000 },
+    { name: "favicon_png32", url: `${BASE}/merux-crystal-32.png`, expect: 200, assertBytesMin: 1000 },
+    { name: "apple_touch_icon", url: `${BASE}/apple-touch-icon-precomposed.png`, expect: 200, assertBytesMin: 4000 },
     { name: "config", url: `${BASE}/api/config`, expect: 200 },
     { name: "status", url: `${BASE}/api/status`, expect: 200 },
     { name: "workspace_401", url: `${BASE}/api/workspace`, expect: 401 },
