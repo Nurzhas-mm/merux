@@ -1,0 +1,34 @@
+{
+  "case_id": "case_026",
+  "vertical": "fashion_showroom",
+  "lang": "ru",
+  "business_name": "Sulu Studio",
+  "city": "Алматы",
+  "prompt": "Бизнес: Sulu Studio (Алматы). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 360 000 ₸, ФОТ 1 560 000 ₸, коммуналка и расходники 330 000 ₸. Курс доллара 470 ₸, доставка карго 2500 ₸/кг, реклама в Instagram $1545. По факту пересчёта в кассе наличными лежит 2 074 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 20838900,
+    "cogs": 12308044,
+    "fees": 1463534,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 726150,
+    "tax": 625167,
+    "opex": 3250000,
+    "waste": 0,
+    "cash_shortage": 134000,
+    "pnl_net_profit": 2332005,
+    "pnl_margin_pct": 11.19,
+    "cash_flow": 2332005,
+    "negative_skus": {
+      "Пальто кашемир зима": -192726
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "fx_cargo_cogs",
+    "negative_margin_sku",
+    "ru_kz_sku_mix"
+  ]
+}

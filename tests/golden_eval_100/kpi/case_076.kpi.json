@@ -1,0 +1,36 @@
+{
+  "case_id": "case_076",
+  "vertical": "construction_hardware",
+  "lang": "ru",
+  "business_name": "Saryarka Electro",
+  "city": "Караганда",
+  "prompt": "Бизнес: Saryarka Electro (Караганда). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 780 000 ₸, ФОТ 890 000 ₸, коммуналка и расходники 180 000 ₸. По факту пересчёта в кассе наличными лежит 3 429 500 ₸. В этом же месяце отправили 1 470 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 20327500,
+    "cogs": 12453640,
+    "fees": 2164642,
+    "deliv": 500367,
+    "return_deliv_loss": 27475,
+    "ad_kzt": 936485,
+    "tax": 813100,
+    "opex": 1850000,
+    "waste": 0,
+    "cash_shortage": 78000,
+    "pnl_net_profit": 1531266,
+    "pnl_margin_pct": 7.53,
+    "cash_flow": 61266,
+    "negative_skus": {
+      "Перфоратор SDS-Plus": -3744,
+      "Смеситель латунь Loft (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

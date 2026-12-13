@@ -1,0 +1,35 @@
+{
+  "case_id": "case_008",
+  "vertical": "kaspi_electronics",
+  "lang": "ru",
+  "business_name": "Jetisu Mobile",
+  "city": "Алматы",
+  "prompt": "Бизнес: Jetisu Mobile (Алматы). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 2 370 000 ₸, ФОТ 2 710 000 ₸, коммуналка и расходники 560 000 ₸. По факту пересчёта в кассе наличными лежит 11 601 400 ₸. В этом же месяце отправили 5 330 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 45736400,
+    "cogs": 29835100,
+    "fees": 2130468,
+    "deliv": 434538,
+    "return_deliv_loss": 37366,
+    "ad_kzt": 893563,
+    "tax": 1829456,
+    "opex": 5640000,
+    "waste": 0,
+    "cash_shortage": 203000,
+    "pnl_net_profit": 4770276,
+    "pnl_margin_pct": 10.43,
+    "cash_flow": -559724,
+    "negative_skus": {
+      "Умные часы Watch X (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "case_078",
+  "vertical": "construction_hardware",
+  "lang": "mixed",
+  "business_name": "Nomad Hardware",
+  "city": "Атырау",
+  "prompt": "Бизнес: Nomad Hardware (Атырау). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 390 000 ₸, ФОТ 1 580 000 ₸, коммуналка и расходники 330 000 ₸. По факту пересчёта в кассе наличными лежит 5 365 000 ₸. Владелец забрал себе из кассы 1 020 000 ₸ на личные нужды (записал как расход — проверь, правильно ли это). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 32222500,
+    "cogs": 19304800,
+    "fees": 3429056,
+    "deliv": 785379,
+    "return_deliv_loss": 36267,
+    "ad_kzt": 1422317,
+    "tax": 966675,
+    "opex": 3300000,
+    "waste": 0,
+    "cash_shortage": 187000,
+    "pnl_net_profit": 2827272,
+    "pnl_margin_pct": 8.77,
+    "cash_flow": 1807272,
+    "negative_skus": {
+      "Перфоратор SDS-Plus": -5928,
+      "Смеситель латунь Loft (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "negative_margin_sku",
+    "owner_draw_confusion",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

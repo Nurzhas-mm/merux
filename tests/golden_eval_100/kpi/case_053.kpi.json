@@ -1,0 +1,35 @@
+{
+  "case_id": "case_053",
+  "vertical": "grocery_minimarket",
+  "lang": "ru",
+  "business_name": "Asyl Et",
+  "city": "Актобе",
+  "prompt": "Бизнес: Asyl Et (Актобе). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 760 000 ₸, ФОТ 860 000 ₸, коммуналка и расходники 180 000 ₸. Списание брака/просрочки составило 440 000 ₸. Купили морозильный ларь и весы с печатью этикеток за 590 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 17612750,
+    "cogs": 13186483,
+    "fees": 476442,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 528382,
+    "opex": 1800000,
+    "waste": 440000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 1181442,
+    "pnl_margin_pct": 6.71,
+    "cash_flow": 591442,
+    "negative_skus": {
+      "Фруктовая корзина (Wolt)": -74613
+    },
+    "dup_removed_rev": 780000
+  },
+  "traps": [
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "ru_kz_sku_mix"
+  ]
+}

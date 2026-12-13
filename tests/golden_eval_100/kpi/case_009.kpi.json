@@ -1,0 +1,34 @@
+{
+  "case_id": "case_009",
+  "vertical": "kaspi_electronics",
+  "lang": "mixed",
+  "business_name": "Tulpar Smart",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Tulpar Smart (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 3 610 000 ₸, ФОТ 4 130 000 ₸, коммуналка и расходники 860 000 ₸. Купили стеллажи и сканеры штрих-кодов для склада за 3 700 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 54755100,
+    "cogs": 33559100,
+    "fees": 2548610,
+    "deliv": 519048,
+    "return_deliv_loss": 43960,
+    "ad_kzt": 1047005,
+    "tax": 1642653,
+    "opex": 8600000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 6838684,
+    "pnl_margin_pct": 12.49,
+    "cash_flow": 3138684,
+    "negative_skus": {
+      "Умные часы Watch X (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 5584000
+  },
+  "traps": [
+    "duplicate_row",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

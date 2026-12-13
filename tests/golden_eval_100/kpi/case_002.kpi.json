@@ -1,0 +1,35 @@
+{
+  "case_id": "case_002",
+  "vertical": "kaspi_electronics",
+  "lang": "ru",
+  "business_name": "Steppe Gadgets",
+  "city": "Алматы",
+  "prompt": "Бизнес: Steppe Gadgets (Алматы). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 110 000 ₸, ФОТ 1 270 000 ₸, коммуналка и расходники 260 000 ₸. По факту пересчёта в кассе наличными лежит 5 765 700 ₸. Клиенты-юрлица ещё не оплатили счета на 1 740 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 22754900,
+    "cogs": 14588440,
+    "fees": 1068360,
+    "deliv": 218168,
+    "return_deliv_loss": 18683,
+    "ad_kzt": 509650,
+    "tax": 682647,
+    "opex": 2640000,
+    "waste": 0,
+    "cash_shortage": 69000,
+    "pnl_net_profit": 2978636,
+    "pnl_margin_pct": 13.09,
+    "cash_flow": 1238636,
+    "negative_skus": {
+      "Умные часы Watch X (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cash_shortage",
+    "cogs_spike",
+    "negative_margin_sku",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

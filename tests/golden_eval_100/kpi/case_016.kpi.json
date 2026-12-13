@@ -1,0 +1,35 @@
+{
+  "case_id": "case_016",
+  "vertical": "horeca_coffee_food",
+  "lang": "ru",
+  "business_name": "Tengri Doner & Coffee",
+  "city": "Караганда",
+  "prompt": "Бизнес: Tengri Doner & Coffee (Караганда). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 740 000 ₸, ФОТ 840 000 ₸, коммуналка и расходники 180 000 ₸. Списание брака/просрочки составило 200 000 ₸. По факту пересчёта в кассе наличными лежит 1 560 450 ₸. В этом же месяце отправили 2 020 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 6853400,
+    "cogs": 2534405,
+    "fees": 288923,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 274136,
+    "opex": 1760000,
+    "waste": 200000,
+    "cash_shortage": 129000,
+    "pnl_net_profit": 1666936,
+    "pnl_margin_pct": 24.32,
+    "cash_flow": -353064,
+    "negative_skus": {
+      "Круассан с лососем": -52055
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

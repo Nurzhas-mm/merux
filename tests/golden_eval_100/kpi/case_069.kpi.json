@@ -1,0 +1,34 @@
+{
+  "case_id": "case_069",
+  "vertical": "flowers_gifts",
+  "lang": "mixed",
+  "business_name": "Nura Flowers",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Nura Flowers (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 2 070 000 ₸, ФОТ 2 370 000 ₸, коммуналка и расходники 490 000 ₸. Списание брака/просрочки составило 554 000 ₸. Купили холодильную камеру для цветов за 1 850 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 27823500,
+    "cogs": 16351859,
+    "fees": 850654,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 834705,
+    "opex": 4930000,
+    "waste": 554000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 4302282,
+    "pnl_margin_pct": 15.46,
+    "cash_flow": 2452282,
+    "negative_skus": {
+      "Подарочный бокс Premium": -148709
+    },
+    "dup_removed_rev": 3264000
+  },
+  "traps": [
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "ru_kz_sku_mix"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "case_005",
+  "vertical": "kaspi_electronics",
+  "lang": "kz",
+  "business_name": "Almaty Digital",
+  "city": "Актобе",
+  "prompt": "Бизнес: Almaty Digital (Актобе). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 2 470 000 ₸, ФОТ 2 820 000 ₸, коммуналка и расходники 590 000 ₸. Купили стеллажи и сканеры штрих-кодов для склада за 1 870 000 ₸. Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 43071000,
+    "cogs": 27750100,
+    "fees": 2007999,
+    "deliv": 409265,
+    "return_deliv_loss": 35168,
+    "ad_kzt": 850901,
+    "tax": 1292130,
+    "opex": 5880000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 4880605,
+    "pnl_margin_pct": 11.33,
+    "cash_flow": 3010605,
+    "negative_skus": {
+      "Умные часы Watch X (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 4397400
+  },
+  "traps": [
+    "cogs_spike",
+    "duplicate_row",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "case_036",
+  "vertical": "auto_parts_service",
+  "lang": "mixed",
+  "business_name": "Sunkar Auto",
+  "city": "Атырау",
+  "prompt": "Бизнес: Sunkar Auto (Атырау). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 610 000 ₸, ФОТ 700 000 ₸, коммуналка и расходники 150 000 ₸. По факту пересчёта в кассе наличными лежит 2 570 500 ₸. В этом же месяце отправили 1 730 000 ₸ предоплаты за новую партию товара на склад. Владелец забрал себе из кассы 570 000 ₸ на личные нужды (записал как расход — проверь, правильно ли это). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 19306500,
+    "cogs": 11594500,
+    "fees": 2179811,
+    "deliv": 892374,
+    "return_deliv_loss": 77469,
+    "ad_kzt": 721965,
+    "tax": 772260,
+    "opex": 1460000,
+    "waste": 0,
+    "cash_shortage": 194000,
+    "pnl_net_profit": 1491590,
+    "pnl_margin_pct": 7.73,
+    "cash_flow": -808410,
+    "negative_skus": {
+      "Аккумулятор 60Ah (Акция 0-0-24)": -547176
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "negative_margin_sku",
+    "owner_draw_confusion",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

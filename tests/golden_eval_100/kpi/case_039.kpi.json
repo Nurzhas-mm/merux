@@ -1,0 +1,33 @@
+{
+  "case_id": "case_039",
+  "vertical": "auto_parts_service",
+  "lang": "mixed",
+  "business_name": "Nomad Garage",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Nomad Garage (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 660 000 ₸, ФОТ 750 000 ₸, коммуналка и расходники 150 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 18796500,
+    "cogs": 11286200,
+    "fees": 2119144,
+    "deliv": 856590,
+    "return_deliv_loss": 64974,
+    "ad_kzt": 687660,
+    "tax": 563895,
+    "opex": 1560000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 1723011,
+    "pnl_margin_pct": 9.17,
+    "cash_flow": 1723011,
+    "negative_skus": {
+      "Аккумулятор 60Ah (Акция 0-0-24)": -507234
+    },
+    "dup_removed_rev": 2220000
+  },
+  "traps": [
+    "duplicate_row",
+    "negative_margin_sku",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "case_100",
+  "vertical": "pharmacy_cosmetics",
+  "lang": "kz",
+  "business_name": "Jibek Care",
+  "city": "Караганда",
+  "prompt": "Бизнес: Jibek Care (Караганда). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 1 730 000 ₸, ФОТ 1 980 000 ₸, коммуналка и расходники 420 000 ₸. Курс доллара 470 ₸, доставка карго 2500 ₸/кг, реклама в Instagram $1803. По факту пересчёта в кассе наличными лежит 2 706 000 ₸. В этом же месяце отправили 2 840 000 ₸ предоплаты за новую партию товара на склад. Купили климатический шкаф для хранения косметики за 2 040 000 ₸. Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 23301900,
+    "cogs": 12400292,
+    "fees": 1473806,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 847410,
+    "tax": 932076,
+    "opex": 4130000,
+    "waste": 0,
+    "cash_shortage": 237000,
+    "pnl_net_profit": 3281316,
+    "pnl_margin_pct": 14.08,
+    "cash_flow": -1598684,
+    "negative_skus": {
+      "Крем с муцином 100мл": -264860
+    },
+    "dup_removed_rev": 4335900
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "duplicate_row",
+    "fx_cargo_cogs",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

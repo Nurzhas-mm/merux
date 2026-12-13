@@ -1,0 +1,36 @@
+{
+  "case_id": "case_082",
+  "vertical": "kids_education_toys",
+  "lang": "ru",
+  "business_name": "Astana KidsClub",
+  "city": "Караганда",
+  "prompt": "Бизнес: Astana KidsClub (Караганда). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 080 000 ₸, ФОТ 1 230 000 ₸, коммуналка и расходники 250 000 ₸. По факту пересчёта в кассе наличными лежит 6 003 000 ₸. В этом же месяце отправили 2 330 000 ₸ предоплаты за новую партию товара на склад. Клиенты-юрлица ещё не оплатили счета на 1 280 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 24162500,
+    "cogs": 16176260,
+    "fees": 1240569,
+    "deliv": 338496,
+    "return_deliv_loss": 24178,
+    "ad_kzt": 715007,
+    "tax": 724875,
+    "opex": 2560000,
+    "waste": 0,
+    "cash_shortage": 71000,
+    "pnl_net_profit": 2336293,
+    "pnl_margin_pct": 9.67,
+    "cash_flow": -1273707,
+    "negative_skus": {
+      "Конструктор Магнитный 120 (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cash_shortage",
+    "cogs_spike",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

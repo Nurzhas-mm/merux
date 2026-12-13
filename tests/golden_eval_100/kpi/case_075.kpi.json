@@ -1,0 +1,35 @@
+{
+  "case_id": "case_075",
+  "vertical": "construction_hardware",
+  "lang": "kz",
+  "business_name": "Temir Tool",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Temir Tool (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 560 000 ₸, ФОТ 1 780 000 ₸, коммуналка и расходники 370 000 ₸. Купили грузовой стеллаж и гидравлическую рохлю за 1 280 000 ₸. Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 33823000,
+    "cogs": 20268200,
+    "fees": 3602490,
+    "deliv": 822955,
+    "return_deliv_loss": 36267,
+    "ad_kzt": 1487418,
+    "tax": 1014690,
+    "opex": 3710000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 2917246,
+    "pnl_margin_pct": 8.63,
+    "cash_flow": 1637246,
+    "negative_skus": {
+      "Перфоратор SDS-Plus": -6240,
+      "Смеситель латунь Loft (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 8960000
+  },
+  "traps": [
+    "duplicate_row",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

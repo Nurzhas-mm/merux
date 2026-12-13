@@ -1,0 +1,35 @@
+{
+  "case_id": "case_031",
+  "vertical": "auto_parts_service",
+  "lang": "ru",
+  "business_name": "Tulpar Auto",
+  "city": "Астана",
+  "prompt": "Бизнес: Tulpar Auto (Астана). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 730 000 ₸, ФОТ 830 000 ₸, коммуналка и расходники 170 000 ₸. В этом же месяце отправили 1 640 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 23869000,
+    "cogs": 14645375,
+    "fees": 2691718,
+    "deliv": 1101674,
+    "return_deliv_loss": 94962,
+    "ad_kzt": 890100,
+    "tax": 716070,
+    "opex": 1730000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 2094064,
+    "pnl_margin_pct": 8.77,
+    "cash_flow": 454064,
+    "negative_skus": {
+      "Аккумулятор 60Ah (Акция 0-0-24)": -673365
+    },
+    "dup_removed_rev": 2812000
+  },
+  "traps": [
+    "cogs_spike",
+    "duplicate_row",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

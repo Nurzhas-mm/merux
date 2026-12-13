@@ -1,0 +1,36 @@
+{
+  "case_id": "case_067",
+  "vertical": "flowers_gifts",
+  "lang": "ru",
+  "business_name": "Esil Florist",
+  "city": "Астана",
+  "prompt": "Бизнес: Esil Florist (Астана). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 850 000 ₸, ФОТ 970 000 ₸, коммуналка и расходники 200 000 ₸. Списание брака/просрочки составило 405 000 ₸. В этом же месяце отправили 1 970 000 ₸ предоплаты за новую партию товара на склад. Клиенты-юрлица ещё не оплатили счета на 1 060 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 13682000,
+    "cogs": 8296361,
+    "fees": 415474,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 410460,
+    "opex": 2020000,
+    "waste": 405000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 2134705,
+    "pnl_margin_pct": 15.6,
+    "cash_flow": -895295,
+    "negative_skus": {
+      "Подарочный бокс Premium": -72511
+    },
+    "dup_removed_rev": 1608000
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

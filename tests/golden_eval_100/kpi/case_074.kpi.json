@@ -1,0 +1,35 @@
+{
+  "case_id": "case_074",
+  "vertical": "construction_hardware",
+  "lang": "ru",
+  "business_name": "Barys Master",
+  "city": "Алматы",
+  "prompt": "Бизнес: Barys Master (Алматы). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 030 000 ₸, ФОТ 1 180 000 ₸, коммуналка и расходники 240 000 ₸. По факту пересчёта в кассе наличными лежит 4 732 500 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 28953500,
+    "cogs": 17742490,
+    "fees": 3086369,
+    "deliv": 711627,
+    "return_deliv_loss": 37366,
+    "ad_kzt": 1285553,
+    "tax": 868605,
+    "opex": 2450000,
+    "waste": 0,
+    "cash_shortage": 238000,
+    "pnl_net_profit": 2570856,
+    "pnl_margin_pct": 8.88,
+    "cash_flow": 2570856,
+    "negative_skus": {
+      "Перфоратор SDS-Plus": -5343,
+      "Смеситель латунь Loft (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "negative_margin_sku",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "case_id": "case_032",
+  "vertical": "auto_parts_service",
+  "lang": "ru",
+  "business_name": "Barys Parts",
+  "city": "Алматы",
+  "prompt": "Бизнес: Barys Parts (Алматы). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 430 000 ₸, ФОТ 490 000 ₸, коммуналка и расходники 100 000 ₸. По факту пересчёта в кассе наличными лежит 1 649 000 ₸. В этом же месяце отправили 700 000 ₸ предоплаты за новую партию товара на склад. Клиенты-юрлица ещё не оплатили счета на 470 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 12577000,
+    "cogs": 7697430,
+    "fees": 1419072,
+    "deliv": 580223,
+    "return_deliv_loss": 49980,
+    "ad_kzt": 469260,
+    "tax": 503080,
+    "opex": 1020000,
+    "waste": 0,
+    "cash_shortage": 163000,
+    "pnl_net_profit": 724934,
+    "pnl_margin_pct": 5.76,
+    "cash_flow": -445066,
+    "negative_skus": {
+      "Аккумулятор 60Ah (Акция 0-0-24)": -354963
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cash_shortage",
+    "cogs_spike",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

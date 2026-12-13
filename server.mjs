@@ -17,7 +17,8 @@ import ExcelJS from "exceljs";
 import Busboy from "busboy";
 import yauzl from "yauzl";
 import { createClient } from "@supabase/supabase-js";
-import { preprocessFinanceTable } from "./lib/financePreprocess.mjs";
+import { preprocessFinanceTable, extractPromptFinanceParams } from "./lib/financePreprocess.mjs";
+import { retrieveFewShots, formatFewShotsBlock } from "./lib/fewShotRetriever.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = __dirname;
@@ -334,8 +335,14 @@ function getClientIp(req) {
 }
 
 function checkRateLimit(req, bucketName, user = null) {
-  const limit = RATE_LIMITS[bucketName];
+  let limit = RATE_LIMITS[bucketName];
   if (!limit) return { allowed: true };
+  if (bucketName === "chat" && user?.id) {
+    limit = isPinnedAdminUser(user) ? 200 : 60;
+  }
+  if (bucketName === "upload" && isPinnedAdminUser(user)) {
+    limit = 60;
+  }
   // Use user_id for authenticated users (avoids office NAT collisions), IP for anonymous visitors
   const subject = user?.id ? `user:${user.id}` : `ip:${getClientIp(req)}`;
   const key = `${bucketName}:${subject}`;
@@ -532,19 +539,37 @@ function langNameOf(lang) {
 
 const KZ_FINANCE_RULES = [
   `FINANCIAL ACCURACY RULES (KAZAKHSTAN SMB — MANDATORY):`,
-  `1. VERIFIED MATH ONLY: Treat VERIFIED_METRICS_JSON (especially pnl_summary.net_profit_pnl and pnl_summary.net_cash_flow) as the single source of truth. Quote those exact pre-computed totals verbatim — NEVER re-sum rows or subtract in your head, and NEVER include removed duplicate rows in revenue.`,
-  `2. KASPI / MARKETPLACE RETURN RULE: Returned orders have Revenue = 0, COGS = 0, Commission = 0, but delivery fees (return_delivery_loss) and ad spend on returned orders remain a direct loss.`,
-  `3. STRICT P&L vs CASH FLOW SEPARATION:`,
-  `   - Simplified tax (e.g., 3% of net revenue), rent, payroll (ФОТ), utilities/packaging, ad spend, waste/write-offs, and cash shortages reduce Net Profit (P&L).`,
-  `   - Prepayments for future inventory batches and equipment purchases (CapEx) do NOT reduce Net Profit (P&L). Deduct them ONLY from Net Cash Flow (Cash Flow = P&L Net Profit - Prepayments - CapEx). If Cash Flow < 0, explicitly name it a cash gap (кассовый разрыв) and explain why.`,
-  `4. CASH & CURRENCY RECONCILIATION:`,
-  `   - If the user states actual cash in the register, compare it against cash_channel_rev (канал "Наличные"); subtract the shortage from Net Profit.`,
-  `   - Convert USD purchases/ads to KZT at the stated exchange rate and include cargo_per_kg * weight_kg in unit COGS.`,
-  `5. RESPONSE STRUCTURE: (1) Main takeaway in 1-2 lines (Net Profit, margin, biggest leak); (2) Key P&L numbers (plus separate Cash Flow if prepayments/CapEx exist); (3) Problematic SKUs & anomalies (duplicates, negative-margin SKUs/channels, COGS spikes, return delivery losses); (4) 2-3 concrete actions with exact numbers.`
+  `1. VERIFIED MATH ONLY: Treat VERIFIED_METRICS_JSON (specifically pnl_net_profit / pnl_summary.net_profit_pnl and cash_flow / pnl_summary.net_cash_flow) as the single 100% authoritative source of truth. Quote those exact pre-computed integers verbatim — NEVER re-sum rows or subtract in your head, and NEVER include removed duplicate rows (dup_removed_rev) in revenue.`,
+  `2. KASPI / MARKETPLACE RETURN RULE: Returned orders have Revenue = 0, COGS = 0, Commission = 0, while delivery fees (return_deliv_loss / return_delivery_loss) and ad spend on returned orders remain a direct loss.`,
+  `3. STRICT P&L vs CASH FLOW SEPARATION (ALL 12 TRAPS):`,
+  `   - P&L Expenses (reduce pnl_net_profit): COGS, payment/marketplace fees, delivery, ad spend (including USD ads converted at usd_rate), simplified tax (3% or 4% of net revenue), fixed OpEx (rent, payroll/ФОТ, utilities), waste/spoilage write-offs, and physical cash register shortage (CASH_SHORTAGE).`,
+  `   - Non-P&L Cash Flow Outflows (NEVER reduce pnl_net_profit; deduct ONLY from cash_flow):`,
+  `     * Inventory stock prepayments (stock_prepay_kzt)`,
+  `     * Equipment / machinery / furniture purchases (capex_kzt)`,
+  `     * Unpaid B2B client invoices / deferred payment receivables (receivables_kzt)`,
+  `     * Owner personal cash withdrawals / dividends (owner_draw_kzt — flag OWNER_DRAW_NOT_EXPENSE: explicitly state that personal owner draw is dividends/equity withdrawal, NOT an operating P&L expense!).`,
+  `   - Formula: cash_flow = pnl_net_profit - stock_prepay_kzt - capex_kzt - receivables_kzt - owner_draw_kzt. Whenever cash_flow < 0 (CASH_GAP), explicitly call it a cash gap (кассовый разрыв / кассалық алшақтық) and list every non-P&L outflow causing it.`,
+  `4. ANOMALIES MANDATORY MENTION: Every anomaly present in VERIFIED_METRICS_JSON.anomalies (DUPLICATE_ROWS with ID & removed revenue, NEGATIVE_MARGIN_SKU with exact SKU name & loss, COGS_SPIKE with merged RU/KZ aliases & %, RETURN_DELIVERY_LOSS, CASH_SHORTAGE, OWNER_DRAW_NOT_EXPENSE, CASH_GAP) MUST be explicitly named in your reply.`,
+  `5. RESPONSE STRUCTURE: (1) Executive verdict in 1-2 lines quoting exact P&L Net Profit (pnl_net_profit), margin %, and exact Net Cash Flow (cash_flow); (2) Key P&L breakdown + Cash Flow bridge; (3) Problematic SKUs & detected traps/anomalies; (4) 2-3 concrete actions.`
 ].join("\n");
 
-function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null) {
-  const langName = langNameOf(lang);
+const PRO_DEEP_DIAGNOSTICS_RULES = [
+  `PRO TIER DEEP DIAGNOSTICS EXTENSION (MANDATORY FOR PRO):`,
+  `- Provide an explicit Cash Flow Bridge line showing how pnl_net_profit transitions into cash_flow across stock_prepay_kzt, capex_kzt, receivables_kzt, and owner_draw_kzt.`,
+  `- When receivables_kzt > 0 or owner_draw_kzt > 0 or cash_flow < 0, quantify each factor's share of the cash drain and give concrete treasury rules (B2B prepayment/factoring terms, dividend cap tied to positive free cash flow, and break-even price/channel adjustments for negative-margin SKUs).`
+].join("\n");
+
+function detectEffectiveLang(explicitLang, promptText = "") {
+  const s = String(promptText || "");
+  if (/таза\s+пайданы|ақша\s+ағынын|шығынды\s+тауарлар|есептеп/i.test(s)) return "KZ";
+  if (["RU", "KZ", "EN"].includes(explicitLang)) return explicitLang;
+  return "RU";
+}
+
+function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "standart", promptText = "") {
+  const effectiveLang = detectEffectiveLang(lang, promptText);
+  const langName = langNameOf(effectiveLang);
+  const isPro = tier === "pro";
   const catalog = (data?.inventory || [])
     .map((p) => `- ${p.name} (SKU: ${p.sku}, cost: ${p.cost} KZT, default price: ${p.defaultPrice || p.cost * 2} KZT)`)
     .join("\n");
@@ -556,10 +581,28 @@ function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null) {
   const parts = [
     `You are Merux, a sharp, plain-language AI financial analyst for small and medium business owners in Kazakhstan.`,
     `Always respond strictly in ${langName}. Be concise, practical, and exact with every number.`,
-    KZ_FINANCE_RULES,
-    ``,
-    `Business: ${data?.businessName || "Demo Microbusiness"}`
+    KZ_FINANCE_RULES
   ];
+
+  if (isPro) {
+    parts.push(PRO_DEEP_DIAGNOSTICS_RULES);
+  }
+
+  // Dynamic leakage-free Few-Shot examples from the 80-case training bank (1-shot for Standart, 2-shot for Pro)
+  if (verifiedMetrics || /прибыль|cash\s*flow|касс|марж|пайда|убыт/i.test(promptText)) {
+    const shots = retrieveFewShots({
+      verifiedMetrics,
+      promptText,
+      lang: effectiveLang,
+      k: isPro ? 2 : 1
+    });
+    const shotsBlock = formatFewShotsBlock(shots);
+    if (shotsBlock) {
+      parts.push(``, shotsBlock);
+    }
+  }
+
+  parts.push(``, `Business: ${data?.businessName || "My Business"}`);
 
   if (verifiedMetrics) {
     parts.push(
@@ -696,6 +739,7 @@ async function callGemini(model, systemInstruction, input, clientSignal = null) 
           model: m,
           system_instruction: systemInstruction,
           input,
+          generation_config: { thinking_level: "low" },
           store: false
         })
       });
@@ -2104,9 +2148,14 @@ const server = http.createServer(async (req, res) => {
     if (!rl.allowed) {
       return sendJson(res, 429, { error: "Too many chat requests. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
     }
-    const planKey = (await resolveUserPlanKey(user)) || "standart";
+    let planKey = (await resolveUserPlanKey(user)) || "standart";
+    // Allow pinned Owner UUID to specify X-Merux-Eval-Tier ("standart" | "pro") for side-by-side live benchmarking
+    const evalTierHeader = String(req.headers["x-merux-eval-tier"] || "").trim().toLowerCase();
+    if (isPinnedAdminUser(user) && (evalTierHeader === "standart" || evalTierHeader === "pro")) {
+      planKey = evalTierHeader;
+    }
     const quotaCheck = consumeDailyQuota(req, user, planKey, "chat");
-    if (!quotaCheck.allowed) {
+    if (!quotaCheck.allowed && !isPinnedAdminUser(user)) {
       return sendJson(
         res,
         429,
@@ -2133,12 +2182,12 @@ const server = http.createServer(async (req, res) => {
     let reqLang = "RU";
     try {
       const body = await readJsonBody(req, MAX_JSON_BYTES);
-      reqLang = ["RU", "KZ", "EN"].includes(body.lang) ? body.lang : "RU";
+      reqLang = detectEffectiveLang(["RU", "KZ", "EN"].includes(body.lang) ? body.lang : "RU", body.message || "");
       let verifiedMetrics = body.verified_metrics || null;
       if (!verifiedMetrics && body.table && Array.isArray(body.table.headers) && Array.isArray(body.table.rows)) {
         verifiedMetrics = preprocessFinanceTable(body.table.headers, body.table.rows, { promptText: body.message || "" });
       }
-      const sysPrompt = buildSystemPrompt(reqLang, body.data, body.metrics, verifiedMetrics);
+      const sysPrompt = buildSystemPrompt(reqLang, body.data, body.metrics, verifiedMetrics, planKey, body.message || "");
       const wantsStream = Boolean(body.stream) || String(req.headers["accept"] || "").includes("text/event-stream");
 
       if (wantsStream && (useQwenPro || active.provider === "gemini")) {
@@ -2281,13 +2330,14 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 413, { error: "Uploaded payload exceeds size limit." });
     }
     const user = await verifySupabaseUser(req);
+    const rl = checkRateLimit(req, "upload", user);
+    if (!rl.allowed) {
+      req.resume();
+      return sendJson(res, 429, { error: "Too many file uploads. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
+    }
     if (supabaseAuth && !user) {
       req.resume();
       return sendJson(res, 401, { error: authRequiredMessage("RU"), code: "auth_required" });
-    }
-    const rl = checkRateLimit(req, "upload", user);
-    if (!rl.allowed) {
-      return sendJson(res, 429, { error: "Too many file uploads. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
     }
     const planKey = (await resolveUserPlanKey(user)) || "standart";
     const uploadQuota = consumeDailyQuota(req, user, planKey, "upload");

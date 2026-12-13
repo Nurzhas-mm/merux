@@ -1,0 +1,35 @@
+{
+  "case_id": "case_046",
+  "vertical": "beauty_clinic",
+  "lang": "ru",
+  "business_name": "Nura Studio",
+  "city": "Караганда",
+  "prompt": "Бизнес: Nura Studio (Караганда). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 110 000 ₸, ФОТ 1 270 000 ₸, коммуналка и расходники 270 000 ₸. Списание брака/просрочки составило 296 000 ₸. По факту пересчёта в кассе наличными лежит 1 824 000 ₸. В этом же месяце отправили 2 230 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 13656000,
+    "cogs": 7142152,
+    "fees": 497231,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 409680,
+    "opex": 2650000,
+    "waste": 296000,
+    "cash_shortage": 134000,
+    "pnl_net_profit": 2526937,
+    "pnl_margin_pct": 18.5,
+    "cash_flow": 296937,
+    "negative_skus": {
+      "Пакет Лазер Всё тело (Акция)": -161392
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

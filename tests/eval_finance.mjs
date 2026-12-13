@@ -9,11 +9,29 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createClient } from "@supabase/supabase-js";
 import { preprocessFinanceTable } from "../lib/financePreprocess.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GOLDEN_DIR = path.join(__dirname, "golden_eval");
 const BASE = (process.env.MERUX_TEST_URL || "http://localhost:8080").replace(/\/$/, "");
+
+async function resolveTestAuthHeaders() {
+  const vaultPath = path.join(__dirname, "..", ".merux-admin-credentials.txt");
+  if (!fs.existsSync(vaultPath)) return {};
+  try {
+    const vault = fs.readFileSync(vaultPath, "utf8");
+    const email = (vault.match(/Логин \(Email\):\s+(\S+)/) || [])[1];
+    const pass = (vault.match(/Пароль:\s+(\S+)/) || [])[1];
+    const cfg = await (await fetch(`${BASE}/api/config`)).json();
+    if (!cfg?.supabaseUrl || !cfg?.supabaseAnonKey || !email || !pass) return {};
+    const sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: false } });
+    const { data } = await sb.auth.signInWithPassword({ email, password: pass });
+    return data?.session?.access_token ? { Authorization: `Bearer ${data.session.access_token}` } : {};
+  } catch (_) {
+    return {};
+  }
+}
 
 function parseSimpleCsv(text) {
   const lines = text.replace(/^\uFEFF/, "").trim().split(/\r?\n/);
@@ -157,6 +175,7 @@ function runLevelA() {
 
 async function runCaseE2E(caseName, ipSuffix, checks) {
   const c = loadCase(caseName);
+  const authHdr = await resolveTestAuthHeaders();
 
   // Step 1: POST /api/upload (multipart with CSV + prompt)
   const fd = new FormData();
@@ -165,7 +184,7 @@ async function runCaseE2E(caseName, ipSuffix, checks) {
   fd.append("file", new Blob([c.csvText], { type: "text/csv" }), `${caseName}.csv`);
   const upRes = await fetch(`${BASE}/api/upload`, {
     method: "POST",
-    headers: { "X-Forwarded-For": `198.51.100.${ipSuffix}` },
+    headers: { "X-Forwarded-For": `198.51.100.${ipSuffix}`, ...authHdr },
     body: fd
   });
   assert.equal(upRes.status, 200, `${caseName} /api/upload returned ${upRes.status}`);
@@ -177,7 +196,7 @@ async function runCaseE2E(caseName, ipSuffix, checks) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     chatRes = await fetch(`${BASE}/api/chat`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Forwarded-For": `198.51.100.${ipSuffix}` },
+      headers: { "Content-Type": "application/json", "X-Forwarded-For": `198.51.100.${ipSuffix}`, ...authHdr },
       body: JSON.stringify({
         lang: "RU",
         message: c.kpi.prompt,

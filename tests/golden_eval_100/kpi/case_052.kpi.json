@@ -1,0 +1,36 @@
+{
+  "case_id": "case_052",
+  "vertical": "grocery_minimarket",
+  "lang": "ru",
+  "business_name": "Dastarkhan Eco",
+  "city": "Караганда",
+  "prompt": "Бизнес: Dastarkhan Eco (Караганда). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 630 000 ₸, ФОТ 720 000 ₸, коммуналка и расходники 160 000 ₸. Списание брака/просрочки составило 403 000 ₸. По факту пересчёта в кассе наличными лежит 3 664 650 ₸. В этом же месяце отправили 970 000 ₸ предоплаты за новую партию товара на склад. Клиенты-юрлица ещё не оплатили счета на 670 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 17975650,
+    "cogs": 13670900,
+    "fees": 486949,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 719026,
+    "opex": 1510000,
+    "waste": 403000,
+    "cash_shortage": 66000,
+    "pnl_net_profit": 1119775,
+    "pnl_margin_pct": 6.23,
+    "cash_flow": -520225,
+    "negative_skus": {
+      "Фруктовая корзина (Wolt)": -76296
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cash_shortage",
+    "cogs_spike",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

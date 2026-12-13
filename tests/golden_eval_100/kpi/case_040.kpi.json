@@ -1,0 +1,37 @@
+{
+  "case_id": "case_040",
+  "vertical": "auto_parts_service",
+  "lang": "kz",
+  "business_name": "Alem Parts",
+  "city": "Караганда",
+  "prompt": "Бизнес: Alem Parts (Караганда). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 360 000 ₸, ФОТ 410 000 ₸, коммуналка и расходники 90 000 ₸. По факту пересчёта в кассе наличными лежит 1 723 000 ₸. В этом же месяце отправили 1 170 000 ₸ предоплаты за новую партию товара на склад. Купили диагностический стенд и подъёмник за 350 000 ₸. Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 13186500,
+    "cogs": 8040830,
+    "fees": 1488401,
+    "deliv": 607110,
+    "return_deliv_loss": 52479,
+    "ad_kzt": 491580,
+    "tax": 527460,
+    "opex": 860000,
+    "waste": 0,
+    "cash_shortage": 170000,
+    "pnl_net_profit": 1001119,
+    "pnl_margin_pct": 7.59,
+    "cash_flow": -518881,
+    "negative_skus": {
+      "Аккумулятор 60Ah (Акция 0-0-24)": -371469
+    },
+    "dup_removed_rev": 1554000
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "duplicate_row",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

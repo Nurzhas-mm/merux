@@ -1,0 +1,35 @@
+{
+  "case_id": "case_021",
+  "vertical": "fashion_showroom",
+  "lang": "mixed",
+  "business_name": "Altyn Wear",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Altyn Wear (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 2 010 000 ₸, ФОТ 2 290 000 ₸, коммуналка и расходники 480 000 ₸. Курс доллара 470 ₸, доставка карго 2500 ₸/кг, реклама в Instagram $844. Списание брака/просрочки составило 696 000 ₸. Купили студийный свет и отпариватели для шоурума за 1 860 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 30219300,
+    "cogs": 17564740,
+    "fees": 2121209,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 396680,
+    "tax": 906579,
+    "opex": 4780000,
+    "waste": 696000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 3754092,
+    "pnl_margin_pct": 12.42,
+    "cash_flow": 1894092,
+    "negative_skus": {
+      "Пальто кашемир зима": -278640
+    },
+    "dup_removed_rev": 6848000
+  },
+  "traps": [
+    "duplicate_row",
+    "fx_cargo_cogs",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "ru_kz_sku_mix"
+  ]
+}

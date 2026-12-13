@@ -1,0 +1,37 @@
+{
+  "case_id": "case_010",
+  "vertical": "kaspi_electronics",
+  "lang": "kz",
+  "business_name": "Alem Devices",
+  "city": "Караганда",
+  "prompt": "Бизнес: Alem Devices (Караганда). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 2 280 000 ₸, ФОТ 2 600 000 ₸, коммуналка и расходники 540 000 ₸. По факту пересчёта в кассе наличными лежит 11 804 200 ₸. В этом же месяце отправили 5 870 000 ₸ предоплаты за новую партию товара на склад. Купили стеллажи и сканеры штрих-кодов для склада за 2 680 000 ₸. Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 46358300,
+    "cogs": 30015180,
+    "fees": 2163571,
+    "deliv": 435536,
+    "return_deliv_loss": 31871,
+    "ad_kzt": 913039,
+    "tax": 1390749,
+    "opex": 5420000,
+    "waste": 0,
+    "cash_shortage": 179000,
+    "pnl_net_profit": 5841225,
+    "pnl_margin_pct": 12.6,
+    "cash_flow": -2708775,
+    "negative_skus": {
+      "Умные часы Watch X (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 4746400
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "duplicate_row",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

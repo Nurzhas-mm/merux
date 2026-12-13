@@ -1,0 +1,33 @@
+{
+  "case_id": "case_051",
+  "vertical": "grocery_minimarket",
+  "lang": "mixed",
+  "business_name": "Bereke Market",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Bereke Market (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 550 000 ₸, ФОТ 630 000 ₸, коммуналка и расходники 140 000 ₸. Списание брака/просрочки составило 265 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 10807400,
+    "cogs": 7731301,
+    "fees": 290750,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 324222,
+    "opex": 1320000,
+    "waste": 265000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 876127,
+    "pnl_margin_pct": 8.11,
+    "cash_flow": 876127,
+    "negative_skus": {
+      "Фруктовая корзина (Wolt)": -45441
+    },
+    "dup_removed_rev": 478400
+  },
+  "traps": [
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "ru_kz_sku_mix"
+  ]
+}

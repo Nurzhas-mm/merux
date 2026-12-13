@@ -1,0 +1,36 @@
+{
+  "case_id": "case_090",
+  "vertical": "kids_education_toys",
+  "lang": "kz",
+  "business_name": "Dara Toys",
+  "city": "Атырау",
+  "prompt": "Бизнес: Dara Toys (Атырау). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 890 000 ₸, ФОТ 2 160 000 ₸, коммуналка и расходники 460 000 ₸. По факту пересчёта в кассе наличными лежит 10 221 000 ₸. Купили кассовый терминал и торговое оборудование за 2 100 000 ₸. Владелец забрал себе из кассы 1 900 000 ₸ на личные нужды (записал как расход — проверь, правильно ли это). Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 41024000,
+    "cogs": 26154300,
+    "fees": 2112636,
+    "deliv": 571387,
+    "return_deliv_loss": 35168,
+    "ad_kzt": 1143181,
+    "tax": 1230720,
+    "opex": 4510000,
+    "waste": 0,
+    "cash_shortage": 120000,
+    "pnl_net_profit": 5181776,
+    "pnl_margin_pct": 12.63,
+    "cash_flow": 1181776,
+    "negative_skus": {
+      "Конструктор Магнитный 120 (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 8100000
+  },
+  "traps": [
+    "cash_shortage",
+    "duplicate_row",
+    "negative_margin_sku",
+    "owner_draw_confusion",
+    "pnl_vs_cashflow_capex",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

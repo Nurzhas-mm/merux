@@ -1,0 +1,36 @@
+{
+  "case_id": "case_028",
+  "vertical": "fashion_showroom",
+  "lang": "ru",
+  "business_name": "Esil Boutique",
+  "city": "Караганда",
+  "prompt": "Бизнес: Esil Boutique (Караганда). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 860 000 ₸, ФОТ 980 000 ₸, коммуналка и расходники 200 000 ₸. Курс доллара 470 ₸, доставка карго 2500 ₸/кг, реклама в Instagram $1393. Списание брака/просрочки составило 368 000 ₸. По факту пересчёта в кассе наличными лежит 1 805 000 ₸. В этом же месяце отправили 1 770 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 18061100,
+    "cogs": 10665668,
+    "fees": 1268509,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 654710,
+    "tax": 722444,
+    "opex": 2040000,
+    "waste": 368000,
+    "cash_shortage": 81000,
+    "pnl_net_profit": 2260769,
+    "pnl_margin_pct": 12.52,
+    "cash_flow": 490769,
+    "negative_skus": {
+      "Пальто кашемир зима": -167184
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "fx_cargo_cogs",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

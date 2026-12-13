@@ -1,0 +1,35 @@
+{
+  "case_id": "case_058",
+  "vertical": "grocery_minimarket",
+  "lang": "ru",
+  "business_name": "Baiterek Products",
+  "city": "Караганда",
+  "prompt": "Бизнес: Baiterek Products (Караганда). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 290 000 ₸, ФОТ 330 000 ₸, коммуналка и расходники 60 000 ₸. Списание брака/просрочки составило 148 000 ₸. По факту пересчёта в кассе наличными лежит 1 733 950 ₸. В этом же месяце отправили 750 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 8725550,
+    "cogs": 6532366,
+    "fees": 236309,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 261766,
+    "opex": 680000,
+    "waste": 148000,
+    "cash_shortage": 79000,
+    "pnl_net_profit": 788108,
+    "pnl_margin_pct": 9.03,
+    "cash_flow": 38108,
+    "negative_skus": {
+      "Фруктовая корзина (Wolt)": -37026
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

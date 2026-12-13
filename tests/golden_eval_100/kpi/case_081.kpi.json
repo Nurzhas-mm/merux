@@ -1,0 +1,34 @@
+{
+  "case_id": "case_081",
+  "vertical": "kids_education_toys",
+  "lang": "mixed",
+  "business_name": "Balaqan Store",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Balaqan Store (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 230 000 ₸, ФОТ 1 410 000 ₸, коммуналка и расходники 300 000 ₸. Купили кассовый терминал и торговое оборудование за 1 370 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 22704500,
+    "cogs": 14471200,
+    "fees": 1168490,
+    "deliv": 320712,
+    "return_deliv_loss": 24178,
+    "ad_kzt": 680433,
+    "tax": 681135,
+    "opex": 2940000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 2442530,
+    "pnl_margin_pct": 10.76,
+    "cash_flow": 1072530,
+    "negative_skus": {
+      "Конструктор Магнитный 120 (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 4482000
+  },
+  "traps": [
+    "duplicate_row",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

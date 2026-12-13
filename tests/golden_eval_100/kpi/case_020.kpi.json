@@ -1,0 +1,37 @@
+{
+  "case_id": "case_020",
+  "vertical": "horeca_coffee_food",
+  "lang": "kz",
+  "business_name": "Aru Bakery",
+  "city": "Алматы",
+  "prompt": "Бизнес: Aru Bakery (Алматы). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 500 000 ₸, ФОТ 580 000 ₸, коммуналка и расходники 120 000 ₸. Списание брака/просрочки составило 94 000 ₸. По факту пересчёта в кассе наличными лежит 987 100 ₸. В этом же месяце отправили 1 210 000 ₸ предоплаты за новую партию товара на склад. Купили профессиональную кофемолку и холодильную витрину за 670 000 ₸. Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 4401250,
+    "cogs": 1621511,
+    "fees": 185846,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 176050,
+    "opex": 1200000,
+    "waste": 94000,
+    "cash_shortage": 98000,
+    "pnl_net_profit": 1025843,
+    "pnl_margin_pct": 23.31,
+    "cash_flow": -854157,
+    "negative_skus": {
+      "Круассан с лососем": -33495
+    },
+    "dup_removed_rev": 466200
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

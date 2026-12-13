@@ -1,0 +1,35 @@
+{
+  "case_id": "case_094",
+  "vertical": "pharmacy_cosmetics",
+  "lang": "ru",
+  "business_name": "Aru Cosmetics",
+  "city": "Караганда",
+  "prompt": "Бизнес: Aru Cosmetics (Караганда). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 2 420 000 ₸, ФОТ 2 760 000 ₸, коммуналка и расходники 570 000 ₸. Курс доллара 470 ₸, доставка карго 2500 ₸/кг, реклама в Instagram $902. По факту пересчёта в кассе наличными лежит 3 438 500 ₸. В этом же месяце отправили 4 650 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 28254700,
+    "cogs": 15059111,
+    "fees": 1785975,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 423940,
+    "tax": 847641,
+    "opex": 5750000,
+    "waste": 0,
+    "cash_shortage": 139000,
+    "pnl_net_profit": 4249033,
+    "pnl_margin_pct": 15.04,
+    "cash_flow": -400967,
+    "negative_skus": {
+      "Крем с муцином 100мл": -320948
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "fx_cargo_cogs",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

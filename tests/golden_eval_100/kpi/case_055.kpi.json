@@ -1,0 +1,36 @@
+{
+  "case_id": "case_055",
+  "vertical": "grocery_minimarket",
+  "lang": "kz",
+  "business_name": "Almaty Organic",
+  "city": "Астана",
+  "prompt": "Бизнес: Almaty Organic (Астана). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 520 000 ₸, ФОТ 600 000 ₸, коммуналка и расходники 120 000 ₸. Списание брака/просрочки составило 381 000 ₸. В этом же месяце отправили 860 000 ₸ предоплаты за новую партию товара на склад. Купили морозильный ларь и весы с печатью этикеток за 470 000 ₸. Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 14754250,
+    "cogs": 11220563,
+    "fees": 398014,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 442628,
+    "opex": 1240000,
+    "waste": 381000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 1072045,
+    "pnl_margin_pct": 7.27,
+    "cash_flow": -257955,
+    "negative_skus": {
+      "Фруктовая корзина (Wolt)": -62271
+    },
+    "dup_removed_rev": 650000
+  },
+  "traps": [
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

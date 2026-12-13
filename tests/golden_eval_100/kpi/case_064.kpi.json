@@ -1,0 +1,35 @@
+{
+  "case_id": "case_064",
+  "vertical": "flowers_gifts",
+  "lang": "ru",
+  "business_name": "Sulu Bouquet",
+  "city": "Караганда",
+  "prompt": "Бизнес: Sulu Bouquet (Караганда). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 1 760 000 ₸, ФОТ 2 010 000 ₸, коммуналка и расходники 410 000 ₸. Списание брака/просрочки составило 572 000 ₸. По факту пересчёта в кассе наличными лежит 10 296 000 ₸. В этом же месяце отправили 4 940 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 28027500,
+    "cogs": 16921938,
+    "fees": 857734,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 1121100,
+    "opex": 4180000,
+    "waste": 572000,
+    "cash_shortage": 191000,
+    "pnl_net_profit": 4183728,
+    "pnl_margin_pct": 14.93,
+    "cash_flow": -756272,
+    "negative_skus": {
+      "Подарочный бокс Premium": -149938
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

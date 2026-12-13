@@ -1,0 +1,33 @@
+{
+  "case_id": "case_063",
+  "vertical": "flowers_gifts",
+  "lang": "mixed",
+  "business_name": "Almaty Roses",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Almaty Roses (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 090 000 ₸, ФОТ 1 240 000 ₸, коммуналка и расходники 260 000 ₸. Списание брака/просрочки составило 400 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 14530000,
+    "cogs": 8540577,
+    "fees": 443187,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 435900,
+    "opex": 2590000,
+    "waste": 400000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 2120336,
+    "pnl_margin_pct": 14.59,
+    "cash_flow": 2120336,
+    "negative_skus": {
+      "Подарочный бокс Premium": -77427
+    },
+    "dup_removed_rev": 1704000
+  },
+  "traps": [
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "ru_kz_sku_mix"
+  ]
+}

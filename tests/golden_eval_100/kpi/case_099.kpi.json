@@ -1,0 +1,33 @@
+{
+  "case_id": "case_099",
+  "vertical": "pharmacy_cosmetics",
+  "lang": "mixed",
+  "business_name": "Dara K-Shop",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Dara K-Shop (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 370 000 ₸, ФОТ 1 570 000 ₸, коммуналка и расходники 330 000 ₸. Курс доллара 470 ₸, доставка карго 2500 ₸/кг, реклама в Instagram $1579. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 17592800,
+    "cogs": 9192386,
+    "fees": 1112569,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 742130,
+    "tax": 527784,
+    "opex": 3270000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 2747931,
+    "pnl_margin_pct": 15.62,
+    "cash_flow": 2747931,
+    "negative_skus": {
+      "Крем с муцином 100мл": -200203
+    },
+    "dup_removed_rev": 3278000
+  },
+  "traps": [
+    "duplicate_row",
+    "fx_cargo_cogs",
+    "negative_margin_sku",
+    "ru_kz_sku_mix"
+  ]
+}

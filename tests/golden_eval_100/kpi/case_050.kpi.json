@@ -1,0 +1,36 @@
+{
+  "case_id": "case_050",
+  "vertical": "beauty_clinic",
+  "lang": "kz",
+  "business_name": "Jibek Beauty",
+  "city": "Алматы",
+  "prompt": "Бизнес: Jibek Beauty (Алматы). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 340 000 ₸, ФОТ 1 530 000 ₸, коммуналка и расходники 310 000 ₸. Списание брака/просрочки составило 538 000 ₸. По факту пересчёта в кассе наличными лежит 2 502 000 ₸. Купили новый лазерный аппарат и кресло мастера за 2 190 000 ₸. Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 18310000,
+    "cogs": 9577062,
+    "fees": 666761,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 549300,
+    "opex": 3180000,
+    "waste": 538000,
+    "cash_shortage": 120000,
+    "pnl_net_profit": 3678877,
+    "pnl_margin_pct": 20.09,
+    "cash_flow": 1488877,
+    "negative_skus": {
+      "Пакет Лазер Всё тело (Акция)": -216412
+    },
+    "dup_removed_rev": 6384000
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "ru_kz_sku_mix"
+  ]
+}

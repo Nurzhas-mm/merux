@@ -1,0 +1,38 @@
+{
+  "case_id": "case_077",
+  "vertical": "construction_hardware",
+  "lang": "ru",
+  "business_name": "Orda Stroy",
+  "city": "Актобе",
+  "prompt": "Бизнес: Orda Stroy (Актобе). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 570 000 ₸, ФОТ 650 000 ₸, коммуналка и расходники 140 000 ₸. Списание брака/просрочки составило 307 000 ₸. Купили грузовой стеллаж и гидравлическую рохлю за 920 000 ₸. Клиенты-юрлица ещё не оплатили счета на 770 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 17514500,
+    "cogs": 10764850,
+    "fees": 1869552,
+    "deliv": 432712,
+    "return_deliv_loss": 24178,
+    "ad_kzt": 824163,
+    "tax": 525435,
+    "opex": 1360000,
+    "waste": 307000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 1430788,
+    "pnl_margin_pct": 8.17,
+    "cash_flow": -259212,
+    "negative_skus": {
+      "Перфоратор SDS-Plus": -3237,
+      "Смеситель латунь Loft (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 4648000
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

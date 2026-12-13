@@ -1,0 +1,34 @@
+{
+  "case_id": "case_011",
+  "vertical": "horeca_coffee_food",
+  "lang": "ru",
+  "business_name": "Dala Coffee",
+  "city": "Актобе",
+  "prompt": "Бизнес: Dala Coffee (Актобе). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 540 000 ₸, ФОТ 620 000 ₸, коммуналка и расходники 130 000 ₸. Списание брака/просрочки составило 100 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 4784050,
+    "cogs": 1769521,
+    "fees": 201956,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 143522,
+    "opex": 1290000,
+    "waste": 100000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 1279052,
+    "pnl_margin_pct": 26.74,
+    "cash_flow": 1279052,
+    "negative_skus": {
+      "Круассан с лососем": -36395
+    },
+    "dup_removed_rev": 507150
+  },
+  "traps": [
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "ru_kz_sku_mix"
+  ]
+}

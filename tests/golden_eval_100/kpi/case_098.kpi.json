@@ -1,0 +1,35 @@
+{
+  "case_id": "case_098",
+  "vertical": "pharmacy_cosmetics",
+  "lang": "ru",
+  "business_name": "Nura Organic",
+  "city": "Алматы",
+  "prompt": "Бизнес: Nura Organic (Алматы). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 340 000 ₸, ФОТ 1 540 000 ₸, коммуналка и расходники 320 000 ₸. Курс доллара 470 ₸, доставка карго 2500 ₸/кг, реклама в Instagram $1434. Списание брака/просрочки составило 453 000 ₸. По факту пересчёта в кассе наличными лежит 2 130 500 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 18220950,
+    "cogs": 9680038,
+    "fees": 1152072,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 673980,
+    "tax": 546628,
+    "opex": 3200000,
+    "waste": 453000,
+    "cash_shortage": 178000,
+    "pnl_net_profit": 2337232,
+    "pnl_margin_pct": 12.83,
+    "cash_flow": 2337232,
+    "negative_skus": {
+      "Крем с муцином 100мл": -207214
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "fx_cargo_cogs",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "ru_kz_sku_mix"
+  ]
+}

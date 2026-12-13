@@ -1,0 +1,36 @@
+{
+  "case_id": "case_092",
+  "vertical": "pharmacy_cosmetics",
+  "lang": "ru",
+  "business_name": "Astana K-Beauty",
+  "city": "Алматы",
+  "prompt": "Бизнес: Astana K-Beauty (Алматы). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 1 540 000 ₸, ФОТ 1 760 000 ₸, коммуналка и расходники 370 000 ₸. Курс доллара 470 ₸, доставка карго 2500 ₸/кг, реклама в Instagram $1486. По факту пересчёта в кассе наличными лежит 2 854 000 ₸. В этом же месяце отправили 3 400 000 ₸ предоплаты за новую партию товара на склад. Клиенты-юрлица ещё не оплатили счета на 2 760 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 23301900,
+    "cogs": 12400292,
+    "fees": 1473806,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 698420,
+    "tax": 932076,
+    "opex": 3670000,
+    "waste": 0,
+    "cash_shortage": 89000,
+    "pnl_net_profit": 4038306,
+    "pnl_margin_pct": 17.33,
+    "cash_flow": -2121694,
+    "negative_skus": {
+      "Крем с муцином 100мл": -264860
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cash_shortage",
+    "cogs_spike",
+    "fx_cargo_cogs",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

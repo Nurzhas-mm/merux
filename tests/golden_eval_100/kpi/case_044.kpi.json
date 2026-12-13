@@ -1,0 +1,35 @@
+{
+  "case_id": "case_044",
+  "vertical": "beauty_clinic",
+  "lang": "ru",
+  "business_name": "Almaty Smile Clinic",
+  "city": "Алматы",
+  "prompt": "Бизнес: Almaty Smile Clinic (Алматы). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 1 350 000 ₸, ФОТ 1 540 000 ₸, коммуналка и расходники 320 000 ₸. Списание брака/просрочки составило 281 000 ₸. По факту пересчёта в кассе наличными лежит 2 163 000 ₸. В этом же месяце отправили 2 230 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 16409000,
+    "cogs": 8618354,
+    "fees": 598550,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 656360,
+    "opex": 3210000,
+    "waste": 281000,
+    "cash_shortage": 196000,
+    "pnl_net_profit": 2848736,
+    "pnl_margin_pct": 17.36,
+    "cash_flow": 618736,
+    "negative_skus": {
+      "Пакет Лазер Всё тело (Акция)": -194404
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

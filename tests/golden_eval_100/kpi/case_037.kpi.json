@@ -1,0 +1,37 @@
+{
+  "case_id": "case_037",
+  "vertical": "auto_parts_service",
+  "lang": "ru",
+  "business_name": "Almaty Detailing",
+  "city": "Астана",
+  "prompt": "Бизнес: Almaty Detailing (Астана). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 460 000 ₸, ФОТ 520 000 ₸, коммуналка и расходники 110 000 ₸. В этом же месяце отправили 1 080 000 ₸ предоплаты за новую партию товара на склад. Купили диагностический стенд и подъёмник за 670 000 ₸. Клиенты-юрлица ещё не оплатили счета на 840 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 14115000,
+    "cogs": 8623000,
+    "fees": 1590806,
+    "deliv": 638694,
+    "return_deliv_loss": 44982,
+    "ad_kzt": 510930,
+    "tax": 423450,
+    "opex": 1090000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 1238120,
+    "pnl_margin_pct": 8.77,
+    "cash_flow": -1351880,
+    "negative_skus": {
+      "Аккумулятор 60Ah (Акция 0-0-24)": -371637
+    },
+    "dup_removed_rev": 1665000
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cogs_spike",
+    "duplicate_row",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

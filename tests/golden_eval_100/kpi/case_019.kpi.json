@@ -1,0 +1,35 @@
+{
+  "case_id": "case_019",
+  "vertical": "horeca_coffee_food",
+  "lang": "ru",
+  "business_name": "Kyzylzhar Roast",
+  "city": "Астана",
+  "prompt": "Бизнес: Kyzylzhar Roast (Астана). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 890 000 ₸, ФОТ 1 010 000 ₸, коммуналка и расходники 210 000 ₸. Списание брака/просрочки составило 145 000 ₸. В этом же месяце отправили 1 580 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 6532600,
+    "cogs": 2407077,
+    "fees": 275940,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 195978,
+    "opex": 2110000,
+    "waste": 145000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 1398605,
+    "pnl_margin_pct": 21.41,
+    "cash_flow": -181395,
+    "negative_skus": {
+      "Круассан с лососем": -49735
+    },
+    "dup_removed_rev": 691950
+  },
+  "traps": [
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}

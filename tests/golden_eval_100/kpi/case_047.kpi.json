@@ -1,0 +1,35 @@
+{
+  "case_id": "case_047",
+  "vertical": "beauty_clinic",
+  "lang": "ru",
+  "business_name": "Astana Lashes",
+  "city": "Актобе",
+  "prompt": "Бизнес: Astana Lashes (Актобе). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 2 180 000 ₸, ФОТ 2 500 000 ₸, коммуналка и расходники 520 000 ₸. Списание брака/просрочки составило 355 000 ₸. Клиенты-юрлица ещё не оплатили счета на 1 990 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 22029000,
+    "cogs": 11567878,
+    "fees": 802271,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 0,
+    "tax": 660870,
+    "opex": 5200000,
+    "waste": 355000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 3442981,
+    "pnl_margin_pct": 15.63,
+    "cash_flow": 1452981,
+    "negative_skus": {
+      "Пакет Лазер Всё тело (Акция)": -260428
+    },
+    "dup_removed_rev": 7680000
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "ru_kz_sku_mix"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "case_034",
+  "vertical": "auto_parts_service",
+  "lang": "ru",
+  "business_name": "Astana AvtoZap",
+  "city": "Караганда",
+  "prompt": "Бизнес: Astana AvtoZap (Караганда). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 400 000 ₸, ФОТ 460 000 ₸, коммуналка и расходники 100 000 ₸. По факту пересчёта в кассе наличными лежит 1 480 000 ₸. В этом же месяце отправили 570 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 11292000,
+    "cogs": 6898400,
+    "fees": 1272645,
+    "deliv": 523950,
+    "return_deliv_loss": 49980,
+    "ad_kzt": 427560,
+    "tax": 338760,
+    "opex": 960000,
+    "waste": 0,
+    "cash_shortage": 146000,
+    "pnl_net_profit": 724685,
+    "pnl_margin_pct": 6.42,
+    "cash_flow": 154685,
+    "negative_skus": {
+      "Аккумулятор 60Ah (Акция 0-0-24)": -330120
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "case_073",
+  "vertical": "construction_hardware",
+  "lang": "ru",
+  "business_name": "Almaty Santeh",
+  "city": "Астана",
+  "prompt": "Бизнес: Almaty Santeh (Астана). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 100 000 ₸, ФОТ 1 250 000 ₸, коммуналка и расходники 260 000 ₸. В этом же месяце отправили 2 920 000 ₸ предоплаты за новую партию товара на склад. Купили грузовой стеллаж и гидравлическую рохлю за 1 450 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 30086000,
+    "cogs": 18494225,
+    "fees": 3197607,
+    "deliv": 729617,
+    "return_deliv_loss": 31871,
+    "ad_kzt": 1333622,
+    "tax": 902580,
+    "opex": 2610000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 2818349,
+    "pnl_margin_pct": 9.37,
+    "cash_flow": -1551651,
+    "negative_skus": {
+      "Перфоратор SDS-Plus": -5538,
+      "Смеситель латунь Loft (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 7952000
+  },
+  "traps": [
+    "cogs_spike",
+    "duplicate_row",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

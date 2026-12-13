@@ -1,0 +1,37 @@
+{
+  "case_id": "case_072",
+  "vertical": "construction_hardware",
+  "lang": "mixed",
+  "business_name": "Astana StroySnab",
+  "city": "Атырау",
+  "prompt": "Бизнес: Astana StroySnab (Атырау). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 1 000 000 ₸, ФОТ 1 140 000 ₸, коммуналка и расходники 230 000 ₸. По факту пересчёта в кассе наличными лежит 4 572 000 ₸. В этом же месяце отправили 2 990 000 ₸ предоплаты за новую партию товара на склад. Клиенты-юрлица ещё не оплатили счета на 1 050 000 ₸ (отсрочка платежа). Владелец забрал себе из кассы 780 000 ₸ на личные нужды (записал как расход — проверь, правильно ли это). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 27323500,
+    "cogs": 16370700,
+    "fees": 2907478,
+    "deliv": 669655,
+    "return_deliv_loss": 35168,
+    "ad_kzt": 1215506,
+    "tax": 1092940,
+    "opex": 2370000,
+    "waste": 0,
+    "cash_shortage": 117000,
+    "pnl_net_profit": 2580222,
+    "pnl_margin_pct": 9.44,
+    "cash_flow": -2239778,
+    "negative_skus": {
+      "Перфоратор SDS-Plus": -5031,
+      "Смеситель латунь Loft (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cash_shortage",
+    "negative_margin_sku",
+    "owner_draw_confusion",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

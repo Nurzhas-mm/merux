@@ -1,0 +1,36 @@
+{
+  "case_id": "case_035",
+  "vertical": "auto_parts_service",
+  "lang": "kz",
+  "business_name": "Steppe Tire",
+  "city": "Актобе",
+  "prompt": "Бизнес: Steppe Tire (Актобе). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 640 000 ₸, ФОТ 730 000 ₸, коммуналка и расходники 160 000 ₸. Списание брака/просрочки составило 706 000 ₸. Купили диагностический стенд и подъёмник за 990 000 ₸. Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 24490500,
+    "cogs": 15022525,
+    "fees": 2761046,
+    "deliv": 1111068,
+    "return_deliv_loss": 79968,
+    "ad_kzt": 888900,
+    "tax": 734715,
+    "opex": 1530000,
+    "waste": 706000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 1736246,
+    "pnl_margin_pct": 7.09,
+    "cash_flow": 746246,
+    "negative_skus": {
+      "Аккумулятор 60Ah (Акция 0-0-24)": -648858
+    },
+    "dup_removed_rev": 2886000
+  },
+  "traps": [
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

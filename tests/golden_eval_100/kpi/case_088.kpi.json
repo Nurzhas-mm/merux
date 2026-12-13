@@ -1,0 +1,35 @@
+{
+  "case_id": "case_088",
+  "vertical": "kids_education_toys",
+  "lang": "ru",
+  "business_name": "Nomad Play",
+  "city": "Караганда",
+  "prompt": "Бизнес: Nomad Play (Караганда). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 1 330 000 ₸, ФОТ 1 520 000 ₸, коммуналка и расходники 310 000 ₸. По факту пересчёта в кассе наличными лежит 8 506 000 ₸. В этом же месяце отправили 2 830 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 34125000,
+    "cogs": 22977800,
+    "fees": 1757914,
+    "deliv": 480269,
+    "return_deliv_loss": 34069,
+    "ad_kzt": 966605,
+    "tax": 1365000,
+    "opex": 3160000,
+    "waste": 0,
+    "cash_shortage": 80000,
+    "pnl_net_profit": 3337412,
+    "pnl_margin_pct": 9.78,
+    "cash_flow": 507412,
+    "negative_skus": {
+      "Конструктор Магнитный 120 (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

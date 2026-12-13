@@ -1,0 +1,38 @@
+{
+  "case_id": "case_080",
+  "vertical": "construction_hardware",
+  "lang": "kz",
+  "business_name": "Tengri Build",
+  "city": "Алматы",
+  "prompt": "Бизнес: Tengri Build (Алматы). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 550 000 ₸, ФОТ 630 000 ₸, коммуналка и расходники 130 000 ₸. По факту пересчёта в кассе наличными лежит 2 558 000 ₸. В этом же месяце отправили 1 080 000 ₸ предоплаты за новую партию товара на склад. Купили грузовой стеллаж и гидравлическую рохлю за 700 000 ₸. Таза пайданы (P&L) және нақты ақша ағынын (Cash Flow) есептеп, шығынды тауарлар мен ақауларды тауып бер.",
+  "expected": {
+    "rev": 16126000,
+    "cogs": 9858100,
+    "fees": 1717257,
+    "deliv": 396536,
+    "return_deliv_loss": 21980,
+    "ad_kzt": 770884,
+    "tax": 645040,
+    "opex": 1310000,
+    "waste": 0,
+    "cash_shortage": 218000,
+    "pnl_net_profit": 1210183,
+    "pnl_margin_pct": 7.5,
+    "cash_flow": -569817,
+    "negative_skus": {
+      "Перфоратор SDS-Plus": -2964,
+      "Смеситель латунь Loft (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 4256000
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "duplicate_row",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

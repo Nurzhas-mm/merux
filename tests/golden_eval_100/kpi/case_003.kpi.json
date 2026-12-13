@@ -1,0 +1,33 @@
+{
+  "case_id": "case_003",
+  "vertical": "kaspi_electronics",
+  "lang": "mixed",
+  "business_name": "Qazaq Electro",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Qazaq Electro (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 2 650 000 ₸, ФОТ 3 030 000 ₸, коммуналка и расходники 630 000 ₸. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 46531700,
+    "cogs": 28513900,
+    "fees": 2167411,
+    "deliv": 439532,
+    "return_deliv_loss": 35168,
+    "ad_kzt": 910154,
+    "tax": 1395951,
+    "opex": 6310000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 6794752,
+    "pnl_margin_pct": 14.6,
+    "cash_flow": 6794752,
+    "negative_skus": {
+      "Умные часы Watch X (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 4746400
+  },
+  "traps": [
+    "duplicate_row",
+    "negative_margin_sku",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

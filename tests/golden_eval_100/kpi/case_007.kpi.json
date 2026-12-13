@@ -1,0 +1,37 @@
+{
+  "case_id": "case_007",
+  "vertical": "kaspi_electronics",
+  "lang": "ru",
+  "business_name": "Saryarka Tech",
+  "city": "Астана",
+  "prompt": "Бизнес: Saryarka Tech (Астана). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 2 540 000 ₸, ФОТ 2 900 000 ₸, коммуналка и расходники 610 000 ₸. Списание брака/просрочки составило 1 389 000 ₸. В этом же месяце отправили 4 910 000 ₸ предоплаты за новую партию товара на склад. Клиенты-юрлица ещё не оплатили счета на 2 700 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 54871800,
+    "cogs": 35775400,
+    "fees": 2565158,
+    "deliv": 516050,
+    "return_deliv_loss": 37366,
+    "ad_kzt": 1060796,
+    "tax": 1646154,
+    "opex": 6050000,
+    "waste": 1389000,
+    "cash_shortage": 0,
+    "pnl_net_profit": 5869242,
+    "pnl_margin_pct": 10.7,
+    "cash_flow": -1740758,
+    "negative_skus": {
+      "Умные часы Watch X (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 5618900
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cogs_spike",
+    "duplicate_row",
+    "high_waste_spoilage",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

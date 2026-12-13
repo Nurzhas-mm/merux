@@ -1,0 +1,35 @@
+{
+  "case_id": "case_004",
+  "vertical": "kaspi_electronics",
+  "lang": "ru",
+  "business_name": "Astana SmartStore",
+  "city": "Караганда",
+  "prompt": "Бизнес: Astana SmartStore (Караганда). Налог по упрощёнке 4% от чистой выручки. Постоянные расходы за месяц: аренда 1 290 000 ₸, ФОТ 1 470 000 ₸, коммуналка и расходники 310 000 ₸. По факту пересчёта в кассе наличными лежит 5 472 900 ₸. В этом же месяце отправили 2 080 000 ₸ предоплаты за новую партию товара на склад. Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 22133000,
+    "cogs": 14195400,
+    "fees": 1035256,
+    "deliv": 207279,
+    "return_deliv_loss": 14287,
+    "ad_kzt": 500066,
+    "tax": 885320,
+    "opex": 3070000,
+    "waste": 0,
+    "cash_shortage": 183000,
+    "pnl_net_profit": 2056679,
+    "pnl_margin_pct": 9.29,
+    "cash_flow": -23321,
+    "negative_skus": {
+      "Умные часы Watch X (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 0
+  },
+  "traps": [
+    "cash_shortage",
+    "cogs_spike",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_stock",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

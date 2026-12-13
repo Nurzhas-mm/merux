@@ -1,0 +1,1613 @@
+[
+  {
+    "case_id": "case_001",
+    "vertical": "kaspi_electronics",
+    "lang": "ru",
+    "rev": 23125100,
+    "pnl_net_profit": 3068556,
+    "cash_flow": -1391444,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_002",
+    "vertical": "kaspi_electronics",
+    "lang": "ru",
+    "rev": 22754900,
+    "pnl_net_profit": 2978636,
+    "cash_flow": 1238636,
+    "traps": [
+      "b2b_receivables_gap",
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_003",
+    "vertical": "kaspi_electronics",
+    "lang": "mixed",
+    "rev": 46531700,
+    "pnl_net_profit": 6794752,
+    "cash_flow": 6794752,
+    "traps": [
+      "duplicate_row",
+      "negative_margin_sku",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_004",
+    "vertical": "kaspi_electronics",
+    "lang": "ru",
+    "rev": 22133000,
+    "pnl_net_profit": 2056679,
+    "cash_flow": -23321,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_005",
+    "vertical": "kaspi_electronics",
+    "lang": "kz",
+    "rev": 43071000,
+    "pnl_net_profit": 4880605,
+    "cash_flow": 3010605,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_006",
+    "vertical": "kaspi_electronics",
+    "lang": "mixed",
+    "rev": 36412800,
+    "pnl_net_profit": 5008526,
+    "cash_flow": 2838526,
+    "traps": [
+      "cash_shortage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_007",
+    "vertical": "kaspi_electronics",
+    "lang": "ru",
+    "rev": 54871800,
+    "pnl_net_profit": 5869242,
+    "cash_flow": -1740758,
+    "traps": [
+      "b2b_receivables_gap",
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_008",
+    "vertical": "kaspi_electronics",
+    "lang": "ru",
+    "rev": 45736400,
+    "pnl_net_profit": 4770276,
+    "cash_flow": -559724,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_009",
+    "vertical": "kaspi_electronics",
+    "lang": "mixed",
+    "rev": 54755100,
+    "pnl_net_profit": 6838684,
+    "cash_flow": 3138684,
+    "traps": [
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_010",
+    "vertical": "kaspi_electronics",
+    "lang": "kz",
+    "rev": 46358300,
+    "pnl_net_profit": 5841225,
+    "cash_flow": -2708775,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_011",
+    "vertical": "horeca_coffee_food",
+    "lang": "ru",
+    "rev": 4784050,
+    "pnl_net_profit": 1279052,
+    "cash_flow": 1279052,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_012",
+    "vertical": "horeca_coffee_food",
+    "lang": "mixed",
+    "rev": 7650150,
+    "pnl_net_profit": 1563218,
+    "cash_flow": -1436782,
+    "traps": [
+      "b2b_receivables_gap",
+      "cash_shortage",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_013",
+    "vertical": "horeca_coffee_food",
+    "lang": "ru",
+    "rev": 4730800,
+    "pnl_net_profit": 1184023,
+    "cash_flow": -475977,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_014",
+    "vertical": "horeca_coffee_food",
+    "lang": "ru",
+    "rev": 4967150,
+    "pnl_net_profit": 1329175,
+    "cash_flow": 1329175,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_015",
+    "vertical": "horeca_coffee_food",
+    "lang": "kz",
+    "rev": 7964000,
+    "pnl_net_profit": 1971507,
+    "cash_flow": 1121507,
+    "traps": [
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_016",
+    "vertical": "horeca_coffee_food",
+    "lang": "ru",
+    "rev": 6853400,
+    "pnl_net_profit": 1666936,
+    "cash_flow": -353064,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_017",
+    "vertical": "horeca_coffee_food",
+    "lang": "ru",
+    "rev": 3943200,
+    "pnl_net_profit": 1114822,
+    "cash_flow": 154822,
+    "traps": [
+      "b2b_receivables_gap",
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_018",
+    "vertical": "horeca_coffee_food",
+    "lang": "mixed",
+    "rev": 6417800,
+    "pnl_net_profit": 1390170,
+    "cash_flow": 970170,
+    "traps": [
+      "cash_shortage",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_019",
+    "vertical": "horeca_coffee_food",
+    "lang": "ru",
+    "rev": 6532600,
+    "pnl_net_profit": 1398605,
+    "cash_flow": -181395,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_020",
+    "vertical": "horeca_coffee_food",
+    "lang": "kz",
+    "rev": 4401250,
+    "pnl_net_profit": 1025843,
+    "cash_flow": -854157,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_021",
+    "vertical": "fashion_showroom",
+    "lang": "mixed",
+    "rev": 30219300,
+    "pnl_net_profit": 3754092,
+    "cash_flow": 1894092,
+    "traps": [
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_022",
+    "vertical": "fashion_showroom",
+    "lang": "ru",
+    "rev": 31934200,
+    "pnl_net_profit": 3855912,
+    "cash_flow": -1244088,
+    "traps": [
+      "b2b_receivables_gap",
+      "cash_shortage",
+      "cogs_spike",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_023",
+    "vertical": "fashion_showroom",
+    "lang": "ru",
+    "rev": 35458200,
+    "pnl_net_profit": 5339287,
+    "cash_flow": 5339287,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_024",
+    "vertical": "fashion_showroom",
+    "lang": "mixed",
+    "rev": 33526500,
+    "pnl_net_profit": 3873825,
+    "cash_flow": -626175,
+    "traps": [
+      "cash_shortage",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_025",
+    "vertical": "fashion_showroom",
+    "lang": "kz",
+    "rev": 30444000,
+    "pnl_net_profit": 3413704,
+    "cash_flow": -1226296,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_026",
+    "vertical": "fashion_showroom",
+    "lang": "ru",
+    "rev": 20838900,
+    "pnl_net_profit": 2332005,
+    "cash_flow": 2332005,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_027",
+    "vertical": "fashion_showroom",
+    "lang": "mixed",
+    "rev": 21771200,
+    "pnl_net_profit": 3182181,
+    "cash_flow": 1132181,
+    "traps": [
+      "b2b_receivables_gap",
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_028",
+    "vertical": "fashion_showroom",
+    "lang": "ru",
+    "rev": 18061100,
+    "pnl_net_profit": 2260769,
+    "cash_flow": 490769,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "fx_cargo_cogs",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_029",
+    "vertical": "fashion_showroom",
+    "lang": "ru",
+    "rev": 40777100,
+    "pnl_net_profit": 5858110,
+    "cash_flow": 3728110,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_030",
+    "vertical": "fashion_showroom",
+    "lang": "kz",
+    "rev": 34666000,
+    "pnl_net_profit": 4121909,
+    "cash_flow": 611909,
+    "traps": [
+      "cash_shortage",
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_031",
+    "vertical": "auto_parts_service",
+    "lang": "ru",
+    "rev": 23869000,
+    "pnl_net_profit": 2094064,
+    "cash_flow": 454064,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_032",
+    "vertical": "auto_parts_service",
+    "lang": "ru",
+    "rev": 12577000,
+    "pnl_net_profit": 724934,
+    "cash_flow": -445066,
+    "traps": [
+      "b2b_receivables_gap",
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_033",
+    "vertical": "auto_parts_service",
+    "lang": "mixed",
+    "rev": 25231000,
+    "pnl_net_profit": 2087258,
+    "cash_flow": 1077258,
+    "traps": [
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_034",
+    "vertical": "auto_parts_service",
+    "lang": "ru",
+    "rev": 11292000,
+    "pnl_net_profit": 724685,
+    "cash_flow": 154685,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_035",
+    "vertical": "auto_parts_service",
+    "lang": "kz",
+    "rev": 24490500,
+    "pnl_net_profit": 1736246,
+    "cash_flow": 746246,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_036",
+    "vertical": "auto_parts_service",
+    "lang": "mixed",
+    "rev": 19306500,
+    "pnl_net_profit": 1491590,
+    "cash_flow": -808410,
+    "traps": [
+      "cash_shortage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_037",
+    "vertical": "auto_parts_service",
+    "lang": "ru",
+    "rev": 14115000,
+    "pnl_net_profit": 1238120,
+    "cash_flow": -1351880,
+    "traps": [
+      "b2b_receivables_gap",
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_038",
+    "vertical": "auto_parts_service",
+    "lang": "ru",
+    "rev": 23756500,
+    "pnl_net_profit": 1629677,
+    "cash_flow": 1629677,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_039",
+    "vertical": "auto_parts_service",
+    "lang": "mixed",
+    "rev": 18796500,
+    "pnl_net_profit": 1723011,
+    "cash_flow": 1723011,
+    "traps": [
+      "duplicate_row",
+      "negative_margin_sku",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_040",
+    "vertical": "auto_parts_service",
+    "lang": "kz",
+    "rev": 13186500,
+    "pnl_net_profit": 1001119,
+    "cash_flow": -518881,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_041",
+    "vertical": "beauty_clinic",
+    "lang": "ru",
+    "rev": 8817000,
+    "pnl_net_profit": 1739898,
+    "cash_flow": 979898,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_042",
+    "vertical": "beauty_clinic",
+    "lang": "mixed",
+    "rev": 20332000,
+    "pnl_net_profit": 3733380,
+    "cash_flow": 743380,
+    "traps": [
+      "b2b_receivables_gap",
+      "cash_shortage",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_043",
+    "vertical": "beauty_clinic",
+    "lang": "ru",
+    "rev": 22431000,
+    "pnl_net_profit": 4068454,
+    "cash_flow": 798454,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_044",
+    "vertical": "beauty_clinic",
+    "lang": "ru",
+    "rev": 16409000,
+    "pnl_net_profit": 2848736,
+    "cash_flow": 618736,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_045",
+    "vertical": "beauty_clinic",
+    "lang": "kz",
+    "rev": 15401000,
+    "pnl_net_profit": 3262402,
+    "cash_flow": 1332402,
+    "traps": [
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_046",
+    "vertical": "beauty_clinic",
+    "lang": "ru",
+    "rev": 13656000,
+    "pnl_net_profit": 2526937,
+    "cash_flow": 296937,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_047",
+    "vertical": "beauty_clinic",
+    "lang": "ru",
+    "rev": 22029000,
+    "pnl_net_profit": 3442981,
+    "cash_flow": 1452981,
+    "traps": [
+      "b2b_receivables_gap",
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_048",
+    "vertical": "beauty_clinic",
+    "lang": "mixed",
+    "rev": 9608000,
+    "pnl_net_profit": 1917074,
+    "cash_flow": -182926,
+    "traps": [
+      "cash_shortage",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_049",
+    "vertical": "beauty_clinic",
+    "lang": "ru",
+    "rev": 21310000,
+    "pnl_net_profit": 4494475,
+    "cash_flow": -3625525,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_050",
+    "vertical": "beauty_clinic",
+    "lang": "kz",
+    "rev": 18310000,
+    "pnl_net_profit": 3678877,
+    "cash_flow": 1488877,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_051",
+    "vertical": "grocery_minimarket",
+    "lang": "mixed",
+    "rev": 10807400,
+    "pnl_net_profit": 876127,
+    "cash_flow": 876127,
+    "traps": [
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_052",
+    "vertical": "grocery_minimarket",
+    "lang": "ru",
+    "rev": 17975650,
+    "pnl_net_profit": 1119775,
+    "cash_flow": -520225,
+    "traps": [
+      "b2b_receivables_gap",
+      "cash_shortage",
+      "cogs_spike",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_053",
+    "vertical": "grocery_minimarket",
+    "lang": "ru",
+    "rev": 17612750,
+    "pnl_net_profit": 1181442,
+    "cash_flow": 591442,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_054",
+    "vertical": "grocery_minimarket",
+    "lang": "mixed",
+    "rev": 19178950,
+    "pnl_net_profit": 1528670,
+    "cash_flow": 1008670,
+    "traps": [
+      "cash_shortage",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_055",
+    "vertical": "grocery_minimarket",
+    "lang": "kz",
+    "rev": 14754250,
+    "pnl_net_profit": 1072045,
+    "cash_flow": -257955,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_056",
+    "vertical": "grocery_minimarket",
+    "lang": "ru",
+    "rev": 10536050,
+    "pnl_net_profit": 713677,
+    "cash_flow": -146323,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_057",
+    "vertical": "grocery_minimarket",
+    "lang": "mixed",
+    "rev": 8795050,
+    "pnl_net_profit": 958258,
+    "cash_flow": -41742,
+    "traps": [
+      "b2b_receivables_gap",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_058",
+    "vertical": "grocery_minimarket",
+    "lang": "ru",
+    "rev": 8725550,
+    "pnl_net_profit": 788108,
+    "cash_flow": 38108,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_059",
+    "vertical": "grocery_minimarket",
+    "lang": "ru",
+    "rev": 10894350,
+    "pnl_net_profit": 829860,
+    "cash_flow": 829860,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_060",
+    "vertical": "grocery_minimarket",
+    "lang": "kz",
+    "rev": 16050500,
+    "pnl_net_profit": 1308801,
+    "cash_flow": -1241199,
+    "traps": [
+      "cash_shortage",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_061",
+    "vertical": "flowers_gifts",
+    "lang": "ru",
+    "rev": 13293500,
+    "pnl_net_profit": 1566222,
+    "cash_flow": -843778,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_062",
+    "vertical": "flowers_gifts",
+    "lang": "ru",
+    "rev": 14798000,
+    "pnl_net_profit": 2066208,
+    "cash_flow": 926208,
+    "traps": [
+      "b2b_receivables_gap",
+      "cash_shortage",
+      "cogs_spike",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_063",
+    "vertical": "flowers_gifts",
+    "lang": "mixed",
+    "rev": 14530000,
+    "pnl_net_profit": 2120336,
+    "cash_flow": 2120336,
+    "traps": [
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_064",
+    "vertical": "flowers_gifts",
+    "lang": "ru",
+    "rev": 28027500,
+    "pnl_net_profit": 4183728,
+    "cash_flow": -756272,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_065",
+    "vertical": "flowers_gifts",
+    "lang": "kz",
+    "rev": 20456500,
+    "pnl_net_profit": 3278186,
+    "cash_flow": 1938186,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_066",
+    "vertical": "flowers_gifts",
+    "lang": "mixed",
+    "rev": 24936500,
+    "pnl_net_profit": 3967051,
+    "cash_flow": 2677051,
+    "traps": [
+      "cash_shortage",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_067",
+    "vertical": "flowers_gifts",
+    "lang": "ru",
+    "rev": 13682000,
+    "pnl_net_profit": 2134705,
+    "cash_flow": -895295,
+    "traps": [
+      "b2b_receivables_gap",
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_068",
+    "vertical": "flowers_gifts",
+    "lang": "ru",
+    "rev": 22457500,
+    "pnl_net_profit": 3561190,
+    "cash_flow": -358810,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_069",
+    "vertical": "flowers_gifts",
+    "lang": "mixed",
+    "rev": 27823500,
+    "pnl_net_profit": 4302282,
+    "cash_flow": 2452282,
+    "traps": [
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_070",
+    "vertical": "flowers_gifts",
+    "lang": "kz",
+    "rev": 16291500,
+    "pnl_net_profit": 2032250,
+    "cash_flow": -497750,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_071",
+    "vertical": "construction_hardware",
+    "lang": "ru",
+    "rev": 29865500,
+    "pnl_net_profit": 2747709,
+    "cash_flow": 2747709,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_072",
+    "vertical": "construction_hardware",
+    "lang": "mixed",
+    "rev": 27323500,
+    "pnl_net_profit": 2580222,
+    "cash_flow": -2239778,
+    "traps": [
+      "b2b_receivables_gap",
+      "cash_shortage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_073",
+    "vertical": "construction_hardware",
+    "lang": "ru",
+    "rev": 30086000,
+    "pnl_net_profit": 2818349,
+    "cash_flow": -1551651,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_074",
+    "vertical": "construction_hardware",
+    "lang": "ru",
+    "rev": 28953500,
+    "pnl_net_profit": 2570856,
+    "cash_flow": 2570856,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_075",
+    "vertical": "construction_hardware",
+    "lang": "kz",
+    "rev": 33823000,
+    "pnl_net_profit": 2917246,
+    "cash_flow": 1637246,
+    "traps": [
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_076",
+    "vertical": "construction_hardware",
+    "lang": "ru",
+    "rev": 20327500,
+    "pnl_net_profit": 1531266,
+    "cash_flow": 61266,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_077",
+    "vertical": "construction_hardware",
+    "lang": "ru",
+    "rev": 17514500,
+    "pnl_net_profit": 1430788,
+    "cash_flow": -259212,
+    "traps": [
+      "b2b_receivables_gap",
+      "cogs_spike",
+      "duplicate_row",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_078",
+    "vertical": "construction_hardware",
+    "lang": "mixed",
+    "rev": 32222500,
+    "pnl_net_profit": 2827272,
+    "cash_flow": 1807272,
+    "traps": [
+      "cash_shortage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_079",
+    "vertical": "construction_hardware",
+    "lang": "ru",
+    "rev": 25535000,
+    "pnl_net_profit": 1917662,
+    "cash_flow": -192338,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_080",
+    "vertical": "construction_hardware",
+    "lang": "kz",
+    "rev": 16126000,
+    "pnl_net_profit": 1210183,
+    "cash_flow": -569817,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_081",
+    "vertical": "kids_education_toys",
+    "lang": "mixed",
+    "rev": 22704500,
+    "pnl_net_profit": 2442530,
+    "cash_flow": 1072530,
+    "traps": [
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_082",
+    "vertical": "kids_education_toys",
+    "lang": "ru",
+    "rev": 24162500,
+    "pnl_net_profit": 2336293,
+    "cash_flow": -1273707,
+    "traps": [
+      "b2b_receivables_gap",
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_083",
+    "vertical": "kids_education_toys",
+    "lang": "ru",
+    "rev": 31290500,
+    "pnl_net_profit": 3052324,
+    "cash_flow": 3052324,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_084",
+    "vertical": "kids_education_toys",
+    "lang": "mixed",
+    "rev": 19330500,
+    "pnl_net_profit": 1821762,
+    "cash_flow": -808238,
+    "traps": [
+      "cash_shortage",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_085",
+    "vertical": "kids_education_toys",
+    "lang": "kz",
+    "rev": 44478000,
+    "pnl_net_profit": 3636678,
+    "cash_flow": -1783322,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_086",
+    "vertical": "kids_education_toys",
+    "lang": "ru",
+    "rev": 25949000,
+    "pnl_net_profit": 2670310,
+    "cash_flow": 2670310,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_087",
+    "vertical": "kids_education_toys",
+    "lang": "mixed",
+    "rev": 34139500,
+    "pnl_net_profit": 4329417,
+    "cash_flow": 1889417,
+    "traps": [
+      "b2b_receivables_gap",
+      "duplicate_row",
+      "negative_margin_sku",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_088",
+    "vertical": "kids_education_toys",
+    "lang": "ru",
+    "rev": 34125000,
+    "pnl_net_profit": 3337412,
+    "cash_flow": 507412,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_089",
+    "vertical": "kids_education_toys",
+    "lang": "ru",
+    "rev": 18079500,
+    "pnl_net_profit": 1377970,
+    "cash_flow": 807970,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_090",
+    "vertical": "kids_education_toys",
+    "lang": "kz",
+    "rev": 41024000,
+    "pnl_net_profit": 5181776,
+    "cash_flow": 1181776,
+    "traps": [
+      "cash_shortage",
+      "duplicate_row",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "pnl_vs_cashflow_capex",
+      "return_delivery_loss",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_091",
+    "vertical": "pharmacy_cosmetics",
+    "lang": "ru",
+    "rev": 25184950,
+    "pnl_net_profit": 4012097,
+    "cash_flow": -477903,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_092",
+    "vertical": "pharmacy_cosmetics",
+    "lang": "ru",
+    "rev": 23301900,
+    "pnl_net_profit": 4038306,
+    "cash_flow": -2121694,
+    "traps": [
+      "b2b_receivables_gap",
+      "cash_shortage",
+      "cogs_spike",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_093",
+    "vertical": "pharmacy_cosmetics",
+    "lang": "mixed",
+    "rev": 21522800,
+    "pnl_net_profit": 3969794,
+    "cash_flow": 2039794,
+    "traps": [
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_094",
+    "vertical": "pharmacy_cosmetics",
+    "lang": "ru",
+    "rev": 28254700,
+    "pnl_net_profit": 4249033,
+    "cash_flow": -400967,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_095",
+    "vertical": "pharmacy_cosmetics",
+    "lang": "kz",
+    "rev": 24811150,
+    "pnl_net_profit": 3477980,
+    "cash_flow": 1617980,
+    "traps": [
+      "cogs_spike",
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_096",
+    "vertical": "pharmacy_cosmetics",
+    "lang": "mixed",
+    "rev": 13809950,
+    "pnl_net_profit": 2230617,
+    "cash_flow": -229383,
+    "traps": [
+      "cash_shortage",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "owner_draw_confusion",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_097",
+    "vertical": "pharmacy_cosmetics",
+    "lang": "ru",
+    "rev": 31093050,
+    "pnl_net_profit": 4617326,
+    "cash_flow": -5032674,
+    "traps": [
+      "b2b_receivables_gap",
+      "cogs_spike",
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_098",
+    "vertical": "pharmacy_cosmetics",
+    "lang": "ru",
+    "rev": 18220950,
+    "pnl_net_profit": 2337232,
+    "cash_flow": 2337232,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "fx_cargo_cogs",
+      "high_waste_spoilage",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_099",
+    "vertical": "pharmacy_cosmetics",
+    "lang": "mixed",
+    "rev": 17592800,
+    "pnl_net_profit": 2747931,
+    "cash_flow": 2747931,
+    "traps": [
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "ru_kz_sku_mix"
+    ]
+  },
+  {
+    "case_id": "case_100",
+    "vertical": "pharmacy_cosmetics",
+    "lang": "kz",
+    "rev": 23301900,
+    "pnl_net_profit": 3281316,
+    "cash_flow": -1598684,
+    "traps": [
+      "cash_shortage",
+      "cogs_spike",
+      "duplicate_row",
+      "fx_cargo_cogs",
+      "negative_margin_sku",
+      "pnl_vs_cashflow_capex",
+      "pnl_vs_cashflow_stock",
+      "ru_kz_sku_mix"
+    ]
+  }
+]

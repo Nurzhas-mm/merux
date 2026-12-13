@@ -1,0 +1,34 @@
+{
+  "case_id": "case_087",
+  "vertical": "kids_education_toys",
+  "lang": "mixed",
+  "business_name": "Aru Kids",
+  "city": "Шымкент",
+  "prompt": "Бизнес: Aru Kids (Шымкент). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 1 600 000 ₸, ФОТ 1 830 000 ₸, коммуналка и расходники 390 000 ₸. Клиенты-юрлица ещё не оплатили счета на 2 440 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 34139500,
+    "cogs": 21758500,
+    "fees": 1760162,
+    "deliv": 480269,
+    "return_deliv_loss": 34069,
+    "ad_kzt": 966967,
+    "tax": 1024185,
+    "opex": 3820000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 4329417,
+    "pnl_margin_pct": 12.68,
+    "cash_flow": 1889417,
+    "negative_skus": {
+      "Конструктор Магнитный 120 (Акция 0-0-24)": -120000
+    },
+    "dup_removed_rev": 6750000
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "duplicate_row",
+    "negative_margin_sku",
+    "return_delivery_loss",
+    "ru_kz_sku_mix"
+  ]
+}

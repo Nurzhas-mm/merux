@@ -1,0 +1,37 @@
+{
+  "case_id": "case_097",
+  "vertical": "pharmacy_cosmetics",
+  "lang": "ru",
+  "business_name": "Esil BeautyBox",
+  "city": "Астана",
+  "prompt": "Бизнес: Esil BeautyBox (Астана). Налог по упрощёнке 3% от чистой выручки. Постоянные расходы за месяц: аренда 2 780 000 ₸, ФОТ 3 180 000 ₸, коммуналка и расходники 670 000 ₸. Курс доллара 470 ₸, доставка карго 2500 ₸/кг, реклама в Instagram $849. В этом же месяце отправили 5 390 000 ₸ предоплаты за новую партию товара на склад. Купили климатический шкаф для хранения косметики за 1 960 000 ₸. Клиенты-юрлица ещё не оплатили счета на 2 300 000 ₸ (отсрочка платежа). Посчитай реальную чистую прибыль (P&L) и денежный поток (Cash Flow), найди убыточные позиции и скрытые утечки.",
+  "expected": {
+    "rev": 31093050,
+    "cogs": 16546951,
+    "fees": 1966951,
+    "deliv": 0,
+    "return_deliv_loss": 0,
+    "ad_kzt": 399030,
+    "tax": 932792,
+    "opex": 6630000,
+    "waste": 0,
+    "cash_shortage": 0,
+    "pnl_net_profit": 4617326,
+    "pnl_margin_pct": 14.85,
+    "cash_flow": -5032674,
+    "negative_skus": {
+      "Крем с муцином 100мл": -353666
+    },
+    "dup_removed_rev": 5796100
+  },
+  "traps": [
+    "b2b_receivables_gap",
+    "cogs_spike",
+    "duplicate_row",
+    "fx_cargo_cogs",
+    "negative_margin_sku",
+    "pnl_vs_cashflow_capex",
+    "pnl_vs_cashflow_stock",
+    "ru_kz_sku_mix"
+  ]
+}
