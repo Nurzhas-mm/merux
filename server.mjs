@@ -572,6 +572,166 @@ async function callGemini(model, systemInstruction, input, clientSignal = null) 
   throw lastErr;
 }
 
+/**
+ * Incrementally extracts the decoded string value of `"reply": "..."` from a partial JSON stream
+ * without leaking JSON braces, actions, or incomplete escape sequences.
+ */
+function extractPartialReplyFromJson(raw) {
+  const s = String(raw || "");
+  const m = /"reply"\s*:\s*"/.exec(s);
+  if (!m) {
+    // Fallback if model ever emits plain non-JSON prose (only after enough prefix chars confirm it's not JSON)
+    const trimmed = s.trimStart();
+    if (trimmed.length > 36 && !trimmed.startsWith("{") && !trimmed.startsWith("`")) {
+      return trimmed;
+    }
+    return "";
+  }
+  let i = m.index + m[0].length;
+  let out = "";
+  while (i < s.length) {
+    const ch = s[i];
+    if (ch === '"') break; // End of "reply" string value
+    if (ch === "\\") {
+      if (i + 1 >= s.length) break; // Wait for next chunk to complete escape sequence
+      const next = s[i + 1];
+      if (next === "n") { out += "\n"; i += 2; continue; }
+      if (next === "r") { out += "\r"; i += 2; continue; }
+      if (next === "t") { out += "\t"; i += 2; continue; }
+      if (next === '"' || next === "\\" || next === "/") { out += next; i += 2; continue; }
+      if (next === "u") {
+        if (i + 6 > s.length) break; // Wait for all 4 hex digits
+        const hex = s.slice(i + 2, i + 6);
+        if (/^[0-9a-fA-F]{4}$/.test(hex)) {
+          out += String.fromCharCode(parseInt(hex, 16));
+          i += 6;
+          continue;
+        }
+      }
+      out += next;
+      i += 2;
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
+async function streamGemini(model, systemInstruction, input, onDelta, clientSignal = null) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  const primary = model || process.env.AI_MODEL_PRIMARY || "gemini-3.5-flash";
+  const fallback = process.env.AI_MODEL_FALLBACK || "gemini-3.5-flash-lite";
+  const chain = [primary, fallback].filter((v, i, a) => v && a.indexOf(v) === i);
+  let lastErr = null;
+
+  for (let idx = 0; idx < chain.length; idx++) {
+    const m = chain[idx];
+    const isFallback = idx > 0;
+    try {
+      const res = await fetch("https://generativelanguage.googleapis.com/v1/interactions?alt=sse", {
+        method: "POST",
+        signal: buildCombinedSignal(clientSignal),
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify({
+          model: m,
+          system_instruction: systemInstruction,
+          input,
+          generation_config: { thinking_level: "low" },
+          store: false,
+          stream: true
+        })
+      });
+
+      if (!res.ok || !res.body) {
+        const errText = await res.text().catch(() => "");
+        if (res.status === 404) {
+          upstreamConfigFault = true;
+          console.error(`[CRITICAL] Model config fault (404) for '${m}': ${errText.slice(0, 200)}`);
+          lastErr = new Error(`AI upstream 404 (${m}): ${errText.slice(0, 240)}`);
+          lastErr.upstreamStatus = 404;
+          throw lastErr;
+        }
+        lastErr = new Error(`AI upstream ${res.status} (${m}): ${errText.slice(0, 240)}`);
+        lastErr.upstreamStatus = res.status;
+        if ((res.status === 503 || res.status === 429) && idx + 1 < chain.length) {
+          console.warn(`[ai-stream] transient ${res.status} on ${m}, retrying fallback ${chain[idx + 1]}`);
+          await new Promise((r) => setTimeout(r, 1200));
+          continue;
+        }
+        if ([429, 500, 502, 503, 504].includes(res.status)) {
+          upstreamDegradedUntil = Date.now() + CIRCUIT_BREAKER_MS;
+        }
+        throw lastErr;
+      }
+
+      upstreamDegradedUntil = 0;
+      upstreamConfigFault = false;
+      totalAiCalls++;
+      if (isFallback) fallbackAiCalls++;
+      const ratio = totalAiCalls ? Math.round((fallbackAiCalls / totalAiCalls) * 100) : 0;
+      console.log(`[ai-stream] served_by=${m} fallback=${isFallback} fallback_rate=${ratio}%`);
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let sseBuf = "";
+      let rawFullText = "";
+      let emittedLen = 0;
+      let completedPayload = null;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        sseBuf += decoder.decode(value, { stream: true });
+        let nlIdx;
+        while ((nlIdx = sseBuf.indexOf("\n")) !== -1) {
+          const line = sseBuf.slice(0, nlIdx).trim();
+          sseBuf = sseBuf.slice(nlIdx + 1);
+          if (!line.startsWith("data:")) continue;
+          const jsonStr = line.slice(5).trim();
+          if (!jsonStr || jsonStr === "[DONE]") continue;
+          try {
+            const evt = JSON.parse(jsonStr);
+            if (evt.event_type === "step.delta" && evt.delta?.type === "text" && typeof evt.delta.text === "string") {
+              rawFullText += evt.delta.text;
+              const partialReply = extractPartialReplyFromJson(rawFullText);
+              if (partialReply.length > emittedLen) {
+                const deltaSlice = partialReply.slice(emittedLen);
+                emittedLen = partialReply.length;
+                onDelta(deltaSlice);
+              }
+            } else if (evt.event_type === "interaction.completed" && evt.interaction) {
+              completedPayload = evt.interaction;
+            }
+          } catch (_) {}
+        }
+      }
+
+      if (!rawFullText && completedPayload) {
+        rawFullText = extractGeminiText(completedPayload);
+      }
+      const finalObj = extractJson(rawFullText);
+      if (finalObj.reply && finalObj.reply.length > emittedLen) {
+        onDelta(finalObj.reply.slice(emittedLen));
+      }
+      return finalObj;
+    } catch (err) {
+      if (clientSignal?.aborted) throw err;
+      const isTimeout = err?.name === "TimeoutError" || /timeout/i.test(String(err?.message || ""));
+      if (isTimeout && idx + 1 < chain.length) {
+        console.warn(`[ai-stream] timeout on ${m}, retrying fallback ${chain[idx + 1]}`);
+        lastErr = err;
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
+}
+
 async function callOpenAICompat(endpointUrl, apiKey, model, systemInstruction, userContent, history, clientSignal = null) {
   const rawHistory = Array.isArray(history)
     ? history
@@ -1510,6 +1670,56 @@ const server = http.createServer(async (req, res) => {
         verifiedMetrics = preprocessFinanceTable(body.table.headers, body.table.rows, { promptText: body.message || "" });
       }
       const sysPrompt = buildSystemPrompt(reqLang, body.data, body.metrics, verifiedMetrics);
+      const wantsStream = Boolean(body.stream) || String(req.headers["accept"] || "").includes("text/event-stream");
+
+      if (wantsStream && active.provider === "gemini") {
+        res.writeHead(200, {
+          ...SECURITY_HEADERS,
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-store, must-revalidate",
+          "Connection": "keep-alive",
+          "X-Accel-Buffering": "no"
+        });
+        if (typeof res.flushHeaders === "function") res.flushHeaders();
+        const sendSse = (event, dataObj) => {
+          if (res.writableEnded || clientAbort.signal.aborted) return;
+          res.write(`event: ${event}\ndata: ${JSON.stringify(dataObj)}\n\n`);
+        };
+        sendSse("start", { ok: true });
+        const keepAlive = setInterval(() => {
+          if (!res.writableEnded && !clientAbort.signal.aborted) res.write(": ping\n\n");
+        }, 8000);
+        try {
+          const streamed = await streamGemini(
+            active.model,
+            sysPrompt,
+            formatHistoryForInput(body.history, body.message || ""),
+            (delta) => sendSse("delta", { delta }),
+            clientAbort.signal
+          );
+          clearInterval(keepAlive);
+          sendSse("done", {
+            mode: "live",
+            reply: streamed.reply || "",
+            actions: Array.isArray(streamed.actions) ? streamed.actions : [],
+            highlights: Array.isArray(streamed.highlights) ? streamed.highlights : []
+          });
+          return res.end();
+        } catch (streamErr) {
+          clearInterval(keepAlive);
+          if (clientAbort.signal.aborted) return;
+          if (streamErr.upstreamStatus !== 404) {
+            upstreamDegradedUntil = Date.now() + CIRCUIT_BREAKER_MS;
+          }
+          console.error("/api/chat stream error:", streamErr.message);
+          sendSse("error", {
+            mode: "unavailable",
+            error: UNAVAILABLE_MSG[reqLang] || UNAVAILABLE_MSG.RU
+          });
+          return res.end();
+        }
+      }
+
       const result = active.provider === "apinex"
         ? await callApinex(active.model, sysPrompt, body.message || "", body.history, clientAbort.signal)
         : active.provider === "gemini"

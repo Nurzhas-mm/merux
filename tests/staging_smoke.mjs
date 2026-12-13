@@ -46,6 +46,22 @@ async function smoke() {
       }),
       expect: 200,
       assertJson: (j) => j.mode === "live" && typeof j.reply === "string" && j.reply.trim().length > 0
+    },
+    {
+      name: "chat_stream_sse",
+      url: `${BASE}/api/chat`,
+      method: "POST",
+      extraHeaders: { "Content-Type": "application/json", "Accept": "text/event-stream" },
+      body: JSON.stringify({
+        lang: "RU",
+        message: "Коротко представься в двух предложениях",
+        data: { businessName: "Smoke", inventory: [], sales: [] },
+        metrics: { opResult: 0 },
+        history: [],
+        stream: true
+      }),
+      expect: 200,
+      assertSse: true
     }
   ];
 
@@ -65,6 +81,14 @@ async function smoke() {
         const cl = Number(res.headers.get("content-length") || 0);
         ok = buf.byteLength >= t.assertBytesMin && cl === buf.byteLength;
         detail += ` (${buf.byteLength} bytes, content-length=${cl})`;
+      }
+      if (ok && t.assertSse) {
+        const ct = String(res.headers.get("content-type") || "");
+        const txt = await res.text();
+        const hasDelta = txt.includes("event: delta");
+        const hasDone = txt.includes("event: done") && txt.includes('"mode":"live"');
+        ok = ct.includes("text/event-stream") && hasDelta && hasDone;
+        detail += ` (ct=${ct.split(";")[0]}, delta=${hasDelta}, done=${hasDone})`;
       }
       if (ok && t.assertJson) {
         const j = await res.json().catch(() => ({}));

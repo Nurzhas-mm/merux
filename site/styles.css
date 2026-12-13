@@ -1719,6 +1719,22 @@ body {
   100% { transform: translateX(56px); }
 }
 
+.stream-reply.streaming-caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.02em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: caretBlink 0.85s steps(2, start) infinite;
+}
+
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
 /* Composer */
 .composer-shell {
   border-top: 1px solid var(--border);

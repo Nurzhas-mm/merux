@@ -1211,7 +1211,20 @@
     }
   }
 
-  // Try live Merux AI backend first when connected
+  function formatAiReplyHtml(raw) {
+    return esc(String(raw || ""))
+      .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\n/g, "<br/>");
+  }
+
+  function buildHighlightsHtml(highlights) {
+    if (!Array.isArray(highlights) || !highlights.length) return "";
+    return `<div class="ai-card-metrics">${highlights.slice(0, 4).map((h) => `
+      <div class="ai-metric"><span>${esc(h.label)}</span><strong class="${h.tone === "pos" ? "pos" : h.tone === "warn" ? "warn" : ""}">${esc(h.value)}</strong></div>
+    `).join("")}</div>`;
+  }
+
+  // Try live Merux AI backend first when connected (progressive SSE streaming with JSON fallback)
     if (apiReady) {
       setMeruState("thinking");
       const lbl = lang === "KZ" ? "Талдау жүргізілуде..." : lang === "EN" ? "Analyzing..." : "Анализирую...";
@@ -1219,25 +1232,102 @@
       try {
         const res = await apiFetch("/api/chat", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: text, lang, data, metrics: computeMetrics(), history: priorHistory })
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "text/event-stream"
+          },
+          body: JSON.stringify({ message: text, lang, data, metrics: computeMetrics(), history: priorHistory, stream: true })
         });
         if (res.status === 429) {
           setMeruState("alert", 4000);
           node.remove();
           return;
         }
+
+        const ct = String(res.headers.get("content-type") || "");
+        if (ct.includes("text/event-stream") && res.body) {
+          const bubble = node.querySelector(".msg-bubble");
+          const box = document.getElementById("chat-messages");
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let sseBuf = "";
+          let streamedReply = "";
+          let replyEl = null;
+          let currentEvent = "message";
+          let finalized = false;
+
+          const ensureStreamDom = () => {
+            if (!replyEl) {
+              bubble.innerHTML = `<span class="ai-tag">Merux</span><div class="stream-highlights"></div><div class="stream-reply streaming-caret"></div>`;
+              replyEl = bubble.querySelector(".stream-reply");
+            }
+          };
+
+          const handleSsePacket = (evtName, rawData) => {
+            let pkt = {};
+            try { pkt = JSON.parse(rawData); } catch (_) { return; }
+
+            if (evtName === "delta" && typeof pkt.delta === "string" && pkt.delta.length > 0) {
+              ensureStreamDom();
+              streamedReply += pkt.delta;
+              replyEl.innerHTML = formatAiReplyHtml(streamedReply);
+              const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 140;
+              if (nearBottom) box.scrollTop = box.scrollHeight;
+            } else if (evtName === "done") {
+              finalized = true;
+              const finalReply = pkt.reply || streamedReply || "";
+              const updated = applyAiActions(pkt.actions);
+              const updatedTxt = lang === "KZ" ? "Деректер жаңартылды" : lang === "EN" ? "Data Updated" : "Данные обновлены";
+              const tagText = updated ? `Merux · ${updatedTxt}` : "Merux";
+              const hlHtml = buildHighlightsHtml(pkt.highlights);
+              bubble.innerHTML = `<span class="ai-tag">${esc(tagText)}</span>${hlHtml}<div class="stream-reply">${formatAiReplyHtml(finalReply)}</div>`;
+              const hasWarn = Array.isArray(pkt.highlights) && pkt.highlights.some((h) => h.tone === "warn");
+              setMeruState(hasWarn ? "alert" : "positive", 3800);
+              pushHistory("assistant", finalReply);
+              box.scrollTop = box.scrollHeight;
+            } else if (evtName === "error") {
+              finalized = true;
+              setMeruState("alert", 4500);
+              bubble.innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(pkt.error || "Service temporarily unavailable.")}</div>`;
+            }
+          };
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            sseBuf += decoder.decode(value, { stream: true });
+            let nlIdx;
+            while ((nlIdx = sseBuf.indexOf("\n")) !== -1) {
+              const line = sseBuf.slice(0, nlIdx).replace(/\r$/, "");
+              sseBuf = sseBuf.slice(nlIdx + 1);
+              if (line.startsWith("event:")) {
+                currentEvent = line.slice(6).trim();
+              } else if (line.startsWith("data:")) {
+                handleSsePacket(currentEvent, line.slice(5).trim());
+                currentEvent = "message";
+              }
+            }
+          }
+
+          if (finalized) return;
+          if (streamedReply) {
+            if (replyEl) replyEl.classList.remove("streaming-caret");
+            setMeruState("positive", 3800);
+            pushHistory("assistant", streamedReply);
+            return;
+          }
+          setMeruState("idle");
+          node.remove();
+          return;
+        }
+
         const payload = await res.json();
         if (payload.mode === "live") {
           const updated = applyAiActions(payload.actions);
           const updatedTxt = lang === "KZ" ? "Деректер жаңартылды" : lang === "EN" ? "Data Updated" : "Данные обновлены";
           const tagText = updated ? `Merux · ${updatedTxt}` : "Merux";
-          const hlHtml = Array.isArray(payload.highlights) && payload.highlights.length
-            ? `<div class="ai-card-metrics">${payload.highlights.slice(0, 4).map((h) => `
-                <div class="ai-metric"><span>${esc(h.label)}</span><strong class="${h.tone === "pos" ? "pos" : h.tone === "warn" ? "warn" : ""}">${esc(h.value)}</strong></div>
-              `).join("")}</div>`
-            : "";
-          const replyHtml = esc(payload.reply || "").replace(/\n/g, "<br/>");
+          const hlHtml = buildHighlightsHtml(payload.highlights);
+          const replyHtml = formatAiReplyHtml(payload.reply || "");
           node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag">${esc(tagText)}</span>${hlHtml}<div>${replyHtml}</div>`;
           const hasWarn = Array.isArray(payload.highlights) && payload.highlights.some((h) => h.tone === "warn");
           setMeruState(hasWarn ? "alert" : "positive", 3800);
