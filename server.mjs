@@ -30,8 +30,12 @@ const MAX_JSON_UPLOAD_RAW_BYTES = 6_000_000; // allows base64 overhead for 4 MB 
 const ALLOWED_UPLOAD_EXTS = new Set([".csv", ".xlsx", ".pdf", ".png", ".jpg", ".jpeg"]);
 
 const SECURITY_HEADERS = {
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Cross-Origin-Resource-Policy": "same-origin",
+  "X-Permitted-Cross-Domain-Policies": "none",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   "Content-Security-Policy": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
@@ -250,6 +254,55 @@ const PORT = Number(process.env.PORT || 8080);
 const SUPABASE_URL = process.env.SUPABASE_URL || "";
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "";
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+const ADMIN_USER_ID = (process.env.ADMIN_USER_ID || "").trim();
+const ADMIN_KEY_SHA256 = (process.env.ADMIN_KEY_SHA256 || "").trim().toLowerCase();
+
+// Constant-time comparison + strict brute-force lockout for Owner Admin verification
+const adminFailBuckets = new Map(); // ip -> timestamps[]
+const ADMIN_LOCK_WINDOW_MS = 30 * 60 * 1000;
+const ADMIN_MAX_FAILS = 5;
+
+function timingSafeEqualHexOrStr(a, b) {
+  if (!a || !b || typeof a !== "string" || typeof b !== "string") return false;
+  const bufA = Buffer.from(a, "utf8");
+  const bufB = Buffer.from(b, "utf8");
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function isPinnedAdminUser(user) {
+  if (!user?.id || !ADMIN_USER_ID) return false;
+  return timingSafeEqualHexOrStr(String(user.id).trim(), ADMIN_USER_ID);
+}
+
+function checkAdminBruteForce(req) {
+  const ip = getClientIp(req);
+  const now = Date.now();
+  const recent = (adminFailBuckets.get(ip) || []).filter((t) => t > now - ADMIN_LOCK_WINDOW_MS);
+  adminFailBuckets.set(ip, recent);
+  if (recent.length >= ADMIN_MAX_FAILS) {
+    const retryAfterSec = Math.max(60, Math.ceil((recent[0] + ADMIN_LOCK_WINDOW_MS - now) / 1000));
+    return { locked: true, retryAfterSec };
+  }
+  return { locked: false, retryAfterSec: 0 };
+}
+
+function recordAdminFailure(req) {
+  const ip = getClientIp(req);
+  const now = Date.now();
+  const recent = (adminFailBuckets.get(ip) || []).filter((t) => t > now - ADMIN_LOCK_WINDOW_MS);
+  recent.push(now);
+  adminFailBuckets.set(ip, recent);
+  console.warn(`[SECURITY] Failed admin key attempt (${recent.length}/${ADMIN_MAX_FAILS}) from ip=${ip}`);
+}
+
+function verifyAdminSecondFactor(req) {
+  if (!ADMIN_KEY_SHA256 || ADMIN_KEY_SHA256.length !== 64) return false;
+  const rawKey = String(req.headers["x-merux-admin-key"] || "").trim();
+  if (!rawKey) return false;
+  const digest = crypto.createHash("sha256").update(rawKey, "utf8").digest("hex").toLowerCase();
+  return timingSafeEqualHexOrStr(digest, ADMIN_KEY_SHA256);
+}
 
 const supabaseAuth = SUPABASE_URL && SUPABASE_ANON_KEY
   ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
@@ -1566,8 +1619,28 @@ const MIME = {
   ".md": "text/markdown; charset=utf-8"
 };
 
+const SITE_DIR = path.join(ROOT_DIR, "site");
+const PUBLIC_ROOT_WORKBOOKS = new Set([
+  "/profit_analytics_microbiz_tracker_v1.1_RU.xlsx",
+  "/profit_analytics_microbiz_tracker_v1.1_KZ.xlsx",
+  "/profit_analytics_microbiz_tracker_v1.1_EN.xlsx",
+  "/profit_analytics_microbiz_tracker_v1.1_US_Etsy.xlsx"
+]);
+
 function serveStatic(req, res, urlPath) {
-  let cleanPath = decodeURIComponent(urlPath.split("?")[0]);
+  let cleanPath = "";
+  try {
+    cleanPath = decodeURIComponent(urlPath.split("?")[0]);
+  } catch (_) {
+    res.writeHead(400, SECURITY_HEADERS);
+    res.end("Bad request");
+    return;
+  }
+  if (cleanPath.includes("\0") || cleanPath.includes("\\")) {
+    res.writeHead(404, SECURITY_HEADERS);
+    res.end("Not found");
+    return;
+  }
   if (cleanPath === "/" || cleanPath === "/site") {
     res.writeHead(302, { ...SECURITY_HEADERS, Location: "/site/" });
     res.end();
@@ -1592,10 +1665,23 @@ function serveStatic(req, res, urlPath) {
   if (ROOT_ICON_MAP[cleanPath]) cleanPath = ROOT_ICON_MAP[cleanPath];
   if (cleanPath.endsWith("/")) cleanPath += "index.html";
 
+  // Block any dotfile or hidden directory anywhere in the path (/.git, /.env, /site/.secret)
+  const segments = cleanPath.split("/").filter(Boolean);
+  if (segments.some((seg) => seg.startsWith("."))) {
+    res.writeHead(404, SECURITY_HEADERS);
+    res.end("Not found");
+    return;
+  }
+
   const fullPath = path.resolve(ROOT_DIR, "." + cleanPath);
-  if (!fullPath.startsWith(ROOT_DIR) || path.basename(fullPath).startsWith(".env")) {
-    res.writeHead(403, SECURITY_HEADERS);
-    res.end("Forbidden");
+  const inSiteDir = fullPath.startsWith(SITE_DIR + path.sep);
+  const isAllowedWorkbook = PUBLIC_ROOT_WORKBOOKS.has(cleanPath) && fullPath === path.join(ROOT_DIR, cleanPath.slice(1));
+
+  // Strict allowlist: ONLY /site/* assets and the 4 static workbook templates are public.
+  // Backend code (server.mjs, package.json, lib/*, supabase/*, tests/*, scripts/*) returns stealth 404.
+  if (!inSiteDir && !isAllowedWorkbook) {
+    res.writeHead(404, SECURITY_HEADERS);
+    res.end("Not found");
     return;
   }
 
@@ -1653,8 +1739,110 @@ const server = http.createServer(async (req, res) => {
     const planKey = await resolveUserPlanKey(user);
     return sendJson(res, 200, {
       ok: true,
-      quota: buildQuotaSnapshot(req, user, planKey)
+      quota: buildQuotaSnapshot(req, user, planKey),
+      isOwner: isPinnedAdminUser(user)
     });
+  }
+
+  // ==================== STEALTH 2FA OWNER ADMIN ENDPOINTS ====================
+  if (urlPath === "/api/admin/overview" || urlPath === "/api/admin/set-plan") {
+    const lock = checkAdminBruteForce(req);
+    if (lock.locked) {
+      return sendJson(res, 429, { error: "Too many failed attempts. Temporarily locked." }, { "Retry-After": String(lock.retryAfterSec) });
+    }
+    const user = await verifySupabaseUser(req);
+    // Factor 1: Exact pinned Supabase UUID. Non-owners receive stealth 404 so bots cannot discover the admin API.
+    if (!isPinnedAdminUser(user)) {
+      res.writeHead(404, SECURITY_HEADERS);
+      return res.end("Not found");
+    }
+    // Factor 2: SHA-256 verified X-Merux-Admin-Key header (plaintext key never stored on server)
+    if (!verifyAdminSecondFactor(req)) {
+      recordAdminFailure(req);
+      return sendJson(res, 403, { error: "Invalid Admin Security Key." });
+    }
+    if (!supabaseDb) {
+      return sendJson(res, 503, { error: "Database service unavailable." });
+    }
+
+    if (req.method === "GET" && urlPath === "/api/admin/overview") {
+      try {
+        const [{ data: usersPage, error: uErr }, { data: wsRows, error: wErr }] = await Promise.all([
+          supabaseDb.auth.admin.listUsers({ page: 1, perPage: 200 }),
+          supabaseDb.from("workspaces").select("user_id, plan, lang, version, updated_at")
+        ]);
+        if (uErr) throw uErr;
+        if (wErr) throw wErr;
+
+        const wsMap = new Map((wsRows || []).map((w) => [w.user_id, w]));
+        const users = (usersPage?.users || []).map((u) => {
+          const ws = wsMap.get(u.id);
+          const isPro = String(ws?.plan || "").trim().toLowerCase() === "pro";
+          return {
+            id: u.id,
+            email: u.email || "(no email)",
+            plan: isPro ? "Pro" : "Standart",
+            tier: isPro ? "pro" : "standart",
+            lang: (ws?.lang || "ru").toUpperCase(),
+            createdAt: u.created_at,
+            updatedAt: ws?.updated_at || u.last_sign_in_at || u.created_at
+          };
+        }).sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+
+        const proCount = users.filter((u) => u.tier === "pro").length;
+        return sendJson(res, 200, {
+          ok: true,
+          stats: {
+            totalUsers: users.length,
+            proUsers: proCount,
+            standartUsers: users.length - proCount,
+            totalAiCalls,
+            uptimeSec: Math.round(process.uptime())
+          },
+          users
+        });
+      } catch (err) {
+        console.error("GET /api/admin/overview error:", err.message);
+        return sendJson(res, 500, { error: "Could not load admin overview." });
+      }
+    }
+
+    if (req.method === "POST" && urlPath === "/api/admin/set-plan") {
+      try {
+        const body = await readJsonBody(req, 16_384);
+        const targetId = String(body.userId || "").trim();
+        const targetTier = String(body.tier || "").trim().toLowerCase();
+        if (!/^[0-9a-f-]{36}$/i.test(targetId) || !["standart", "pro"].includes(targetTier)) {
+          return sendJson(res, 400, { error: "Invalid userId or tier." });
+        }
+        const dbPlan = targetTier === "pro" ? "pro" : "free";
+        const nowIso = new Date().toISOString();
+        const { data: existing } = await supabaseDb
+          .from("workspaces")
+          .select("user_id")
+          .eq("user_id", targetId)
+          .maybeSingle();
+
+        if (existing) {
+          const { error: upErr } = await supabaseDb
+            .from("workspaces")
+            .update({ plan: dbPlan, updated_at: nowIso })
+            .eq("user_id", targetId);
+          if (upErr) throw upErr;
+        } else {
+          const { error: insErr } = await supabaseDb
+            .from("workspaces")
+            .insert({ user_id: targetId, data: {}, chat_history: [], lang: "ru", plan: dbPlan, version: 1, updated_at: nowIso });
+          if (insErr) throw insErr;
+        }
+        planCache.delete(targetId);
+        console.log(`[ADMIN] Owner updated plan user_id=${targetId} -> ${targetTier}`);
+        return sendJson(res, 200, { ok: true, userId: targetId, plan: targetTier === "pro" ? "Pro" : "Standart" });
+      } catch (err) {
+        console.error("POST /api/admin/set-plan error:", err.message);
+        return sendJson(res, 500, { error: "Could not update user plan." });
+      }
+    }
   }
 
   // Protected workspace endpoints (Supabase Auth JWT required)

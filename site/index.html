@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -327,6 +327,10 @@
           <button type="button" class="lang-btn" data-lang="EN" aria-pressed="false">EN</button>
         </div>
         <div class="sidebar-links">
+          <button type="button" id="btn-open-admin" class="btn-sidebar-link btn-admin-entry" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span id="lbl-open-admin">Админ-панель</span>
+          </button>
           <button type="button" id="btn-export-live" class="btn-sidebar-link">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="exportExcel">View Report in Excel</span>
@@ -454,10 +458,32 @@
     </div>
   </div>
 
+  <!-- OWNER 2FA ADMIN MODAL (VISIBLE ONLY TO PINNED OWNER UUID) -->
+  <div id="admin-backdrop" class="drawer-backdrop" hidden></div>
+  <div id="admin-modal" class="auth-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" hidden>
+    <div class="auth-modal-head">
+      <h2 id="admin-modal-title">Merux · Управление клиентами</h2>
+      <button type="button" class="btn-subtle" id="btn-close-admin" aria-label="Close">✕</button>
+    </div>
+    <p class="auth-modal-sub" id="admin-modal-sub">Двухфакторный доступ владельца · Ключ хранится только до закрытия вкладки.</p>
+    <div id="admin-error" class="auth-error" hidden></div>
+    <form id="admin-key-form" class="auth-form">
+      <label class="auth-field">
+        <span>Admin Security Key (Фактор №2)</span>
+        <input id="admin-key-input" type="password" autocomplete="off" spellcheck="false" required placeholder="mrx_adm_••••••••••••••••" />
+      </label>
+      <button type="submit" class="btn btn-primary" id="btn-admin-unlock">Открыть панель</button>
+    </form>
+    <div id="admin-dashboard" class="admin-dashboard" hidden>
+      <div id="admin-stats" class="admin-stats-grid"></div>
+      <div id="admin-users-list" class="admin-users-list"></div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATIONS -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-  <script src="app.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>

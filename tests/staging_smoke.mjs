@@ -30,6 +30,9 @@ async function smoke() {
       assertJson: (j) => j.ok === true && (j.quota?.plan === "Standart" || j.quota?.plan === "Pro") && j.quota?.limits?.chat > 0 && j.quota?.limits?.upload > 0
     },
     { name: "workspace_401", url: `${BASE}/api/workspace`, expect: 401 },
+    { name: "leak_block_server_mjs", url: `${BASE}/server.mjs`, expect: 404 },
+    { name: "leak_block_dotenv", url: `${BASE}/.env`, expect: 404 },
+    { name: "stealth_admin_404", url: `${BASE}/api/admin/overview`, expect: 404 },
     {
       name: "upload_413",
       url: `${BASE}/api/upload`,

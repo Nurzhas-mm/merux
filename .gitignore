@@ -1,6 +1,8 @@
 .env
 .env.*
 !.env.example
+.merux-admin-credentials*
+*.secret*
 node_modules/
 *.log
 *.anon.csv

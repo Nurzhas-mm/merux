@@ -621,6 +621,17 @@
   let syncTimer = null;
   let toastTimer = null;
   let planQuota = null;
+  let isAdminOwner = false;
+
+  function updateAdminEntryVisibility() {
+    const btn = document.getElementById("btn-open-admin");
+    if (!btn) return;
+    btn.hidden = !isAdminOwner;
+    const lbl = document.getElementById("lbl-open-admin");
+    if (lbl) {
+      lbl.textContent = lang === "KZ" ? "Админ-панель" : lang === "EN" ? "Admin Panel" : "Админ-панель";
+    }
+  }
 
   function renderPlanQuota() {
     const box = document.getElementById("plan-quota-box");
@@ -665,6 +676,8 @@
       const res = await apiFetch("/api/limits");
       if (!res.ok) return;
       const j = await res.json();
+      isAdminOwner = Boolean(j?.isOwner);
+      updateAdminEntryVisibility();
       if (j?.quota) {
         planQuota = j.quota;
         renderPlanQuota();
@@ -976,6 +989,7 @@
     const c = COPY[lang];
     const banner = document.getElementById("auth-banner");
     renderPlanQuota();
+    updateAdminEntryVisibility();
     const navAuth = document.getElementById("btn-nav-auth");
     if (navAuth) {
       navAuth.textContent = authUser ? authUser.email.split("@")[0] : c.signIn;
@@ -1864,15 +1878,22 @@
         accessToken = sessData.session.access_token;
         renderAuthBanner();
         await hydrateFromCloud();
+        await loadPlanLimits();
       }
 
       sbClient.auth.onAuthStateChange(async (_event, session) => {
         authUser = session?.user || null;
         accessToken = session?.access_token || null;
+        if (!authUser) {
+          sessionStorage.removeItem("merux_admin_k");
+          isAdminOwner = false;
+          closeAdminModal();
+        }
         renderAuthBanner();
         if (authUser && accessToken) {
           await hydrateFromCloud();
         }
+        await loadPlanLimits();
       });
     } catch (_) {}
   }
@@ -1994,7 +2015,11 @@
         if (sbClient) await sbClient.auth.signOut();
         authUser = null;
         accessToken = null;
+        sessionStorage.removeItem("merux_admin_k");
+        isAdminOwner = false;
+        closeAdminModal();
         renderAuthBanner();
+        loadPlanLimits();
         showToast(COPY[lang].signOut);
         return;
       }
@@ -2106,6 +2131,7 @@
       if (e.key === "Escape") {
         if (!document.getElementById("data-drawer").hidden) closeDrawer();
         if (!document.getElementById("auth-modal").hidden) closeAuthModal();
+        if (!document.getElementById("admin-modal")?.hidden) closeAdminModal();
       }
     });
 
@@ -2198,7 +2224,123 @@
 
     initMascotEyeTracking();
     refreshTabFavicon();
+    initAdminModal();
     loadPlanLimits();
+  }
+
+  function closeAdminModal() {
+    const m = document.getElementById("admin-modal");
+    const b = document.getElementById("admin-backdrop");
+    if (m) m.hidden = true;
+    if (b) b.hidden = true;
+  }
+
+  function initAdminModal() {
+    const openBtn = document.getElementById("btn-open-admin");
+    const closeBtn = document.getElementById("btn-close-admin");
+    const backdrop = document.getElementById("admin-backdrop");
+    const modal = document.getElementById("admin-modal");
+    const form = document.getElementById("admin-key-form");
+    const keyInput = document.getElementById("admin-key-input");
+    const errEl = document.getElementById("admin-error");
+    const dash = document.getElementById("admin-dashboard");
+    const statsEl = document.getElementById("admin-stats");
+    const listEl = document.getElementById("admin-users-list");
+    if (!openBtn || !modal || !form) return;
+
+    const fetchAdminOverview = async (adminKey) => {
+      errEl.hidden = true;
+      const res = await apiFetch("/api/admin/overview", {
+        headers: { "X-Merux-Admin-Key": adminKey }
+      });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        sessionStorage.removeItem("merux_admin_k");
+        dash.hidden = true;
+        form.hidden = false;
+        errEl.textContent = j.error || "Доступ запрещён.";
+        errEl.hidden = false;
+        return;
+      }
+      sessionStorage.setItem("merux_admin_k", adminKey);
+      form.hidden = true;
+      dash.hidden = false;
+      const st = j.stats || {};
+      statsEl.innerHTML = `
+        <div class="admin-stat-card"><span>Аккаунты</span><strong>${Number(st.totalUsers || 0)}</strong></div>
+        <div class="admin-stat-card"><span>Тариф Pro</span><strong>${Number(st.proUsers || 0)}</strong></div>
+        <div class="admin-stat-card"><span>Тариф Standart</span><strong>${Number(st.standartUsers || 0)}</strong></div>
+      `;
+      const users = Array.isArray(j.users) ? j.users : [];
+      listEl.innerHTML = users.map((u) => {
+        const isPro = u.tier === "pro";
+        const nextTier = isPro ? "standart" : "pro";
+        const btnTxt = isPro ? "На Standart" : "Включить Pro";
+        const dateStr = u.updatedAt ? String(u.updatedAt).slice(0, 10) : "";
+        return `
+          <div class="admin-user-row">
+            <div class="admin-user-meta">
+              <div class="admin-user-email">${esc(u.email)}</div>
+              <div class="admin-user-sub">${esc(u.lang || "RU")} · ${esc(dateStr)}</div>
+            </div>
+            <div class="admin-user-actions">
+              <span class="plan-badge${isPro ? " pro" : ""}">${esc(u.plan)}</span>
+              <button type="button" class="btn-plan-toggle" data-uid="${esc(u.id)}" data-next-tier="${nextTier}">${esc(btnTxt)}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-uid]").forEach((b) => {
+        b.addEventListener("click", async () => {
+          b.disabled = true;
+          const uid = b.getAttribute("data-uid");
+          const tier = b.getAttribute("data-next-tier");
+          const r = await apiFetch("/api/admin/set-plan", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Merux-Admin-Key": adminKey
+            },
+            body: JSON.stringify({ userId: uid, tier })
+          });
+          if (r.ok) {
+            await fetchAdminOverview(adminKey);
+            await loadPlanLimits();
+            showToast(`Тариф обновлён: ${tier === "pro" ? "Pro" : "Standart"}`);
+          } else {
+            b.disabled = false;
+          }
+        });
+      });
+    };
+
+    openBtn.addEventListener("click", () => {
+      if (!isAdminOwner) return;
+      errEl.hidden = true;
+      modal.hidden = false;
+      backdrop.hidden = false;
+      const savedSessionKey = sessionStorage.getItem("merux_admin_k");
+      if (savedSessionKey) {
+        fetchAdminOverview(savedSessionKey);
+      } else {
+        dash.hidden = true;
+        form.hidden = false;
+        keyInput.value = "";
+        keyInput.focus();
+      }
+    });
+
+    closeBtn?.addEventListener("click", closeAdminModal);
+    backdrop?.addEventListener("click", closeAdminModal);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = keyInput.value.trim();
+      if (!val) return;
+      keyInput.value = "";
+      await fetchAdminOverview(val);
+    });
   }
 
   function refreshTabFavicon() {
