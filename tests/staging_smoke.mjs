@@ -23,6 +23,12 @@ async function smoke() {
     { name: "apple_touch_icon", url: `${BASE}/apple-touch-icon-precomposed.png`, expect: 200, assertBytesMin: 4000 },
     { name: "config", url: `${BASE}/api/config`, expect: 200 },
     { name: "status", url: `${BASE}/api/status`, expect: 200 },
+    {
+      name: "limits_standart_pro",
+      url: `${BASE}/api/limits`,
+      expect: 200,
+      assertJson: (j) => j.ok === true && (j.quota?.plan === "Standart" || j.quota?.plan === "Pro") && j.quota?.limits?.chat > 0 && j.quota?.limits?.upload > 0
+    },
     { name: "workspace_401", url: `${BASE}/api/workspace`, expect: 401 },
     {
       name: "upload_413",

@@ -620,6 +620,57 @@
   let authMode = "signin"; // "signin" | "signup"
   let syncTimer = null;
   let toastTimer = null;
+  let planQuota = null;
+
+  function renderPlanQuota() {
+    const box = document.getElementById("plan-quota-box");
+    if (!box) return;
+    if (!planQuota || !planQuota.limits) {
+      box.hidden = true;
+      return;
+    }
+    const isPro = planQuota.tier === "pro";
+    const planLabel = isPro ? "Pro" : "Standart";
+    const titleTxt = lang === "KZ" ? "Тариф және лимиттер" : lang === "EN" ? "Plan & Daily Limits" : "Тариф и лимиты";
+    const chatLbl = lang === "KZ" ? "Хабарламалар (күніне)" : lang === "EN" ? "Chats today" : "Сообщения за день";
+    const uploadLbl = lang === "KZ" ? "Файлдар (күніне)" : lang === "EN" ? "Uploads today" : "Файлы за день";
+
+    const rowHtml = (label, used, limit) => {
+      const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
+      const cls = pct >= 100 ? "full" : pct >= 80 ? "warn" : "";
+      return `
+        <div class="quota-row">
+          <div class="quota-row-meta">
+            <span>${esc(label)}</span>
+            <strong>${used} / ${limit}</strong>
+          </div>
+          <div class="quota-bar"><div class="quota-bar-fill ${cls}" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    };
+
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="plan-quota-head">
+        <span>${esc(titleTxt)}</span>
+        <span class="plan-badge${isPro ? " pro" : ""}">${esc(planLabel)}</span>
+      </div>
+      ${rowHtml(chatLbl, planQuota.used?.chat || 0, planQuota.limits?.chat || 15)}
+      ${rowHtml(uploadLbl, planQuota.used?.upload || 0, planQuota.limits?.upload || 3)}
+    `;
+  }
+
+  async function loadPlanLimits() {
+    try {
+      const res = await apiFetch("/api/limits");
+      if (!res.ok) return;
+      const j = await res.json();
+      if (j?.quota) {
+        planQuota = j.quota;
+        renderPlanQuota();
+      }
+    } catch (_) {}
+  }
 
   function showToast(msg, isWarn = false) {
     const el = document.getElementById("toast");
@@ -639,11 +690,17 @@
     const res = await fetch(url, { ...options, headers });
     if (res.status === 429) {
       let sec = 60;
+      let customErr = null;
       try {
         const j = await res.clone().json();
         if (j.retryAfterSec) sec = j.retryAfterSec;
+        if (j.quota) {
+          planQuota = j.quota;
+          renderPlanQuota();
+        }
+        if (j.code === "quota_exceeded" && j.error) customErr = j.error;
       } catch (_) {}
-      showToast(COPY[lang].rateLimitMsg(sec), true);
+      showToast(customErr || COPY[lang].rateLimitMsg(sec), true);
     } else if (res.status === 413) {
       showToast(COPY[lang].fileTooBigMsg, true);
     } else if (res.status === 415) {
@@ -918,6 +975,7 @@
   function renderAuthBanner() {
     const c = COPY[lang];
     const banner = document.getElementById("auth-banner");
+    renderPlanQuota();
     const navAuth = document.getElementById("btn-nav-auth");
     if (navAuth) {
       navAuth.textContent = authUser ? authUser.email.split("@")[0] : c.signIn;
@@ -1240,7 +1298,17 @@
         });
         if (res.status === 429) {
           setMeruState("alert", 4000);
-          node.remove();
+          let errMsg = "";
+          try {
+            const j = await res.json();
+            if (j.quota) { planQuota = j.quota; renderPlanQuota(); }
+            if (j.code === "quota_exceeded" && j.error) errMsg = j.error;
+          } catch (_) {}
+          if (errMsg) {
+            node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(errMsg)}</div>`;
+          } else {
+            node.remove();
+          }
           return;
         }
 
@@ -1275,6 +1343,7 @@
               if (nearBottom) box.scrollTop = box.scrollHeight;
             } else if (evtName === "done") {
               finalized = true;
+              if (pkt.quota) { planQuota = pkt.quota; renderPlanQuota(); }
               const finalReply = pkt.reply || streamedReply || "";
               const updated = applyAiActions(pkt.actions);
               const updatedTxt = lang === "KZ" ? "Деректер жаңартылды" : lang === "EN" ? "Data Updated" : "Данные обновлены";
@@ -1322,6 +1391,7 @@
         }
 
         const payload = await res.json();
+        if (payload.quota) { planQuota = payload.quota; renderPlanQuota(); }
         if (payload.mode === "live") {
           const updated = applyAiActions(payload.actions);
           const updatedTxt = lang === "KZ" ? "Деректер жаңартылды" : lang === "EN" ? "Data Updated" : "Данные обновлены";
@@ -2128,6 +2198,7 @@
 
     initMascotEyeTracking();
     refreshTabFavicon();
+    loadPlanLimits();
   }
 
   function refreshTabFavicon() {

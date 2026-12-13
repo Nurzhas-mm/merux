@@ -22,7 +22,7 @@
   --radius-lg: 22px;
   --shadow-soft: 0 10px 34px -10px rgb(5 46 38 / 0.08), 0 2px 8px -2px rgb(5 46 38 / 0.04);
   --shadow-stage: 0 28px 64px -20px rgb(5 46 38 / 0.14), 0 4px 16px -4px rgb(5 46 38 / 0.06);
-  --font-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -39,8 +39,11 @@ body {
   font-family: var(--font-sans);
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.55;
+  line-height: 1.6;
+  letter-spacing: -0.008em;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   caret-color: var(--accent);
 }
 
@@ -1717,6 +1720,88 @@ body {
 @keyframes sweepBar {
   0% { transform: translateX(-24px); }
   100% { transform: translateX(56px); }
+}
+
+/* Plan & Daily Quota Card in Sidebar (Standart / Pro) */
+.plan-quota-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.65rem 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.plan-quota-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.plan-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(4, 120, 87, 0.2);
+}
+
+.plan-badge.pro {
+  background: var(--bg-obsidian);
+  color: #a7f3d0;
+  border-color: var(--bg-obsidian);
+}
+
+.quota-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.quota-row-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  color: var(--ink-3);
+}
+
+.quota-row-meta strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.quota-bar {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.quota-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.28s ease;
+}
+
+.quota-bar-fill.warn {
+  background: var(--amber);
+}
+
+.quota-bar-fill.full {
+  background: var(--red);
 }
 
 .stream-reply.streaming-caret::after {

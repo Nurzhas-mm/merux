@@ -302,6 +302,115 @@ function checkRateLimit(req, bucketName, user = null) {
   return { allowed: true };
 }
 
+// Daily Standart / Pro plan quotas (reads workspaces.plan from Supabase with 60s cache)
+const PLAN_LIMITS = {
+  standart_guest: { label: "Standart", tier: "standart", chat: 15, upload: 3 },
+  standart:       { label: "Standart", tier: "standart", chat: 30, upload: 5 },
+  pro:            { label: "Pro",      tier: "pro",      chat: 300, upload: 50 }
+};
+const planCache = new Map();
+const dailyUsage = new Map();
+
+function todayUtc() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function secondsUntilUtcMidnight() {
+  const now = new Date();
+  const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0);
+  return Math.max(60, Math.ceil((next - now.getTime()) / 1000));
+}
+
+async function resolveUserPlanKey(user) {
+  if (!user?.id) return "standart_guest";
+  const cached = planCache.get(user.id);
+  if (cached && cached.expiresAt > Date.now()) return cached.planKey;
+  let planKey = "standart";
+  if (supabaseDb) {
+    try {
+      const { data } = await supabaseDb
+        .from("workspaces")
+        .select("plan")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (String(data?.plan || "").trim().toLowerCase() === "pro") {
+        planKey = "pro";
+      }
+    } catch (_) {}
+  }
+  planCache.set(user.id, { planKey, expiresAt: Date.now() + 60_000 });
+  return planKey;
+}
+
+function getDailyUsageBucket(req, user) {
+  const day = todayUtc();
+  if (dailyUsage.size > 500) {
+    for (const k of dailyUsage.keys()) {
+      if (!k.startsWith(day + ":")) dailyUsage.delete(k);
+    }
+  }
+  const subject = user?.id ? `user:${user.id}` : `ip:${getClientIp(req)}`;
+  const key = `${day}:${subject}`;
+  let entry = dailyUsage.get(key);
+  if (!entry) {
+    entry = { chat: 0, upload: 0 };
+    dailyUsage.set(key, entry);
+  }
+  return { day, entry };
+}
+
+function buildQuotaSnapshot(req, user, planKey) {
+  const cfg = PLAN_LIMITS[planKey] || PLAN_LIMITS.standart_guest;
+  const { day, entry } = getDailyUsageBucket(req, user);
+  return {
+    plan: cfg.label,
+    tier: cfg.tier,
+    signedIn: Boolean(user?.id),
+    date: day,
+    limits: { chat: cfg.chat, upload: cfg.upload },
+    used: { chat: entry.chat, upload: entry.upload },
+    remaining: {
+      chat: Math.max(0, cfg.chat - entry.chat),
+      upload: Math.max(0, cfg.upload - entry.upload)
+    }
+  };
+}
+
+function consumeDailyQuota(req, user, planKey, kind) {
+  const cfg = PLAN_LIMITS[planKey] || PLAN_LIMITS.standart_guest;
+  const { entry } = getDailyUsageBucket(req, user);
+  if (entry[kind] >= cfg[kind]) {
+    return {
+      allowed: false,
+      retryAfterSec: secondsUntilUtcMidnight(),
+      quota: buildQuotaSnapshot(req, user, planKey)
+    };
+  }
+  entry[kind] += 1;
+  return {
+    allowed: true,
+    quota: buildQuotaSnapshot(req, user, planKey)
+  };
+}
+
+function quotaExceededMessage(lang, kind, quota) {
+  const isChat = kind === "chat";
+  const lim = isChat ? quota.limits.chat : quota.limits.upload;
+  if (lang === "KZ") {
+    return isChat
+      ? `${quota.plan} тарифі бойынша күндік сұраныс лимиті (${lim}) таусылды. Лимит ертең жаңарады немесе Pro тарифіне өтіңіз.`
+      : `${quota.plan} тарифі бойынша күндік файл жүктеу лимиті (${lim}) таусылды. Лимит ертең жаңарады немесе Pro тарифіне өтіңіз.`;
+  }
+  if (lang === "EN") {
+    return isChat
+      ? `Daily chat limit (${lim}) reached on the ${quota.plan} plan. Limits reset tomorrow UTC, or upgrade to Pro.`
+      : `Daily upload limit (${lim}) reached on the ${quota.plan} plan. Limits reset tomorrow UTC, or upgrade to Pro.`;
+  }
+  return isChat
+    ? `Дневной лимит сообщений (${lim}) по тарифу ${quota.plan} исчерпан. Лимит обновится завтра или перейдите на тариф Pro.`
+    : `Дневной лимит загрузок файлов (${lim}) по тарифу ${quota.plan} исчерпан. Лимит обновится завтра или перейдите на тариф Pro.`;
+}
+
 async function verifySupabaseUser(req) {
   if (!supabaseAuth) return null;
   const auth = req.headers["authorization"] || "";
@@ -1539,6 +1648,15 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true, ready: healthy });
   }
 
+  if (req.method === "GET" && urlPath === "/api/limits") {
+    const user = await verifySupabaseUser(req);
+    const planKey = await resolveUserPlanKey(user);
+    return sendJson(res, 200, {
+      ok: true,
+      quota: buildQuotaSnapshot(req, user, planKey)
+    });
+  }
+
   // Protected workspace endpoints (Supabase Auth JWT required)
   if (urlPath === "/api/workspace" && (req.method === "GET" || req.method === "PUT")) {
     const user = await verifySupabaseUser(req);
@@ -1651,6 +1769,21 @@ const server = http.createServer(async (req, res) => {
     if (!rl.allowed) {
       return sendJson(res, 429, { error: "Too many chat requests. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
     }
+    const planKey = await resolveUserPlanKey(user);
+    const quotaCheck = consumeDailyQuota(req, user, planKey, "chat");
+    if (!quotaCheck.allowed) {
+      return sendJson(
+        res,
+        429,
+        {
+          error: quotaExceededMessage("RU", "chat", quotaCheck.quota),
+          code: "quota_exceeded",
+          quota: quotaCheck.quota,
+          retryAfterSec: quotaCheck.retryAfterSec
+        },
+        { "Retry-After": String(quotaCheck.retryAfterSec) }
+      );
+    }
     logUsage("POST /api/chat", user);
 
     const active = resolveProvider();
@@ -1702,7 +1835,8 @@ const server = http.createServer(async (req, res) => {
             mode: "live",
             reply: streamed.reply || "",
             actions: Array.isArray(streamed.actions) ? streamed.actions : [],
-            highlights: Array.isArray(streamed.highlights) ? streamed.highlights : []
+            highlights: Array.isArray(streamed.highlights) ? streamed.highlights : [],
+            quota: quotaCheck.quota
           });
           return res.end();
         } catch (streamErr) {
@@ -1730,7 +1864,8 @@ const server = http.createServer(async (req, res) => {
         mode: "live",
         reply: result.reply || "",
         actions: Array.isArray(result.actions) ? result.actions : [],
-        highlights: Array.isArray(result.highlights) ? result.highlights : []
+        highlights: Array.isArray(result.highlights) ? result.highlights : [],
+        quota: quotaCheck.quota
       });
     } catch (err) {
       if (clientAbort.signal.aborted) return;
@@ -1777,6 +1912,21 @@ const server = http.createServer(async (req, res) => {
     const rl = checkRateLimit(req, "upload", user);
     if (!rl.allowed) {
       return sendJson(res, 429, { error: "Too many file uploads. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
+    }
+    const planKey = await resolveUserPlanKey(user);
+    const uploadQuota = consumeDailyQuota(req, user, planKey, "upload");
+    if (!uploadQuota.allowed) {
+      return sendJson(
+        res,
+        429,
+        {
+          error: quotaExceededMessage("RU", "upload", uploadQuota.quota),
+          code: "quota_exceeded",
+          quota: uploadQuota.quota,
+          retryAfterSec: uploadQuota.retryAfterSec
+        },
+        { "Retry-After": String(uploadQuota.retryAfterSec) }
+      );
     }
     logUsage("POST /api/upload", user);
 
