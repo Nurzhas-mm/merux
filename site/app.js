@@ -2035,6 +2035,84 @@
       input.value = "";
       handleUserMessage(val);
     });
+
+    initMascotEyeTracking();
+  }
+
+  function initMascotEyeTracking() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mascots = Array.from(document.querySelectorAll(".meru-mascot"));
+    if (!mascots.length) return;
+
+    let pointerX = null;
+    let pointerY = null;
+    let rafId = 0;
+
+    const applyGaze = () => {
+      rafId = 0;
+      for (const svg of mascots) {
+        const eyes = svg.querySelector(".meru-eyes");
+        if (!eyes) continue;
+        const visor = svg.querySelector(".meru-visor");
+        const glints = svg.querySelectorAll(".meru-glint");
+
+        if (pointerX === null || pointerY === null) {
+          eyes.style.transform = "translate(0px, 0px)";
+          if (visor) visor.style.transform = "translate(0px, 0px)";
+          glints.forEach((g) => { g.style.transform = "translate(0px, 0px)"; });
+          continue;
+        }
+
+        const rect = svg.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) continue;
+
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.485;
+        const dx = pointerX - cx;
+        const dy = pointerY - cy;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 1) continue;
+        const intensity = Math.min(1, dist / 210);
+        const ux = dx / dist;
+        const uy = dy / dist;
+
+        // Keep eyes strictly inside the rounded obsidian visor (SVG 56x56 coordinate space)
+        const tx = (ux * 2.45 * intensity).toFixed(2);
+        const ty = (uy * 1.65 * intensity).toFixed(2);
+        const vx = (ux * 0.65 * intensity).toFixed(2);
+        const vy = (uy * 0.45 * intensity).toFixed(2);
+        const gx = (ux * 0.55 * intensity).toFixed(2);
+        const gy = (uy * 0.40 * intensity).toFixed(2);
+
+        eyes.style.transform = `translate(${tx}px, ${ty}px)`;
+        if (visor) visor.style.transform = `translate(${vx}px, ${vy}px)`;
+        glints.forEach((g) => { g.style.transform = `translate(${gx}px, ${gy}px)`; });
+      }
+    };
+
+    const scheduleGaze = (x, y) => {
+      pointerX = x;
+      pointerY = y;
+      if (!rafId) rafId = window.requestAnimationFrame(applyGaze);
+    };
+
+    window.addEventListener("pointermove", (e) => {
+      scheduleGaze(e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.documentElement.addEventListener("mouseleave", () => {
+      scheduleGaze(null, null);
+    });
+
+    ["hero-omnibox-input", "chat-input"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("focus", () => {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0) scheduleGaze(r.left + r.width * 0.35, r.top + r.height * 0.5);
+      });
+    });
   }
 
   init();

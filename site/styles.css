@@ -2363,7 +2363,14 @@ body {
   transition: fill 0.3s ease;
 }
 
-.meru-mascot .meru-eye {
+.meru-mascot .meru-eyes,
+.meru-mascot .meru-glint,
+.meru-mascot .meru-visor {
+  transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.meru-mascot .meru-eyes-blink {
   transform-origin: center;
   transform-box: fill-box;
   animation: meru-blink 4.8s ease-in-out infinite;
@@ -2439,7 +2446,7 @@ body {
   .meru-mascot .meru-shadow,
   .meru-mascot .meru-shard-l,
   .meru-mascot .meru-shard-r,
-  .meru-mascot .meru-eye {
+  .meru-mascot .meru-eyes-blink {
     animation: none;
   }
 }
