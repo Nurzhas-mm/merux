@@ -355,11 +355,10 @@ function checkRateLimit(req, bucketName, user = null) {
   return { allowed: true };
 }
 
-// Daily Standart / Pro plan quotas (reads workspaces.plan from Supabase with 60s cache)
+// Daily Standart / Pro plan quotas (account required; percentage-only usage exposure)
 const PLAN_LIMITS = {
-  standart_guest: { label: "Standart", tier: "standart", chat: 15, upload: 3 },
-  standart:       { label: "Standart", tier: "standart", chat: 30, upload: 5 },
-  pro:            { label: "Pro",      tier: "pro",      chat: 300, upload: 50 }
+  standart: { label: "Standart", tier: "standart", chat: 50, upload: 10 },
+  pro:      { label: "Pro",      tier: "pro",      chat: 300, upload: 50 }
 };
 const planCache = new Map();
 const dailyUsage = new Map();
@@ -375,7 +374,7 @@ function secondsUntilUtcMidnight() {
 }
 
 async function resolveUserPlanKey(user) {
-  if (!user?.id) return "standart_guest";
+  if (!user?.id) return null;
   const cached = planCache.get(user.id);
   if (cached && cached.expiresAt > Date.now()) return cached.planKey;
   let planKey = "standart";
@@ -413,24 +412,34 @@ function getDailyUsageBucket(req, user) {
 }
 
 function buildQuotaSnapshot(req, user, planKey) {
-  const cfg = PLAN_LIMITS[planKey] || PLAN_LIMITS.standart_guest;
+  if (!user?.id || !planKey) {
+    return {
+      signedIn: false,
+      plan: null,
+      tier: null,
+      usagePct: null,
+      remainingPct: null
+    };
+  }
+  const cfg = PLAN_LIMITS[planKey] || PLAN_LIMITS.standart;
   const { day, entry } = getDailyUsageBucket(req, user);
+  const chatPct = Math.min(100, Math.round((entry.chat / cfg.chat) * 100));
+  const uploadPct = Math.min(100, Math.round((entry.upload / cfg.upload) * 100));
   return {
     plan: cfg.label,
     tier: cfg.tier,
-    signedIn: Boolean(user?.id),
+    signedIn: true,
     date: day,
-    limits: { chat: cfg.chat, upload: cfg.upload },
-    used: { chat: entry.chat, upload: entry.upload },
-    remaining: {
-      chat: Math.max(0, cfg.chat - entry.chat),
-      upload: Math.max(0, cfg.upload - entry.upload)
+    usagePct: { chat: chatPct, upload: uploadPct },
+    remainingPct: {
+      chat: Math.max(0, 100 - chatPct),
+      upload: Math.max(0, 100 - uploadPct)
     }
   };
 }
 
 function consumeDailyQuota(req, user, planKey, kind) {
-  const cfg = PLAN_LIMITS[planKey] || PLAN_LIMITS.standart_guest;
+  const cfg = PLAN_LIMITS[planKey] || PLAN_LIMITS.standart;
   const { entry } = getDailyUsageBucket(req, user);
   if (entry[kind] >= cfg[kind]) {
     return {
@@ -446,22 +455,28 @@ function consumeDailyQuota(req, user, planKey, kind) {
   };
 }
 
+function authRequiredMessage(lang) {
+  if (lang === "KZ") return "Merux-пен жұмыс істеу үшін аккаунтқа кіріңіз немесе тіркеліңіз.";
+  if (lang === "EN") return "Please sign in or create an account to send requests to Merux.";
+  return "Войдите или создайте аккаунт, чтобы отправлять запросы и загружать файлы в Merux.";
+}
+
 function quotaExceededMessage(lang, kind, quota) {
   const isChat = kind === "chat";
-  const lim = isChat ? quota.limits.chat : quota.limits.upload;
+  const planName = quota?.plan || "Standart";
   if (lang === "KZ") {
     return isChat
-      ? `${quota.plan} тарифі бойынша күндік сұраныс лимиті (${lim}) таусылды. Лимит ертең жаңарады немесе Pro тарифіне өтіңіз.`
-      : `${quota.plan} тарифі бойынша күндік файл жүктеу лимиті (${lim}) таусылды. Лимит ертең жаңарады немесе Pro тарифіне өтіңіз.`;
+      ? `${planName} тарифі бойынша күндік сұраныс лимиті (100%) таусылды. Лимит ертең жаңарады немесе Pro тарифіне өтіңіз.`
+      : `${planName} тарифі бойынша күндік файл жүктеу лимиті (100%) таусылды. Лимит ертең жаңарады немесе Pro тарифіне өтіңіз.`;
   }
   if (lang === "EN") {
     return isChat
-      ? `Daily chat limit (${lim}) reached on the ${quota.plan} plan. Limits reset tomorrow UTC, or upgrade to Pro.`
-      : `Daily upload limit (${lim}) reached on the ${quota.plan} plan. Limits reset tomorrow UTC, or upgrade to Pro.`;
+      ? `Daily chat usage reached 100% on the ${planName} plan. Usage resets tomorrow UTC, or upgrade to Pro.`
+      : `Daily file upload usage reached 100% on the ${planName} plan. Usage resets tomorrow UTC, or upgrade to Pro.`;
   }
   return isChat
-    ? `Дневной лимит сообщений (${lim}) по тарифу ${quota.plan} исчерпан. Лимит обновится завтра или перейдите на тариф Pro.`
-    : `Дневной лимит загрузок файлов (${lim}) по тарифу ${quota.plan} исчерпан. Лимит обновится завтра или перейдите на тариф Pro.`;
+    ? `Дневной лимит сообщений по тарифу ${planName} исчерпан (100%). Лимит обновится завтра или перейдите на тариф Pro.`
+    : `Дневной лимит загрузок файлов по тарифу ${planName} исчерпан (100%). Лимит обновится завтра или перейдите на тариф Pro.`;
 }
 
 async function verifySupabaseUser(req) {
@@ -949,6 +964,135 @@ async function callApinex(model, systemInstruction, userContent, history, client
     history,
     clientSignal
   );
+}
+
+// ==================== PRO TIER DEDICATED QWEN ENGINE (DashScope / OpenAI-compatible) ====================
+function hasQwenProConfigured() {
+  return Boolean((process.env.QWEN_API_KEY || "").trim());
+}
+
+function buildQwenMessages(systemInstruction, userContent, history) {
+  const rawHistory = Array.isArray(history)
+    ? history
+        .slice(-10)
+        .filter((h) => h && (h.role === "user" || h.role === "assistant") && typeof h.content === "string")
+    : [];
+  const cleanHistory = [];
+  let usedChars = 0;
+  for (let i = rawHistory.length - 1; i >= 0; i--) {
+    const content = rawHistory[i].content.slice(0, 500);
+    if (usedChars + content.length > MAX_HISTORY_CHARS) break;
+    cleanHistory.unshift({ role: rawHistory[i].role, content });
+    usedChars += content.length;
+  }
+  return [
+    { role: "system", content: systemInstruction },
+    ...cleanHistory,
+    { role: "user", content: userContent }
+  ];
+}
+
+async function callQwenPro(systemInstruction, userContent, history = [], clientSignal = null, isVision = false) {
+  const apiKey = (process.env.QWEN_API_KEY || "").trim();
+  const baseUrl = (process.env.QWEN_BASE_URL || "https://dashscope-intl.aliyuncs.com/compatible-mode/v1").replace(/\/$/, "");
+  const model = isVision
+    ? (process.env.QWEN_PRO_VISION_MODEL || "qwen-vl-max")
+    : (process.env.QWEN_PRO_MODEL || "qwen-max");
+
+  const bodyObj = {
+    model,
+    max_tokens: 1500,
+    messages: buildQwenMessages(systemInstruction, userContent, history)
+  };
+  if (!isVision) {
+    bodyObj.response_format = { type: "json_object" };
+  }
+
+  const res = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    signal: buildCombinedSignal(clientSignal),
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${apiKey}`
+    },
+    body: JSON.stringify(bodyObj)
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    throw new Error(`Qwen Pro upstream ${res.status} (${model}): ${errText.slice(0, 220)}`);
+  }
+  const payload = await res.json();
+  const text = payload?.choices?.[0]?.message?.content || "";
+  console.log(`[ai-pro] served_by=qwen (${model})`);
+  return extractJson(text);
+}
+
+async function streamQwenPro(systemInstruction, userContent, history = [], onDelta, clientSignal = null) {
+  const apiKey = (process.env.QWEN_API_KEY || "").trim();
+  const baseUrl = (process.env.QWEN_BASE_URL || "https://dashscope-intl.aliyuncs.com/compatible-mode/v1").replace(/\/$/, "");
+  const model = process.env.QWEN_PRO_MODEL || "qwen-max";
+
+  const res = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    signal: buildCombinedSignal(clientSignal),
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model,
+      max_tokens: 1500,
+      stream: true,
+      response_format: { type: "json_object" },
+      messages: buildQwenMessages(systemInstruction, userContent, history)
+    })
+  });
+
+  if (!res.ok || !res.body) {
+    const errText = await res.text().catch(() => "");
+    throw new Error(`Qwen Pro stream upstream ${res.status} (${model}): ${errText.slice(0, 220)}`);
+  }
+
+  console.log(`[ai-pro-stream] served_by=qwen (${model})`);
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let sseBuf = "";
+  let rawFullText = "";
+  let emittedLen = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    sseBuf += decoder.decode(value, { stream: true });
+    let nlIdx;
+    while ((nlIdx = sseBuf.indexOf("\n")) !== -1) {
+      const line = sseBuf.slice(0, nlIdx).trim();
+      sseBuf = sseBuf.slice(nlIdx + 1);
+      if (!line.startsWith("data:")) continue;
+      const jsonStr = line.slice(5).trim();
+      if (!jsonStr || jsonStr === "[DONE]") continue;
+      try {
+        const evt = JSON.parse(jsonStr);
+        const chunkTxt = evt?.choices?.[0]?.delta?.content;
+        if (typeof chunkTxt === "string" && chunkTxt.length > 0) {
+          rawFullText += chunkTxt;
+          const partialReply = extractPartialReplyFromJson(rawFullText);
+          if (partialReply.length > emittedLen) {
+            const deltaSlice = partialReply.slice(emittedLen);
+            emittedLen = partialReply.length;
+            onDelta(deltaSlice);
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  const finalObj = extractJson(rawFullText);
+  if (finalObj.reply && finalObj.reply.length > emittedLen) {
+    onDelta(finalObj.reply.slice(emittedLen));
+  }
+  return finalObj;
 }
 
 async function callDeepSeek(model, systemInstruction, message, history, clientSignal = null) {
@@ -1953,11 +2097,14 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === "POST" && urlPath === "/api/chat") {
     const user = await verifySupabaseUser(req);
+    if (supabaseAuth && !user) {
+      return sendJson(res, 401, { error: authRequiredMessage("RU"), code: "auth_required" });
+    }
     const rl = checkRateLimit(req, "chat", user);
     if (!rl.allowed) {
       return sendJson(res, 429, { error: "Too many chat requests. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
     }
-    const planKey = await resolveUserPlanKey(user);
+    const planKey = (await resolveUserPlanKey(user)) || "standart";
     const quotaCheck = consumeDailyQuota(req, user, planKey, "chat");
     if (!quotaCheck.allowed) {
       return sendJson(
@@ -1975,7 +2122,8 @@ const server = http.createServer(async (req, res) => {
     logUsage("POST /api/chat", user);
 
     const active = resolveProvider();
-    if (active.provider === "local") {
+    const useQwenPro = planKey === "pro" && hasQwenProConfigured();
+    if (!useQwenPro && active.provider === "local") {
       return sendJson(res, 200, { mode: "local" });
     }
     const clientAbort = new AbortController();
@@ -1993,7 +2141,7 @@ const server = http.createServer(async (req, res) => {
       const sysPrompt = buildSystemPrompt(reqLang, body.data, body.metrics, verifiedMetrics);
       const wantsStream = Boolean(body.stream) || String(req.headers["accept"] || "").includes("text/event-stream");
 
-      if (wantsStream && active.provider === "gemini") {
+      if (wantsStream && (useQwenPro || active.provider === "gemini")) {
         res.writeHead(200, {
           ...SECURITY_HEADERS,
           "Content-Type": "text/event-stream; charset=utf-8",
@@ -2011,13 +2159,30 @@ const server = http.createServer(async (req, res) => {
           if (!res.writableEnded && !clientAbort.signal.aborted) res.write(": ping\n\n");
         }, 8000);
         try {
-          const streamed = await streamGemini(
-            active.model,
-            sysPrompt,
-            formatHistoryForInput(body.history, body.message || ""),
-            (delta) => sendSse("delta", { delta }),
-            clientAbort.signal
-          );
+          let streamed = null;
+          if (useQwenPro) {
+            try {
+              streamed = await streamQwenPro(
+                sysPrompt,
+                body.message || "",
+                body.history,
+                (delta) => sendSse("delta", { delta }),
+                clientAbort.signal
+              );
+            } catch (qErr) {
+              if (clientAbort.signal.aborted) throw qErr;
+              console.warn("[ai-pro-stream] Qwen fallback to primary engine:", qErr.message);
+            }
+          }
+          if (!streamed) {
+            streamed = await streamGemini(
+              active.model,
+              sysPrompt,
+              formatHistoryForInput(body.history, body.message || ""),
+              (delta) => sendSse("delta", { delta }),
+              clientAbort.signal
+            );
+          }
           clearInterval(keepAlive);
           sendSse("done", {
             mode: "live",
@@ -2042,11 +2207,22 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
-      const result = active.provider === "apinex"
-        ? await callApinex(active.model, sysPrompt, body.message || "", body.history, clientAbort.signal)
-        : active.provider === "gemini"
-        ? await callGemini(active.model, sysPrompt, formatHistoryForInput(body.history, body.message || ""), clientAbort.signal)
-        : await callDeepSeek(active.model, sysPrompt, body.message || "", body.history, clientAbort.signal);
+      let result = null;
+      if (useQwenPro) {
+        try {
+          result = await callQwenPro(sysPrompt, body.message || "", body.history, clientAbort.signal, false);
+        } catch (qErr) {
+          if (clientAbort.signal.aborted) throw qErr;
+          console.warn("[ai-pro] Qwen fallback to primary engine:", qErr.message);
+        }
+      }
+      if (!result) {
+        result = active.provider === "apinex"
+          ? await callApinex(active.model, sysPrompt, body.message || "", body.history, clientAbort.signal)
+          : active.provider === "gemini"
+          ? await callGemini(active.model, sysPrompt, formatHistoryForInput(body.history, body.message || ""), clientAbort.signal)
+          : await callDeepSeek(active.model, sysPrompt, body.message || "", body.history, clientAbort.signal);
+      }
 
       return sendJson(res, 200, {
         mode: "live",
@@ -2096,12 +2272,24 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && urlPath === "/api/upload") {
+    // Reject oversized bodies immediately (413) before auth roundtrip
+    const rawContentLen = Number(req.headers["content-length"] || 0);
+    const ctHeader = String(req.headers["content-type"] || "");
+    const rawCap = ctHeader.includes("multipart/form-data") ? MAX_UPLOAD_RAW_BYTES : MAX_JSON_UPLOAD_RAW_BYTES;
+    if (rawContentLen > rawCap) {
+      req.resume();
+      return sendJson(res, 413, { error: "Uploaded payload exceeds size limit." });
+    }
     const user = await verifySupabaseUser(req);
+    if (supabaseAuth && !user) {
+      req.resume();
+      return sendJson(res, 401, { error: authRequiredMessage("RU"), code: "auth_required" });
+    }
     const rl = checkRateLimit(req, "upload", user);
     if (!rl.allowed) {
       return sendJson(res, 429, { error: "Too many file uploads. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
     }
-    const planKey = await resolveUserPlanKey(user);
+    const planKey = (await resolveUserPlanKey(user)) || "standart";
     const uploadQuota = consumeDailyQuota(req, user, planKey, "upload");
     if (!uploadQuota.allowed) {
       return sendJson(
@@ -2159,6 +2347,7 @@ const server = http.createServer(async (req, res) => {
       const ext = validateUploadedFile(filename, fileBuf, maxFileBytes);
 
       const active = resolveProvider();
+      const useQwenPro = planKey === "pro" && hasQwenProConfigured();
 
       // 1. Tabular files (.csv, .xlsx) -> deterministic Node cleaning + financial preprocessor + AI classification
       if (ext === ".csv" || ext === ".xlsx") {
@@ -2176,7 +2365,7 @@ const server = http.createServer(async (req, res) => {
         });
 
         let aiOut = null;
-        if (active.provider !== "local" && cleanRows.length > 0) {
+        if ((useQwenPro || active.provider !== "local") && cleanRows.length > 0) {
           const contextText = [
             `Uploaded file: ${filename}`,
             `Deterministic cleaning stats: ${JSON.stringify(stats)}`,
@@ -2187,11 +2376,21 @@ const server = http.createServer(async (req, res) => {
             const promptMsg = uploadPrompt
               ? `Analyze this cleaned spreadsheet (${filename}) using VERIFIED_METRICS_JSON and answer: ${uploadPrompt}`
               : `Analyze this cleaned spreadsheet (${filename}) using VERIFIED_METRICS_JSON and extract structured actions + anomalies.`;
-            aiOut = active.provider === "apinex"
-              ? await callApinex(active.model, sys, promptMsg, [], clientAbort.signal)
-              : active.provider === "gemini"
-              ? await callGemini(active.model, sys, promptMsg, clientAbort.signal)
-              : await callDeepSeek(active.model, sys, promptMsg, [], clientAbort.signal);
+            if (useQwenPro) {
+              try {
+                aiOut = await callQwenPro(sys, promptMsg, [], clientAbort.signal, false);
+              } catch (qErr) {
+                if (clientAbort.signal.aborted) throw qErr;
+                console.warn("/api/upload Qwen Pro fallback:", qErr.message);
+              }
+            }
+            if (!aiOut) {
+              aiOut = active.provider === "apinex"
+                ? await callApinex(active.model, sys, promptMsg, [], clientAbort.signal)
+                : active.provider === "gemini"
+                ? await callGemini(active.model, sys, promptMsg, clientAbort.signal)
+                : await callDeepSeek(active.model, sys, promptMsg, [], clientAbort.signal);
+            }
           } catch (err) {
             if (clientAbort.signal.aborted) return;
             console.error("/api/upload tabular AI fallback:", err.message);
@@ -2206,6 +2405,7 @@ const server = http.createServer(async (req, res) => {
           ok: true,
           filename,
           stats,
+          quota: uploadQuota.quota,
           verified_metrics: verifiedMetrics,
           summary: final.summary || "",
           extracted_actions: Array.isArray(final.extracted_actions) ? final.extracted_actions : [],
@@ -2219,32 +2419,47 @@ const server = http.createServer(async (req, res) => {
         });
       }
 
-      // 2. Multimodal documents & images (.pdf, .png, .jpg, .jpeg) -> APInex or Gemini multimodal
+      // 2. Multimodal documents & images (.pdf, .png, .jpg, .jpeg) -> Qwen-VL-Max (Pro images) or Gemini multimodal
       const isPdf = ext === ".pdf";
       const resolvedMime = isPdf ? "application/pdf" : (ext === ".png" ? "image/png" : "image/jpeg");
       const sys = buildUploadPrompt(lang, data, `Uploaded ${isPdf ? "PDF statement/invoice" : "receipt/invoice image"}: ${filename}`);
       const textPrompt = `Inspect this uploaded ${isPdf ? "PDF document" : "image"} (${filename}) and extract all sales, expenses, returns, payment fees, and anomalies.`;
-      let aiOut;
-      if (active.provider === "apinex") {
-        const userParts = [
-          { type: "text", text: textPrompt },
-          { type: "image_url", image_url: { url: `data:${resolvedMime};base64,${fileBuf.toString("base64")}` } }
-        ];
-        aiOut = await callApinex(active.model, sys, userParts, [], clientAbort.signal);
-      } else if (process.env.GEMINI_API_KEY) {
-        const blockType = isPdf ? "document" : "image";
-        const inputBlocks = [
-          { type: "text", text: textPrompt },
-          { type: blockType, data: fileBuf.toString("base64"), mime_type: resolvedMime }
-        ];
-        aiOut = await callGemini(process.env.AI_MODEL_PRIMARY || process.env.GEMINI_MODEL || "gemini-3.5-flash", sys, inputBlocks, clientAbort.signal);
-      } else {
-        return sendJson(res, 400, { error: "Multimodal PDF/image extraction requires an active AI key." });
+      let aiOut = null;
+      if (useQwenPro && !isPdf) {
+        try {
+          const visionParts = [
+            { type: "text", text: textPrompt },
+            { type: "image_url", image_url: { url: `data:${resolvedMime};base64,${fileBuf.toString("base64")}` } }
+          ];
+          aiOut = await callQwenPro(sys, visionParts, [], clientAbort.signal, true);
+        } catch (qErr) {
+          if (clientAbort.signal.aborted) throw qErr;
+          console.warn("/api/upload Qwen-VL Pro fallback:", qErr.message);
+        }
+      }
+      if (!aiOut) {
+        if (active.provider === "apinex") {
+          const userParts = [
+            { type: "text", text: textPrompt },
+            { type: "image_url", image_url: { url: `data:${resolvedMime};base64,${fileBuf.toString("base64")}` } }
+          ];
+          aiOut = await callApinex(active.model, sys, userParts, [], clientAbort.signal);
+        } else if (process.env.GEMINI_API_KEY) {
+          const blockType = isPdf ? "document" : "image";
+          const inputBlocks = [
+            { type: "text", text: textPrompt },
+            { type: blockType, data: fileBuf.toString("base64"), mime_type: resolvedMime }
+          ];
+          aiOut = await callGemini(process.env.AI_MODEL_PRIMARY || process.env.GEMINI_MODEL || "gemini-3.5-flash", sys, inputBlocks, clientAbort.signal);
+        } else {
+          return sendJson(res, 400, { error: "Multimodal PDF/image extraction requires an active AI key." });
+        }
       }
       return sendJson(res, 200, {
         ok: true,
         filename,
         stats: null,
+        quota: uploadQuota.quota,
         summary: aiOut.summary || aiOut.reply || "",
         extracted_actions: Array.isArray(aiOut.extracted_actions) ? aiOut.extracted_actions : [],
         anomalies: Array.isArray(aiOut.anomalies) ? aiOut.anomalies : [],

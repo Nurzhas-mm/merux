@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 /**
- * Merux Staging Smoke Test (5 Checks)
+ * Merux Staging Smoke Test (15 Checks)
  * Usage:
- *   STAGING_BASIC_USER=pilot STAGING_BASIC_PASS='...' node tests/staging_smoke.mjs https://merux-staging.railway.app
- *   node tests/staging_smoke.mjs http://localhost:8080   # works without Basic Auth locally
+ *   node tests/staging_smoke.mjs https://merux-production.up.railway.app
  */
 
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createClient } from "@supabase/supabase-js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BASE = (process.argv[2] || "http://localhost:8080").replace(/\/$/, "");
 const USER = process.env.STAGING_BASIC_USER || "";
 const PASS = process.env.STAGING_BASIC_PASS || "";
@@ -14,8 +19,30 @@ if (USER && PASS) {
   headers.Authorization = "Basic " + Buffer.from(`${USER}:${PASS}`).toString("base64");
 }
 
+async function resolveSmokeBearerToken() {
+  if (process.env.SMOKE_BEARER_TOKEN) return process.env.SMOKE_BEARER_TOKEN;
+  const vaultPath = path.join(__dirname, "..", ".merux-admin-credentials.txt");
+  if (!fs.existsSync(vaultPath)) return null;
+  try {
+    const vault = fs.readFileSync(vaultPath, "utf8");
+    const email = (vault.match(/Логин \(Email\):\s+(\S+)/) || [])[1];
+    const pass = (vault.match(/Пароль:\s+(\S+)/) || [])[1];
+    if (!email || !pass) return null;
+    const cfg = await (await fetch(`${BASE}/api/config`, { headers })).json();
+    if (!cfg?.supabaseUrl || !cfg?.supabaseAnonKey) return null;
+    const sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: false } });
+    const { data } = await sb.auth.signInWithPassword({ email, password: pass });
+    return data?.session?.access_token || null;
+  } catch (_) {
+    return null;
+  }
+}
+
 async function smoke() {
   console.log(`Running Merux Staging Smoke Suite against ${BASE}...\n`);
+  const bearer = await resolveSmokeBearerToken();
+  const authHeaders = bearer ? { Authorization: `Bearer ${bearer}` } : {};
+
   const tests = [
     { name: "health", url: `${BASE}/api/health`, expect: 200 },
     { name: "favicon_ico_v5", url: `${BASE}/merux-crystal-v5.ico`, expect: 200, assertBytesMin: 10000 },
@@ -24,12 +51,20 @@ async function smoke() {
     { name: "config", url: `${BASE}/api/config`, expect: 200 },
     { name: "status", url: `${BASE}/api/status`, expect: 200 },
     {
-      name: "limits_standart_pro",
+      name: "limits_unauth_hidden",
       url: `${BASE}/api/limits`,
       expect: 200,
-      assertJson: (j) => j.ok === true && (j.quota?.plan === "Standart" || j.quota?.plan === "Pro") && j.quota?.limits?.chat > 0 && j.quota?.limits?.upload > 0
+      assertJson: (j) => j.ok === true && j.quota?.signedIn === false && j.quota?.limits === undefined && j.quota?.used === undefined
     },
     { name: "workspace_401", url: `${BASE}/api/workspace`, expect: 401 },
+    {
+      name: "chat_unauth_401",
+      url: `${BASE}/api/chat`,
+      method: "POST",
+      extraHeaders: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lang: "RU", message: "ping" }),
+      expect: 401
+    },
     { name: "leak_block_server_mjs", url: `${BASE}/server.mjs`, expect: 404 },
     { name: "leak_block_dotenv", url: `${BASE}/.env`, expect: 404 },
     { name: "stealth_admin_404", url: `${BASE}/api/admin/overview`, expect: 404 },
@@ -40,39 +75,57 @@ async function smoke() {
       extraHeaders: { "Content-Type": "application/json" },
       body: "x".repeat(11_000_000),
       expect: 413
-    },
-    {
-      name: "chat_live",
-      url: `${BASE}/api/chat`,
-      method: "POST",
-      extraHeaders: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        lang: "RU",
-        message: "ping",
-        data: { businessName: "Smoke", inventory: [], sales: [] },
-        metrics: { opResult: 0 },
-        history: []
-      }),
-      expect: 200,
-      assertJson: (j) => j.mode === "live" && typeof j.reply === "string" && j.reply.trim().length > 0
-    },
-    {
-      name: "chat_stream_sse",
-      url: `${BASE}/api/chat`,
-      method: "POST",
-      extraHeaders: { "Content-Type": "application/json", "Accept": "text/event-stream" },
-      body: JSON.stringify({
-        lang: "RU",
-        message: "Коротко представься в двух предложениях",
-        data: { businessName: "Smoke", inventory: [], sales: [] },
-        metrics: { opResult: 0 },
-        history: [],
-        stream: true
-      }),
-      expect: 200,
-      assertSse: true
     }
   ];
+
+  if (bearer) {
+    tests.push(
+      {
+        name: "limits_auth_pct_only",
+        url: `${BASE}/api/limits`,
+        extraHeaders: authHeaders,
+        expect: 200,
+        assertJson: (j) =>
+          j.ok === true &&
+          (j.quota?.plan === "Standart" || j.quota?.plan === "Pro") &&
+          typeof j.quota?.usagePct?.chat === "number" &&
+          typeof j.quota?.usagePct?.upload === "number" &&
+          j.quota?.limits === undefined &&
+          j.quota?.used === undefined
+      },
+      {
+        name: "chat_live_auth",
+        url: `${BASE}/api/chat`,
+        method: "POST",
+        extraHeaders: { "Content-Type": "application/json", ...authHeaders },
+        body: JSON.stringify({
+          lang: "RU",
+          message: "ping",
+          data: { businessName: "Smoke", inventory: [], sales: [] },
+          metrics: { opResult: 0 },
+          history: []
+        }),
+        expect: 200,
+        assertJson: (j) => j.mode === "live" && typeof j.reply === "string" && j.reply.trim().length > 0 && typeof j.quota?.usagePct?.chat === "number"
+      },
+      {
+        name: "chat_stream_sse_auth",
+        url: `${BASE}/api/chat`,
+        method: "POST",
+        extraHeaders: { "Content-Type": "application/json", "Accept": "text/event-stream", ...authHeaders },
+        body: JSON.stringify({
+          lang: "RU",
+          message: "Коротко представься в двух предложениях",
+          data: { businessName: "Smoke", inventory: [], sales: [] },
+          metrics: { opResult: 0 },
+          history: [],
+          stream: true
+        }),
+        expect: 200,
+        assertSse: true
+      }
+    );
+  }
 
   let pass = 0;
   let fail = 0;
@@ -102,7 +155,7 @@ async function smoke() {
       if (ok && t.assertJson) {
         const j = await res.json().catch(() => ({}));
         ok = Boolean(t.assertJson(j));
-        if (!ok) detail += ` — JSON assertion failed (${JSON.stringify(j).slice(0, 120)})`;
+        if (!ok) detail += ` — JSON assertion failed (${JSON.stringify(j).slice(0, 140)})`;
       }
       console.log(`${ok ? "PASS" : "FAIL"} ${t.name}: ${detail}`);
       ok ? pass++ : fail++;

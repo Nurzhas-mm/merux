@@ -168,7 +168,7 @@
       authHaveAccount: "Уже есть аккаунт?",
       authNotConfigured: "Облачная авторизация пока не подключена — вы работаете в локальном режиме.",
       authCheckEmail: "Проверьте почту и перейдите по ссылке подтверждения, затем войдите в Merux.",
-      demoBanner: "Локальный режим · Войдите, чтобы сохранять данные в облаке",
+      demoBanner: "Войдите в аккаунт, чтобы отправлять запросы и загружать файлы",
       cloudSynced: "Синхронизировано с облаком",
       rateLimitMsg: (s) => `Слишком много запросов. Подождите ${s} сек. и попробуйте снова.`,
       fileTooBigMsg: "Файл слишком большой (лимит 10 МБ).",
@@ -363,7 +363,7 @@
       authHaveAccount: "Аккаунтыңыз бар ма?",
       authNotConfigured: "Бұлтты авторизация әлі қосылмаған — жергілікті режимде жұмыс істеп жатырсыз.",
       authCheckEmail: "Поштаңызды тексеріп, растау сілтемесіне өтіңіз, содан кейін Merux-қа кіріңіз.",
-      demoBanner: "Жергілікті режим · Деректерді бұлтта сақтау үшін кіріңіз",
+      demoBanner: "Сұраныс пен файл жіберу үшін аккаунтқа кіріңіз",
       cloudSynced: "Бұлтпен синхрондалды",
       rateLimitMsg: (s) => `Сұраныс тым көп. ${s} сек. күтіп қайта көріңіз.`,
       fileTooBigMsg: "Файл тым үлкен (10 МБ лимит).",
@@ -558,7 +558,7 @@
       authHaveAccount: "Already have an account?",
       authNotConfigured: "Cloud auth is not configured yet — you are running in local mode.",
       authCheckEmail: "Check your email to confirm your account, then sign in to Merux.",
-      demoBanner: "Local Mode · Sign in to sync across devices",
+      demoBanner: "Sign in to send AI requests and upload files",
       cloudSynced: "Synced to cloud",
       rateLimitMsg: (s) => `Too many requests. Please wait ${s}s and try again.`,
       fileTooBigMsg: "File exceeds the 10 MB limit.",
@@ -636,24 +636,24 @@
   function renderPlanQuota() {
     const box = document.getElementById("plan-quota-box");
     if (!box) return;
-    if (!planQuota || !planQuota.limits) {
+    if (!planQuota || !planQuota.signedIn || !planQuota.usagePct) {
       box.hidden = true;
       return;
     }
     const isPro = planQuota.tier === "pro";
     const planLabel = isPro ? "Pro" : "Standart";
-    const titleTxt = lang === "KZ" ? "Тариф және лимиттер" : lang === "EN" ? "Plan & Daily Limits" : "Тариф и лимиты";
-    const chatLbl = lang === "KZ" ? "Хабарламалар (күніне)" : lang === "EN" ? "Chats today" : "Сообщения за день";
-    const uploadLbl = lang === "KZ" ? "Файлдар (күніне)" : lang === "EN" ? "Uploads today" : "Файлы за день";
+    const titleTxt = lang === "KZ" ? "Тариф · Usage" : lang === "EN" ? "Plan · Usage" : "Тариф · Usage";
+    const chatLbl = lang === "KZ" ? "Хабарламалар" : lang === "EN" ? "Messages" : "Сообщения";
+    const uploadLbl = lang === "KZ" ? "Файлдар" : lang === "EN" ? "Files" : "Файлы";
 
-    const rowHtml = (label, used, limit) => {
-      const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
+    const rowHtml = (label, rawPct) => {
+      const pct = Math.max(0, Math.min(100, Math.round(Number(rawPct) || 0)));
       const cls = pct >= 100 ? "full" : pct >= 80 ? "warn" : "";
       return `
         <div class="quota-row">
           <div class="quota-row-meta">
             <span>${esc(label)}</span>
-            <strong>${used} / ${limit}</strong>
+            <strong>${pct}%</strong>
           </div>
           <div class="quota-bar"><div class="quota-bar-fill ${cls}" style="width:${pct}%"></div></div>
         </div>
@@ -666,9 +666,21 @@
         <span>${esc(titleTxt)}</span>
         <span class="plan-badge${isPro ? " pro" : ""}">${esc(planLabel)}</span>
       </div>
-      ${rowHtml(chatLbl, planQuota.used?.chat || 0, planQuota.limits?.chat || 15)}
-      ${rowHtml(uploadLbl, planQuota.used?.upload || 0, planQuota.limits?.upload || 3)}
+      ${rowHtml(chatLbl, planQuota.usagePct.chat)}
+      ${rowHtml(uploadLbl, planQuota.usagePct.upload)}
     `;
+  }
+
+  function requireSignedInForAction() {
+    if (authUser && accessToken) return true;
+    const msg = lang === "KZ"
+      ? "Сұраныс жіберу үшін аккаунтқа кіріңіз немесе тіркеліңіз"
+      : lang === "EN"
+      ? "Please sign in or create an account to use Merux"
+      : "Войдите или создайте аккаунт, чтобы отправлять запросы в Merux";
+    showToast(msg, true);
+    openAuthModal("signin");
+    return false;
   }
 
   async function loadPlanLimits() {
@@ -1112,6 +1124,7 @@
 
   // ==================== PERSONALIZED AI ENGINE ====================
   function runAnalysis(id) {
+    if (!requireSignedInForAction()) return;
     if (!data.sales.length && !data.expenses.length && !data.inventory.length) {
       const emptyMsg = lang === "KZ"
         ? "Жұмыс кеңістігі әзірге бос. Төмендегі скрепка арқылы Excel/CSV немесе чек жүктеңіз, не алғашқы сатылым/шығыныңызды жазыңыз — мен бірден нақты талдау жасаймын."
@@ -1268,6 +1281,11 @@
   async function handleUserMessage(rawText) {
     const text = rawText.trim();
     if (!text) return;
+    if (!requireSignedInForAction()) {
+      const chatIn = document.getElementById("chat-input");
+      if (chatIn && !chatIn.value) chatIn.value = text;
+      return;
+    }
     appendMsg("user", esc(text));
     const priorHistory = chatHistory.slice(-10);
     pushHistory("user", text);
@@ -1310,6 +1328,12 @@
           },
           body: JSON.stringify({ message: text, lang, data, metrics: computeMetrics(), history: priorHistory, stream: true })
         });
+        if (res.status === 401) {
+          setMeruState("alert", 3500);
+          node.remove();
+          requireSignedInForAction();
+          return;
+        }
         if (res.status === 429) {
           setMeruState("alert", 4000);
           let errMsg = "";
@@ -1627,6 +1651,7 @@
 
   async function handleFileUpload(file) {
     if (!file) return;
+    if (!requireSignedInForAction()) return;
     const c = COPY[lang];
     appendMsg("user", `${esc(file.name)} (${Math.max(1, Math.round(file.size / 1024))} KB)`);
     const lbl = lang === "KZ" ? "Файл өңделуде..." : lang === "EN" ? "Analyzing file..." : "Анализирую файл...";
@@ -1642,12 +1667,22 @@
         method: "POST",
         body: fd
       });
+      if (res.status === 401) {
+        setMeruState("alert", 3500);
+        node.remove();
+        requireSignedInForAction();
+        return;
+      }
       if (res.status === 429 || res.status === 413 || res.status === 415) {
         setMeruState("alert", 4000);
         node.remove();
         return;
       }
       const payload = await res.json();
+      if (payload.quota) {
+        planQuota = payload.quota;
+        renderPlanQuota();
+      }
       if (!res.ok || payload.error) {
         setMeruState("alert", 4500);
         node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(payload.error || "Upload failed")}</div>`;
@@ -2151,13 +2186,17 @@
 
     const triggerUploadFromLanding = () => {
       openChat(null);
+      if (!requireSignedInForAction()) return;
       setTimeout(() => document.getElementById("chat-file-input")?.click(), 80);
     };
     document.getElementById("hero-upload-btn")?.addEventListener("click", triggerUploadFromLanding);
     document.getElementById("btn-panel-upload")?.addEventListener("click", triggerUploadFromLanding);
 
     const fileInput = document.getElementById("chat-file-input");
-    document.getElementById("btn-upload-file").addEventListener("click", () => fileInput.click());
+    document.getElementById("btn-upload-file").addEventListener("click", () => {
+      if (!requireSignedInForAction()) return;
+      fileInput.click();
+    });
     fileInput.addEventListener("change", () => {
       if (fileInput.files && fileInput.files[0]) {
         handleFileUpload(fileInput.files[0]);
