@@ -18,6 +18,9 @@ async function smoke() {
   console.log(`Running Merux Staging Smoke Suite against ${BASE}...\n`);
   const tests = [
     { name: "health", url: `${BASE}/api/health`, expect: 200 },
+    { name: "favicon_ico", url: `${BASE}/favicon.ico`, expect: 200, assertBytesMin: 1000 },
+    { name: "favicon_png64", url: `${BASE}/merux-favicon-64.png`, expect: 200, assertBytesMin: 1000 },
+    { name: "apple_touch_icon", url: `${BASE}/apple-touch-icon-precomposed.png`, expect: 200, assertBytesMin: 1000 },
     { name: "config", url: `${BASE}/api/config`, expect: 200 },
     { name: "status", url: `${BASE}/api/status`, expect: 200 },
     { name: "workspace_401", url: `${BASE}/api/workspace`, expect: 401 },
@@ -57,6 +60,12 @@ async function smoke() {
       });
       let ok = res.status === t.expect;
       let detail = `${res.status} (expected ${t.expect})`;
+      if (ok && t.assertBytesMin) {
+        const buf = await res.arrayBuffer();
+        const cl = Number(res.headers.get("content-length") || 0);
+        ok = buf.byteLength >= t.assertBytesMin && cl === buf.byteLength;
+        detail += ` (${buf.byteLength} bytes, content-length=${cl})`;
+      }
       if (ok && t.assertJson) {
         const j = await res.json().catch(() => ({}));
         ok = Boolean(t.assertJson(j));

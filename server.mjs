@@ -1304,8 +1304,18 @@ function serveStatic(req, res, urlPath) {
     res.end();
     return;
   }
-  if (cleanPath === "/favicon.ico") cleanPath = "/site/favicon.ico";
-  if (cleanPath === "/apple-touch-icon.png") cleanPath = "/site/apple-touch-icon.png";
+  const ROOT_ICON_MAP = {
+    "/favicon.ico": "/site/favicon.ico",
+    "/favicon.png": "/site/merux-favicon-64.png",
+    "/merux-favicon-64.png": "/site/merux-favicon-64.png",
+    "/merux-favicon-32.png": "/site/merux-favicon-32.png",
+    "/merux-apple-icon.png": "/site/merux-apple-icon.png",
+    "/apple-touch-icon.png": "/site/merux-apple-icon.png",
+    "/apple-touch-icon-precomposed.png": "/site/merux-apple-icon.png",
+    "/apple-touch-icon-180x180.png": "/site/merux-apple-icon.png",
+    "/apple-touch-icon-180x180-precomposed.png": "/site/merux-apple-icon.png"
+  };
+  if (ROOT_ICON_MAP[cleanPath]) cleanPath = ROOT_ICON_MAP[cleanPath];
   if (cleanPath.endsWith("/")) cleanPath += "index.html";
 
   const fullPath = path.resolve(ROOT_DIR, "." + cleanPath);
@@ -1322,7 +1332,18 @@ function serveStatic(req, res, urlPath) {
       return;
     }
     const ext = path.extname(fullPath).toLowerCase();
-    res.writeHead(200, { ...SECURITY_HEADERS, "Content-Type": MIME[ext] || "application/octet-stream" });
+    const isIcon = ext === ".ico" || ext === ".png" || ext === ".svg";
+    const headers = {
+      ...SECURITY_HEADERS,
+      "Content-Type": MIME[ext] || "application/octet-stream",
+      "Content-Length": stat.size
+    };
+    if (isIcon) headers["Cache-Control"] = "public, max-age=3600";
+    res.writeHead(200, headers);
+    if (req.method === "HEAD") {
+      res.end();
+      return;
+    }
     fs.createReadStream(fullPath).pipe(res);
   });
 }

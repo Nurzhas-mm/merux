@@ -2037,6 +2037,19 @@
     });
 
     initMascotEyeTracking();
+    refreshTabFavicon();
+  }
+
+  function refreshTabFavicon() {
+    // Force WebKit/Safari & Chromium to evict stale host monogram ("R") and repaint tab icon
+    const head = document.head;
+    if (!head) return;
+    const link = document.createElement("link");
+    link.rel = "icon";
+    link.type = "image/png";
+    link.sizes = "64x64";
+    link.href = "/merux-favicon-64.png?v=4";
+    head.appendChild(link);
   }
 
   function initMascotEyeTracking() {
