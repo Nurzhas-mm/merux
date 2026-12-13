@@ -1290,6 +1290,7 @@ const MIME = {
   ".mjs": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -1303,6 +1304,8 @@ function serveStatic(req, res, urlPath) {
     res.end();
     return;
   }
+  if (cleanPath === "/favicon.ico") cleanPath = "/site/favicon.ico";
+  if (cleanPath === "/apple-touch-icon.png") cleanPath = "/site/apple-touch-icon.png";
   if (cleanPath.endsWith("/")) cleanPath += "index.html";
 
   const fullPath = path.resolve(ROOT_DIR, "." + cleanPath);
