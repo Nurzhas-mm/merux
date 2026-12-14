@@ -692,7 +692,11 @@ function buildSystemPrompt(
       `VERIFIED_METRICS_JSON (deterministic server calculation — TRUST 100%):`,
       JSON.stringify(compactVm)
     );
-  } else {
+  } else if (
+    (data?.sales?.length || data?.expenses?.length || data?.returns?.length) &&
+    metrics &&
+    (metrics.grossRev || metrics.paidExp || metrics.refunds || metrics.opResult)
+  ) {
     parts.push(
       `VERIFIED_METRICS_JSON (KZT):`,
       JSON.stringify({
@@ -711,6 +715,8 @@ function buildSystemPrompt(
         recentSales
       })
     );
+  } else {
+    parts.push(`Workspace Status: No transactions or uploaded tables yet. Do NOT invent or quote ₸0 placeholder totals if the user didn't give financial numbers.`);
   }
 
   parts.push(
@@ -732,12 +738,28 @@ function buildSystemPrompt(
     `    // New return:      {"type":"return","product":"Exact catalog name","qty":1,"amount":2100,"restock":true}`,
     `  ],`,
     `  "highlights": [`,
-    `    // Up to 3 short KPI chips relevant to your answer:`,
+    `    // Include ONLY real non-zero financial KPIs from this answer (NEVER return ₸0 / 0 / placeholder cards; return [] if there are no calculated amounts):`,
     `    // {"label":"Net Profit","value":"₸16,190","tone":"pos"} // tone: "pos" | "warn" | "neutral"`,
     `  ]`,
     `}`
   );
   return parts.join("\n");
+}
+
+function isZeroHighlightValue(val) {
+  const s = String(val ?? "").trim();
+  if (!s || s === "—" || s === "-" || /^n\/?a$/i.test(s)) return true;
+  const stripped = s
+    .replace(/[₸$€£%,+\-−\s\u00a0]/g, "")
+    .replace(/(kzt|usd|eur|rub|тг|тенге|теңге|тиын)/gi, "");
+  if (!stripped) return true;
+  const num = Number(stripped);
+  return Number.isFinite(num) && num === 0;
+}
+
+function filterMeaningfulHighlights(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter((h) => h && typeof h === "object" && h.label && !isZeroHighlightValue(h.value));
 }
 
 function normalizeExtractedJsonObj(obj, fallbackText) {
@@ -761,7 +783,7 @@ function normalizeExtractedJsonObj(obj, fallbackText) {
     ...obj,
     reply: replyVal,
     actions: Array.isArray(obj.actions) ? obj.actions : [],
-    highlights: Array.isArray(obj.highlights) ? obj.highlights : []
+    highlights: filterMeaningfulHighlights(obj.highlights)
   };
 }
 

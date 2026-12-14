@@ -1579,9 +1579,22 @@
       .replace(/\n/g, "<br/>");
   }
 
+  function isZeroHighlightValue(val) {
+    const s = String(val ?? "").trim();
+    if (!s || s === "—" || s === "-" || /^n\/?a$/i.test(s)) return true;
+    const stripped = s
+      .replace(/[₸$€£%,+\-−\s\u00a0]/g, "")
+      .replace(/(kzt|usd|eur|rub|тг|тенге|теңге|тиын)/gi, "");
+    if (!stripped) return true;
+    const num = Number(stripped);
+    return Number.isFinite(num) && num === 0;
+  }
+
   function buildHighlightsHtml(highlights) {
     if (!Array.isArray(highlights) || !highlights.length) return "";
-    return `<div class="ai-card-metrics">${highlights.slice(0, 4).map((h) => `
+    const meaningful = highlights.filter((h) => h && h.label && !isZeroHighlightValue(h.value));
+    if (!meaningful.length) return "";
+    return `<div class="ai-card-metrics">${meaningful.slice(0, 4).map((h) => `
       <div class="ai-metric"><span>${esc(h.label)}</span><strong class="${h.tone === "pos" ? "pos" : h.tone === "warn" ? "warn" : ""}">${esc(h.value)}</strong></div>
     `).join("")}</div>`;
   }
@@ -2004,11 +2017,7 @@
       const uid = `up-${uploadSeq++}`;
       if (actions.length) pendingUploads.set(uid, actions);
 
-      const hlHtml = Array.isArray(payload.highlights) && payload.highlights.length
-        ? `<div class="ai-card-metrics">${payload.highlights.slice(0, 4).map((h) => `
-            <div class="ai-metric"><span>${esc(h.label)}</span><strong class="${h.tone === "pos" ? "pos" : h.tone === "warn" ? "warn" : ""}">${esc(h.value)}</strong></div>
-          `).join("")}</div>`
-        : "";
+      const hlHtml = buildHighlightsHtml(payload.highlights);
 
       const listHtml = actions.length
         ? `<ul class="upload-actions-list">${actions.slice(0, 8).map((a) => {
