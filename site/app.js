@@ -798,12 +798,17 @@
   function renderPlanQuota() {
     const box = document.getElementById("plan-quota-box");
     if (!box) return;
-    if (!planQuota || !planQuota.signedIn || (!planQuota.remainingPct && !planQuota.usagePct)) {
+    if (!planQuota || (!planQuota.remainingPct && !planQuota.usagePct)) {
       box.hidden = true;
       return;
     }
     const isPro = planQuota.tier === "pro";
-    const planLabel = isPro ? "Pro" : "Standart";
+    const isGuest = !planQuota.signedIn || planQuota.tier === "guest";
+    const planLabel = isPro
+      ? "Pro"
+      : isGuest
+      ? (lang === "KZ" ? "Қонақ" : lang === "EN" ? "Guest" : "Гость")
+      : "Standart";
     const titleTxt = lang === "KZ" ? "Тариф · Usage" : lang === "EN" ? "Plan · Usage" : "Тариф · Usage";
     const chatLbl = lang === "KZ" ? "Хабарламалар" : lang === "EN" ? "Messages" : "Сообщения";
     const uploadLbl = lang === "KZ" ? "Файлдар" : lang === "EN" ? "Files" : "Файлы";
@@ -831,15 +836,61 @@
       `;
     };
 
+    const badgeCls = isPro ? " pro" : isGuest ? " guest" : "";
     box.hidden = false;
     box.innerHTML = `
       <div class="plan-quota-head">
         <span>${esc(titleTxt)}</span>
-        <span class="plan-badge${isPro ? " pro" : ""}">${esc(planLabel)}</span>
+        <span class="plan-badge${badgeCls}">${esc(planLabel)}</span>
       </div>
       ${rowHtml(chatLbl, getRemainingPct("chat"))}
       ${rowHtml(uploadLbl, getRemainingPct("upload"))}
     `;
+  }
+
+  function isGuestQuotaExhausted(kind) {
+    if (authUser && accessToken) return false;
+    if (!planQuota || !planQuota.remainingPct) return false;
+    if (kind === "all") {
+      return Number(planQuota.remainingPct.chat) <= 0 && Number(planQuota.remainingPct.upload) <= 0;
+    }
+    return Number(planQuota.remainingPct[kind]) <= 0;
+  }
+
+  function guestLimitModalSub(kind) {
+    if (lang === "KZ") {
+      if (kind === "upload") return "Кірусіз файл жүктеу лимиті таусылды. Жалғастыру үшін кіріңіз немесе Standart аккаунтын тіркеңіз.";
+      if (kind === "chat") return "Кірусіз хабарлама лимиті таусылды. Жалғастыру үшін кіріңіз немесе Standart аккаунтын тіркеңіз.";
+      return "Қонақ режимінің барлық лимиттері таусылды. Жалғастыру үшін кіріңіз немесе Standart аккаунтын тіркеңіз.";
+    }
+    if (lang === "EN") {
+      if (kind === "upload") return "Guest file upload limit reached. Sign in or create a Standart account to continue.";
+      if (kind === "chat") return "Guest message limit reached. Sign in or create a Standart account to continue.";
+      return "All guest limits have been used. Sign in or create a Standart account to continue.";
+    }
+    if (kind === "upload") return "Лимит загрузки файлов без входа исчерпан. Войдите или зарегистрируйте аккаунт Standart, чтобы продолжить.";
+    if (kind === "chat") return "Лимит сообщений без входа исчерпан. Войдите или зарегистрируйте аккаунт Standart, чтобы продолжить.";
+    return "Все бесплатные гостевые лимиты исчерпаны. Войдите или создайте аккаунт Standart, чтобы продолжить работу.";
+  }
+
+  function promptGuestAuthForLimit(kind, customMsg = "") {
+    const subMsg = customMsg || guestLimitModalSub(kind);
+    showToast(subMsg, true);
+    openAuthModal("signup", subMsg);
+  }
+
+  function maybePromptWhenAllGuestLimitsUsed(quota) {
+    if (!quota || quota.signedIn || (authUser && accessToken)) return;
+    const remChat = Number(quota.remainingPct?.chat ?? 100);
+    const remUpload = Number(quota.remainingPct?.upload ?? 100);
+    if (remChat <= 0 && remUpload <= 0) {
+      setTimeout(() => {
+        const modal = document.getElementById("auth-modal");
+        if (!authUser && modal && modal.hidden) {
+          promptGuestAuthForLimit("all");
+        }
+      }, 1100);
+    }
   }
 
   function requireSignedInForAction() {
@@ -1342,7 +1393,6 @@
 
   // ==================== PERSONALIZED AI ENGINE ====================
   function runAnalysis(id) {
-    if (!requireSignedInForAction()) return;
     if (!data.sales.length && !data.expenses.length && !data.inventory.length) {
       const emptyMsg = lang === "KZ"
         ? "Жұмыс кеңістігі әзірге бос. Төмендегі скрепка арқылы Excel/CSV немесе чек жүктеңіз, не алғашқы сатылым/шығыныңызды жазыңыз — мен бірден нақты талдау жасаймын."
@@ -1499,9 +1549,10 @@
   async function handleUserMessage(rawText) {
     const text = rawText.trim();
     if (!text) return;
-    if (!requireSignedInForAction()) {
+    if (isGuestQuotaExhausted("chat")) {
       const chatIn = document.getElementById("chat-input");
       if (chatIn && !chatIn.value) chatIn.value = text;
+      promptGuestAuthForLimit("chat");
       return;
     }
     appendMsg("user", esc(text));
@@ -1555,15 +1606,20 @@
         if (res.status === 429) {
           setMeruState("alert", 4000);
           let errMsg = "";
+          let needAuth = false;
           try {
             const j = await res.json();
             if (j.quota) { planQuota = j.quota; renderPlanQuota(); }
-            if (j.code === "quota_exceeded" && j.error) errMsg = j.error;
+            if ((j.code === "quota_exceeded" || j.code === "guest_quota_exceeded") && j.error) errMsg = j.error;
+            if (j.requireAuth || j.code === "guest_quota_exceeded") needAuth = true;
           } catch (_) {}
           if (errMsg) {
             node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(errMsg)}</div>`;
           } else {
             node.remove();
+          }
+          if (needAuth) {
+            promptGuestAuthForLimit("chat", errMsg);
           }
           return;
         }
@@ -1614,6 +1670,7 @@
               setMeruState(hasWarn ? "alert" : "positive", 3800);
               pushHistory("assistant", finalReply);
               box.scrollTop = box.scrollHeight;
+              maybePromptWhenAllGuestLimitsUsed(pkt.quota);
             } else if (evtName === "error") {
               finalized = true;
               setMeruState("alert", 4500);
@@ -1668,6 +1725,7 @@
           pushHistory("assistant", payload.reply || "");
           const box = document.getElementById("chat-messages");
           box.scrollTop = box.scrollHeight;
+          maybePromptWhenAllGuestLimitsUsed(payload.quota);
           return;
         }
         if (payload.mode === "error" || payload.mode === "unavailable") {
@@ -1877,7 +1935,10 @@
 
   async function handleFileUpload(file) {
     if (!file) return;
-    if (!requireSignedInForAction()) return;
+    if (isGuestQuotaExhausted("upload")) {
+      promptGuestAuthForLimit("upload");
+      return;
+    }
     const c = COPY[lang];
     appendMsg("user", `${esc(file.name)} (${Math.max(1, Math.round(file.size / 1024))} KB)`);
     const lbl = lang === "KZ" ? "Файл өңделуде..." : lang === "EN" ? "Analyzing file..." : "Анализирую файл...";
@@ -1901,7 +1962,22 @@
       }
       if (res.status === 429 || res.status === 413 || res.status === 415) {
         setMeruState("alert", 4000);
-        node.remove();
+        let errMsg = "";
+        let needAuth = false;
+        try {
+          const j = await res.json();
+          if (j.quota) { planQuota = j.quota; renderPlanQuota(); }
+          if (j.error) errMsg = j.error;
+          if (res.status === 429 && (j.requireAuth || j.code === "guest_quota_exceeded")) needAuth = true;
+        } catch (_) {}
+        if (errMsg) {
+          node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(errMsg)}</div>`;
+        } else {
+          node.remove();
+        }
+        if (needAuth) {
+          promptGuestAuthForLimit("upload", errMsg);
+        }
         return;
       }
       const payload = await res.json();
@@ -1961,6 +2037,7 @@
       pushHistory("assistant", `Analyzed uploaded file ${file.name}: ${payload.summary || ""}`);
       const box = document.getElementById("chat-messages");
       box.scrollTop = box.scrollHeight;
+      maybePromptWhenAllGuestLimitsUsed(payload.quota);
     } catch (_) {
       node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>Could not process the uploaded file.</div>`;
     }
@@ -2068,9 +2145,9 @@
   }
 
   // ==================== SUPABASE AUTH & CLOUD WORKSPACE ====================
-  function openAuthModal(mode = "signin") {
+  function openAuthModal(mode = "signin", customSub = "") {
     authMode = mode;
-    updateAuthModalText();
+    updateAuthModalText(customSub);
     document.getElementById("auth-error").hidden = true;
     document.getElementById("auth-backdrop").hidden = false;
     document.getElementById("auth-modal").hidden = false;
@@ -2082,11 +2159,11 @@
     document.getElementById("auth-modal").hidden = true;
   }
 
-  function updateAuthModalText() {
+  function updateAuthModalText(customSub = "") {
     const c = COPY[lang];
     const isUp = authMode === "signup";
     document.getElementById("auth-modal-title").textContent = isUp ? c.authSignUpTitle : c.authSignInTitle;
-    document.getElementById("auth-modal-sub").textContent = c.authSub;
+    document.getElementById("auth-modal-sub").textContent = customSub || c.authSub;
     document.getElementById("btn-auth-submit").textContent = isUp ? c.signUp : c.signIn;
     document.getElementById("auth-switch-prompt").textContent = isUp ? c.authHaveAccount : c.authNoAccount;
     document.getElementById("btn-auth-mode-toggle").textContent = isUp ? c.signIn : c.signUp;
@@ -2383,6 +2460,7 @@
           }
           closeAuthModal();
           renderAuthBanner();
+          loadPlanLimits();
           showToast(COPY[lang].cloudSynced);
         }
       } catch (err) {
@@ -2417,7 +2495,10 @@
 
     const triggerUploadFromLanding = () => {
       openChat(null);
-      if (!requireSignedInForAction()) return;
+      if (isGuestQuotaExhausted("upload")) {
+        promptGuestAuthForLimit("upload");
+        return;
+      }
       setTimeout(() => document.getElementById("chat-file-input")?.click(), 80);
     };
     document.getElementById("hero-upload-btn")?.addEventListener("click", triggerUploadFromLanding);
@@ -2425,7 +2506,10 @@
 
     const fileInput = document.getElementById("chat-file-input");
     document.getElementById("btn-upload-file").addEventListener("click", () => {
-      if (!requireSignedInForAction()) return;
+      if (isGuestQuotaExhausted("upload")) {
+        promptGuestAuthForLimit("upload");
+        return;
+      }
       fileInput.click();
     });
     fileInput.addEventListener("change", () => {

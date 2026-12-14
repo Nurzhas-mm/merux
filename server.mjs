@@ -378,9 +378,10 @@ function checkRateLimit(req, bucketName, user = null) {
   return { allowed: true };
 }
 
-// Daily Standart / Pro plan quotas (account required; percentage-only usage exposure)
+// Daily Guest / Standart / Pro plan quotas (percentage-only usage exposure)
 const PLAN_LIMITS = {
-  standart: { label: "Standart", tier: "standart", chat: 50, upload: 10 },
+  guest:    { label: "Guest",    tier: "guest",    chat: 5,   upload: 2 },
+  standart: { label: "Standart", tier: "standart", chat: 50,  upload: 10 },
   pro:      { label: "Pro",      tier: "pro",      chat: 300, upload: 50 }
 };
 const planCache = new Map();
@@ -397,7 +398,7 @@ function secondsUntilUtcMidnight() {
 }
 
 async function resolveUserPlanKey(user) {
-  if (!user?.id) return null;
+  if (!user?.id) return "guest";
   const cached = planCache.get(user.id);
   if (cached && cached.expiresAt > Date.now()) return cached.planKey;
   let planKey = "standart";
@@ -435,23 +436,15 @@ function getDailyUsageBucket(req, user) {
 }
 
 function buildQuotaSnapshot(req, user, planKey) {
-  if (!user?.id || !planKey) {
-    return {
-      signedIn: false,
-      plan: null,
-      tier: null,
-      usagePct: null,
-      remainingPct: null
-    };
-  }
-  const cfg = PLAN_LIMITS[planKey] || PLAN_LIMITS.standart;
+  const effectiveKey = planKey || (user?.id ? "standart" : "guest");
+  const cfg = PLAN_LIMITS[effectiveKey] || PLAN_LIMITS.guest;
   const { day, entry } = getDailyUsageBucket(req, user);
   const chatPct = Math.min(100, Math.round((entry.chat / cfg.chat) * 100));
   const uploadPct = Math.min(100, Math.round((entry.upload / cfg.upload) * 100));
   return {
     plan: cfg.label,
     tier: cfg.tier,
-    signedIn: true,
+    signedIn: Boolean(user?.id),
     date: day,
     usagePct: { chat: chatPct, upload: uploadPct },
     remainingPct: {
@@ -486,6 +479,21 @@ function authRequiredMessage(lang) {
 
 function quotaExceededMessage(lang, kind, quota) {
   const isChat = kind === "chat";
+  if (quota?.tier === "guest") {
+    if (lang === "KZ") {
+      return isChat
+        ? "Кірусіз хабарлама лимиті таусылды (0% қалды). Жалғастыру үшін кіріңіз немесе Standart аккаунтын тіркеңіз."
+        : "Кірусіз файл жүктеу лимиті таусылды (0% қалды). Жалғастыру үшін кіріңіз немесе Standart аккаунтын тіркеңіз.";
+    }
+    if (lang === "EN") {
+      return isChat
+        ? "Guest message limit reached (0% remaining). Sign in or create a Standart account to continue."
+        : "Guest file upload limit reached (0% remaining). Sign in or create a Standart account to continue.";
+    }
+    return isChat
+      ? "Лимит сообщений без входа исчерпан (0% осталось). Войдите или зарегистрируйте аккаунт Standart, чтобы продолжить."
+      : "Лимит загрузки файлов без входа исчерпан (0% осталось). Войдите или зарегистрируйте аккаунт Standart, чтобы продолжить.";
+  }
   const planName = quota?.plan || "Standart";
   if (lang === "KZ") {
     return isChat
@@ -2270,40 +2278,20 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === "POST" && urlPath === "/api/chat") {
     const user = await verifySupabaseUser(req);
-    if (supabaseAuth && !user) {
-      return sendJson(res, 401, { error: authRequiredMessage("RU"), code: "auth_required" });
-    }
     const rl = checkRateLimit(req, "chat", user);
     if (!rl.allowed) {
       return sendJson(res, 429, { error: "Too many chat requests. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
     }
-    let planKey = (await resolveUserPlanKey(user)) || "standart";
+    let planKey = (await resolveUserPlanKey(user)) || "guest";
     // Allow pinned Owner UUID to specify X-Merux-Eval-Tier ("standart" | "pro") for side-by-side live benchmarking
     const evalTierHeader = String(req.headers["x-merux-eval-tier"] || "").trim().toLowerCase();
     if (isPinnedAdminUser(user) && (evalTierHeader === "standart" || evalTierHeader === "pro")) {
       planKey = evalTierHeader;
     }
-    const quotaCheck = consumeDailyQuota(req, user, planKey, "chat");
-    if (!quotaCheck.allowed && !isPinnedAdminUser(user)) {
-      return sendJson(
-        res,
-        429,
-        {
-          error: quotaExceededMessage("RU", "chat", quotaCheck.quota),
-          code: "quota_exceeded",
-          quota: quotaCheck.quota,
-          retryAfterSec: quotaCheck.retryAfterSec
-        },
-        { "Retry-After": String(quotaCheck.retryAfterSec) }
-      );
-    }
     logUsage("POST /api/chat", user);
 
     const active = resolveProvider();
     const useQwenPro = planKey === "pro" && hasQwenProConfigured();
-    if (!useQwenPro && active.provider === "local") {
-      return sendJson(res, 200, { mode: "local" });
-    }
     const clientAbort = new AbortController();
     res.on("close", () => {
       if (!res.writableEnded) clientAbort.abort();
@@ -2311,6 +2299,25 @@ const server = http.createServer(async (req, res) => {
     let reqLang = "RU";
     try {
       const body = await readJsonBody(req, MAX_JSON_BYTES);
+      reqLang = detectEffectiveLang(["RU", "KZ", "EN"].includes(body.lang) ? body.lang : "RU", body.message || "");
+      const quotaCheck = consumeDailyQuota(req, user, planKey, "chat");
+      if (!quotaCheck.allowed && !isPinnedAdminUser(user)) {
+        return sendJson(
+          res,
+          429,
+          {
+            error: quotaExceededMessage(reqLang, "chat", quotaCheck.quota),
+            code: !user?.id ? "guest_quota_exceeded" : "quota_exceeded",
+            requireAuth: !user?.id,
+            quota: quotaCheck.quota,
+            retryAfterSec: quotaCheck.retryAfterSec
+          },
+          { "Retry-After": String(quotaCheck.retryAfterSec) }
+        );
+      }
+      if (!useQwenPro && active.provider === "local") {
+        return sendJson(res, 200, { mode: "local", quota: quotaCheck.quota });
+      }
       const existingProfile = normalizeBusinessProfile(body.business_profile || body.data?.business_profile);
       const updatedProfile = enrichProfileFromChat(existingProfile, body.message || "");
 
@@ -2507,25 +2514,7 @@ const server = http.createServer(async (req, res) => {
       req.resume();
       return sendJson(res, 429, { error: "Too many file uploads. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
     }
-    if (supabaseAuth && !user) {
-      req.resume();
-      return sendJson(res, 401, { error: authRequiredMessage("RU"), code: "auth_required" });
-    }
-    const planKey = (await resolveUserPlanKey(user)) || "standart";
-    const uploadQuota = consumeDailyQuota(req, user, planKey, "upload");
-    if (!uploadQuota.allowed) {
-      return sendJson(
-        res,
-        429,
-        {
-          error: quotaExceededMessage("RU", "upload", uploadQuota.quota),
-          code: "quota_exceeded",
-          quota: uploadQuota.quota,
-          retryAfterSec: uploadQuota.retryAfterSec
-        },
-        { "Retry-After": String(uploadQuota.retryAfterSec) }
-      );
-    }
+    const planKey = (await resolveUserPlanKey(user)) || "guest";
     logUsage("POST /api/upload", user);
 
     const clientAbort = new AbortController();
@@ -2567,6 +2556,22 @@ const server = http.createServer(async (req, res) => {
 
       // Unified validation for both multipart and JSON upload paths
       const ext = validateUploadedFile(filename, fileBuf, maxFileBytes);
+
+      const uploadQuota = consumeDailyQuota(req, user, planKey, "upload");
+      if (!uploadQuota.allowed && !isPinnedAdminUser(user)) {
+        return sendJson(
+          res,
+          429,
+          {
+            error: quotaExceededMessage(lang, "upload", uploadQuota.quota),
+            code: !user?.id ? "guest_quota_exceeded" : "quota_exceeded",
+            requireAuth: !user?.id,
+            quota: uploadQuota.quota,
+            retryAfterSec: uploadQuota.retryAfterSec
+          },
+          { "Retry-After": String(uploadQuota.retryAfterSec) }
+        );
+      }
 
       const active = resolveProvider();
       const useQwenPro = planKey === "pro" && hasQwenProConfigured();
