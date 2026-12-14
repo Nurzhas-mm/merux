@@ -588,13 +588,14 @@ function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "
     parts.push(PRO_DEEP_DIAGNOSTICS_RULES);
   }
 
-  // Dynamic leakage-free Few-Shot examples from the 80-case training bank (1-shot for Standart, 2-shot for Pro)
+  // Dynamic leakage-free Few-Shot examples from the 80-case training bank (1-shot for Standart/compact-Pro, 2-shot when Pro has higher token cap)
   if (verifiedMetrics || /прибыль|cash\s*flow|касс|марж|пайда|убыт/i.test(promptText)) {
+    const groqFreeTpm = isPro && /groq\.com/i.test(process.env.QWEN_BASE_URL || "");
     const shots = retrieveFewShots({
       verifiedMetrics,
       promptText,
       lang: effectiveLang,
-      k: isPro ? 2 : 1
+      k: isPro && !groqFreeTpm ? 2 : 1
     });
     const shotsBlock = formatFewShotsBlock(shots);
     if (shotsBlock) {
@@ -605,9 +606,40 @@ function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "
   parts.push(``, `Business: ${data?.businessName || "My Business"}`);
 
   if (verifiedMetrics) {
+    // Keep VERIFIED_METRICS_JSON compact when Pro runs under tight token-per-minute limits (e.g., Groq 8k TPM)
+    const compactVm = isPro && JSON.stringify(verifiedMetrics).length > 2200
+      ? {
+          rev: verifiedMetrics.rev,
+          cogs: verifiedMetrics.cogs,
+          fees: verifiedMetrics.fees,
+          deliv: verifiedMetrics.deliv,
+          return_deliv_loss: verifiedMetrics.return_deliv_loss,
+          ad_kzt: verifiedMetrics.ad_kzt,
+          tax_kzt: verifiedMetrics.tax_kzt,
+          opex_kzt: verifiedMetrics.opex_kzt,
+          waste_kzt: verifiedMetrics.waste_kzt,
+          cash_shortage_kzt: verifiedMetrics.cash_shortage_kzt,
+          pnl_net_profit: verifiedMetrics.pnl_net_profit,
+          pnl_margin_pct: verifiedMetrics.pnl_margin_pct,
+          stock_prepay_kzt: verifiedMetrics.stock_prepay_kzt,
+          capex_kzt: verifiedMetrics.capex_kzt,
+          receivables_kzt: verifiedMetrics.receivables_kzt,
+          owner_draw_kzt: verifiedMetrics.owner_draw_kzt,
+          cash_flow: verifiedMetrics.cash_flow,
+          dup_removed_count: verifiedMetrics.dup_removed_count,
+          dup_removed_rev: verifiedMetrics.dup_removed_rev,
+          params_used: verifiedMetrics.params_used,
+          totals: verifiedMetrics.totals,
+          pnl_summary: verifiedMetrics.pnl_summary,
+          top_skus: (verifiedMetrics.by_sku || []).slice(0, 6).map((s) => ({
+            sku: s.sku, rev: s.rev, cogs: s.cogs, fees: s.fees, contribution: s.contribution
+          })),
+          anomalies: verifiedMetrics.anomalies
+        }
+      : verifiedMetrics;
     parts.push(
       `VERIFIED_METRICS_JSON (deterministic server calculation from uploaded table — TRUST 100%):`,
-      JSON.stringify(verifiedMetrics)
+      JSON.stringify(compactVm)
     );
   } else {
     parts.push(
@@ -655,21 +687,40 @@ function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "
   return parts.join("\n");
 }
 
+function normalizeExtractedJsonObj(obj, fallbackText) {
+  if (!obj || typeof obj !== "object") {
+    return { reply: fallbackText || "Done.", actions: [], highlights: [] };
+  }
+  // Unwrap accidental double-nested {"reply": {"reply": "..."}} from open-weight JSON modes
+  let replyVal = obj.reply;
+  if (replyVal && typeof replyVal === "object" && typeof replyVal.reply === "string") {
+    replyVal = replyVal.reply;
+  } else if (typeof replyVal !== "string") {
+    replyVal = typeof obj.summary === "string" ? obj.summary : (fallbackText || "");
+  }
+  return {
+    ...obj,
+    reply: replyVal,
+    actions: Array.isArray(obj.actions) ? obj.actions : [],
+    highlights: Array.isArray(obj.highlights) ? obj.highlights : []
+  };
+}
+
 function extractJson(text) {
-  const trimmed = String(text || "").trim();
-  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  const candidate = fenced ? fenced[1].trim() : trimmed;
+  const withoutThink = String(text || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  const fenced = withoutThink.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1].trim() : withoutThink;
   try {
-    return JSON.parse(candidate);
+    return normalizeExtractedJsonObj(JSON.parse(candidate), withoutThink);
   } catch (_) {
     const start = candidate.indexOf("{");
     const end = candidate.lastIndexOf("}");
     if (start !== -1 && end > start) {
       try {
-        return JSON.parse(candidate.slice(start, end + 1));
+        return normalizeExtractedJsonObj(JSON.parse(candidate.slice(start, end + 1)), withoutThink);
       } catch (_) {}
     }
-    return { reply: trimmed || "Done.", actions: [], highlights: [] };
+    return { reply: withoutThink || "Done.", actions: [], highlights: [] };
   }
 }
 
@@ -798,12 +849,14 @@ async function callGemini(model, systemInstruction, input, clientSignal = null) 
  * without leaking JSON braces, actions, or incomplete escape sequences.
  */
 function extractPartialReplyFromJson(raw) {
-  const s = String(raw || "");
-  const m = /"reply"\s*:\s*"/.exec(s);
+  const s = String(raw || "").replace(/<think>[\s\S]*?<\/think>/gi, "");
+  // Find the LAST `"reply": "` before string body (handles accidental `{"reply":{"reply":"..."}}`)
+  const matches = [...s.matchAll(/"reply"\s*:\s*"/g)];
+  const m = matches.length ? matches[matches.length - 1] : null;
   if (!m) {
     // Fallback if model ever emits plain non-JSON prose (only after enough prefix chars confirm it's not JSON)
     const trimmed = s.trimStart();
-    if (trimmed.length > 36 && !trimmed.startsWith("{") && !trimmed.startsWith("`")) {
+    if (trimmed.length > 36 && !trimmed.startsWith("{") && !trimmed.startsWith("`") && !trimmed.startsWith("<")) {
       return trimmed;
     }
     return "";
@@ -1038,29 +1091,38 @@ function buildQwenMessages(systemInstruction, userContent, history) {
 
 async function callQwenPro(systemInstruction, userContent, history = [], clientSignal = null, isVision = false) {
   const apiKey = (process.env.QWEN_API_KEY || "").trim();
-  const baseUrl = (process.env.QWEN_BASE_URL || "https://dashscope-intl.aliyuncs.com/compatible-mode/v1").replace(/\/$/, "");
+  const baseUrl = (process.env.QWEN_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, "");
   const model = isVision
-    ? (process.env.QWEN_PRO_VISION_MODEL || "qwen-vl-max")
-    : (process.env.QWEN_PRO_MODEL || "qwen-max");
+    ? (process.env.QWEN_PRO_VISION_MODEL || "qwen/qwen3.8-27b")
+    : (process.env.QWEN_PRO_MODEL || "qwen/qwen3.8-27b");
 
   const bodyObj = {
     model,
-    max_tokens: 1500,
+    max_tokens: 1800,
     messages: buildQwenMessages(systemInstruction, userContent, history)
   };
+  if (/qwen3|groq\.com/i.test(model + baseUrl)) {
+    bodyObj.reasoning_effort = "none";
+  }
   if (!isVision) {
     bodyObj.response_format = { type: "json_object" };
   }
 
-  const res = await fetch(`${baseUrl}/chat/completions`, {
-    method: "POST",
-    signal: buildCombinedSignal(clientSignal),
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${apiKey}`
-    },
-    body: JSON.stringify(bodyObj)
-  });
+  let res;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    res = await fetch(`${baseUrl}/chat/completions`, {
+      method: "POST",
+      signal: buildCombinedSignal(clientSignal),
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`
+      },
+      body: JSON.stringify(bodyObj)
+    });
+    if (res.status !== 429 || attempt === 3) break;
+    const retrySec = Math.min(20, Math.max(3, Number(res.headers.get("retry-after") || 6)));
+    await new Promise((r) => setTimeout(r, retrySec * 1000));
+  }
 
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
@@ -1074,24 +1136,35 @@ async function callQwenPro(systemInstruction, userContent, history = [], clientS
 
 async function streamQwenPro(systemInstruction, userContent, history = [], onDelta, clientSignal = null) {
   const apiKey = (process.env.QWEN_API_KEY || "").trim();
-  const baseUrl = (process.env.QWEN_BASE_URL || "https://dashscope-intl.aliyuncs.com/compatible-mode/v1").replace(/\/$/, "");
-  const model = process.env.QWEN_PRO_MODEL || "qwen-max";
+  const baseUrl = (process.env.QWEN_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, "");
+  const model = process.env.QWEN_PRO_MODEL || "qwen/qwen3.8-27b";
 
-  const res = await fetch(`${baseUrl}/chat/completions`, {
-    method: "POST",
-    signal: buildCombinedSignal(clientSignal),
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${apiKey}`
-    },
-    body: JSON.stringify({
-      model,
-      max_tokens: 1500,
-      stream: true,
-      response_format: { type: "json_object" },
-      messages: buildQwenMessages(systemInstruction, userContent, history)
-    })
-  });
+  const bodyObj = {
+    model,
+    max_tokens: 1800,
+    stream: true,
+    response_format: { type: "json_object" },
+    messages: buildQwenMessages(systemInstruction, userContent, history)
+  };
+  if (/qwen3|groq\.com/i.test(model + baseUrl)) {
+    bodyObj.reasoning_effort = "none";
+  }
+
+  let res;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    res = await fetch(`${baseUrl}/chat/completions`, {
+      method: "POST",
+      signal: buildCombinedSignal(clientSignal),
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`
+      },
+      body: JSON.stringify(bodyObj)
+    });
+    if (res.status !== 429 || attempt === 3) break;
+    const retrySec = Math.min(20, Math.max(3, Number(res.headers.get("retry-after") || 6)));
+    await new Promise((r) => setTimeout(r, retrySec * 1000));
+  }
 
   if (!res.ok || !res.body) {
     const errText = await res.text().catch(() => "");

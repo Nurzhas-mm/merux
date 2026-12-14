@@ -210,7 +210,7 @@ async function callTierChat(c, tier, bearer) {
   };
   if (bearer) headers.Authorization = `Bearer ${bearer}`;
 
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
     const res = await fetch(`${BASE}/api/chat`, {
       method: "POST",
       headers,
@@ -226,8 +226,8 @@ async function callTierChat(c, tier, bearer) {
       const j = await res.json();
       return j.reply || "";
     }
-    if ((res.status === 429 || res.status === 503) && attempt < 3) {
-      await new Promise((r) => setTimeout(r, 2500 * attempt));
+    if ((res.status === 429 || res.status === 503) && attempt < 5) {
+      await new Promise((r) => setTimeout(r, 4000 * attempt));
       continue;
     }
     const errTxt = await res.text().catch(() => "");
@@ -251,53 +251,46 @@ async function runLive20() {
     pro: { pass: 0, total: 0, pnlOk: 0, cfOk: 0, trapsOk: 0 }
   };
 
-  for (let batchStart = 0; batchStart < valIds.length; batchStart += 2) {
-    const batch = valIds.slice(batchStart, batchStart + 2);
-    const batchResults = await Promise.all(
-      batch.map(async (cid, offset) => {
-        const c = loadCase100(cid);
-        const [stdReply, proReply] = await Promise.all([
-          callTierChat(c, "standart", bearer),
-          callTierChat(c, "pro", bearer)
-        ]);
-        return { idx: batchStart + offset, cid, c, stdReply, proReply };
-      })
-    );
+  for (let idx = 0; idx < valIds.length; idx++) {
+    const cid = valIds[idx];
+    const c = loadCase100(cid);
+    const [stdReply, proReply] = await Promise.all([
+      callTierChat(c, "standart", bearer),
+      callTierChat(c, "pro", bearer)
+    ]);
 
-    for (const { idx, cid, c, stdReply, proReply } of batchResults) {
-      for (const [tier, reply] of [["standart", stdReply], ["pro", proReply]]) {
-        const ev = evaluateLiveReply(reply, c.kpi);
-        const st = stats[tier];
-        st.total++;
-        if (!ev.reasons.some((r) => r.startsWith("missing_pnl_net_profit"))) st.pnlOk++;
-        if (!ev.reasons.some((r) => r.startsWith("missing_cash_flow"))) st.cfOk++;
-        if (!ev.reasons.some((r) => !r.startsWith("missing_pnl_net_profit") && !r.startsWith("missing_cash_flow"))) st.trapsOk++;
+    for (const [tier, reply] of [["standart", stdReply], ["pro", proReply]]) {
+      const ev = evaluateLiveReply(reply, c.kpi);
+      const st = stats[tier];
+      st.total++;
+      if (!ev.reasons.some((r) => r.startsWith("missing_pnl_net_profit"))) st.pnlOk++;
+      if (!ev.reasons.some((r) => r.startsWith("missing_cash_flow"))) st.cfOk++;
+      if (!ev.reasons.some((r) => !r.startsWith("missing_pnl_net_profit") && !r.startsWith("missing_cash_flow"))) st.trapsOk++;
 
-        if (ev.ok) {
-          st.pass++;
-        } else {
-          const gold = goldMap.get(cid) || { prompt: c.kpi.prompt, chosen: "" };
-          dpoFailures.push({
-            prompt: gold.prompt,
-            chosen: gold.chosen,
-            rejected: reply,
-            tier,
-            case_id: cid,
-            reasons: ev.reasons
-          });
-        }
+      if (ev.ok) {
+        st.pass++;
+      } else {
+        const gold = goldMap.get(cid) || { prompt: c.kpi.prompt, chosen: "" };
+        dpoFailures.push({
+          prompt: gold.prompt,
+          chosen: gold.chosen,
+          rejected: reply,
+          tier,
+          case_id: cid,
+          reasons: ev.reasons
+        });
       }
-
-      const sOk = evaluateLiveReply(stdReply, c.kpi);
-      const pOk = evaluateLiveReply(proReply, c.kpi);
-      console.log(
-        `[${String(idx + 1).padStart(2, "0")}/20] ${cid} (${c.kpi.vertical}, ${c.kpi.lang}) -> ` +
-        `Standart: ${sOk.ok ? "PASS" : "FAIL(" + sOk.reasons.join(",") + ")"} | ` +
-        `Pro: ${pOk.ok ? "PASS" : "FAIL(" + pOk.reasons.join(",") + ")"}`
-      );
     }
-    if (batchStart + 2 < valIds.length) {
-      await new Promise((r) => setTimeout(r, 800));
+
+    const sOk = evaluateLiveReply(stdReply, c.kpi);
+    const pOk = evaluateLiveReply(proReply, c.kpi);
+    console.log(
+      `[${String(idx + 1).padStart(2, "0")}/20] ${cid} (${c.kpi.vertical}, ${c.kpi.lang}) -> ` +
+      `Standart: ${sOk.ok ? "PASS" : "FAIL(" + sOk.reasons.join(",") + ")"} | ` +
+      `Pro: ${pOk.ok ? "PASS" : "FAIL(" + pOk.reasons.join(",") + ")"}`
+    );
+    if (idx + 1 < valIds.length) {
+      await new Promise((r) => setTimeout(r, 8500));
     }
   }
 
