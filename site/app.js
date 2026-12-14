@@ -879,15 +879,18 @@
     openAuthModal("signup", subMsg);
   }
 
-  function maybePromptWhenAllGuestLimitsUsed(quota) {
+  function maybePromptOnGuestLimitReached(quota, kind = "chat") {
     if (!quota || quota.signedIn || (authUser && accessToken)) return;
     const remChat = Number(quota.remainingPct?.chat ?? 100);
     const remUpload = Number(quota.remainingPct?.upload ?? 100);
-    if (remChat <= 0 && remUpload <= 0) {
+    const hitChat = kind === "chat" && remChat <= 0;
+    const hitUpload = kind === "upload" && remUpload <= 0;
+    if (hitChat || hitUpload) {
+      const hitKind = remChat <= 0 && remUpload <= 0 ? "all" : (hitUpload ? "upload" : "chat");
       setTimeout(() => {
         const modal = document.getElementById("auth-modal");
         if (!authUser && modal && modal.hidden) {
-          promptGuestAuthForLimit("all");
+          promptGuestAuthForLimit(hitKind);
         }
       }, 1100);
     }
@@ -1670,7 +1673,7 @@
               setMeruState(hasWarn ? "alert" : "positive", 3800);
               pushHistory("assistant", finalReply);
               box.scrollTop = box.scrollHeight;
-              maybePromptWhenAllGuestLimitsUsed(pkt.quota);
+              maybePromptOnGuestLimitReached(pkt.quota, "chat");
             } else if (evtName === "error") {
               finalized = true;
               setMeruState("alert", 4500);
@@ -1725,7 +1728,7 @@
           pushHistory("assistant", payload.reply || "");
           const box = document.getElementById("chat-messages");
           box.scrollTop = box.scrollHeight;
-          maybePromptWhenAllGuestLimitsUsed(payload.quota);
+          maybePromptOnGuestLimitReached(payload.quota, "chat");
           return;
         }
         if (payload.mode === "error" || payload.mode === "unavailable") {
@@ -1733,6 +1736,7 @@
           node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(payload.error)}</div>`;
           return;
         }
+        maybePromptOnGuestLimitReached(payload.quota, "chat");
         setMeruState("idle");
         node.remove();
       } catch (_) {
@@ -2037,7 +2041,7 @@
       pushHistory("assistant", `Analyzed uploaded file ${file.name}: ${payload.summary || ""}`);
       const box = document.getElementById("chat-messages");
       box.scrollTop = box.scrollHeight;
-      maybePromptWhenAllGuestLimitsUsed(payload.quota);
+      maybePromptOnGuestLimitReached(payload.quota, "upload");
     } catch (_) {
       node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>Could not process the uploaded file.</div>`;
     }
