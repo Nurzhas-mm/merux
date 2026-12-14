@@ -660,6 +660,163 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Competitive Advantage & Training Section */
+.compare-section {
+  padding: 4.5rem 1.5rem;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+}
+
+.compare-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.compare-head {
+  max-width: 760px;
+}
+
+.compare-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.compare-head h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.compare-head p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.compare-train-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.compare-train-num {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-train-card h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.compare-train-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.compare-table-wrap {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.compare-table-head {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 1.2fr;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  background: var(--bg-obsidian);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.compare-table-head span:last-child {
+  color: #6ee7b7;
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 1.2fr;
+  gap: 1rem;
+  padding: 1.05rem 1.4rem;
+  border-top: 1px solid var(--border);
+  align-items: start;
+  font-size: 0.9rem;
+  line-height: 1.52;
+}
+
+.compare-row-topic {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.compare-row-other {
+  color: var(--ink-3);
+}
+
+.compare-row-merux {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 920px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+  .compare-table-head {
+    display: none;
+  }
+  .compare-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding: 1.05rem 1.1rem;
+  }
+  .compare-row-other::before {
+    content: attr(data-other-label) ": ";
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .compare-row-merux::before {
+    content: attr(data-merux-label) ": ";
+    font-weight: 700;
+    color: var(--accent);
+  }
+}
+
 @media (max-width: 920px) {
   .qpanel-grid,
   .bento-inner {

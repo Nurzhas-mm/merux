@@ -34,6 +34,58 @@
         { dark: true, stat: "100%", title: "Точная математика в коде, без ошибок ИИ", text: "ИИ понимает живой текст и даёт советы, но каждое тенге выручки, себестоимости и остатков считает строгий движок." },
         { dark: false, stat: "30 сек", title: "Удобно с телефона прямо из WhatsApp", text: "Никаких мелких ячеек Excel на экране смартфона. Запишите сделку или загрузите чек за полминуты." }
       ],
+      compareSection: {
+        kicker: "Почему не обычный чат-бот",
+        title: "Чем Merux отличается от ChatGPT, Claude, Gemini и DeepSeek",
+        sub: "Универсальные нейросети отлично пишут тексты, но считают прибыль «в уме», путают закуп товара с расходом и додумывают цифры, когда в таблице не хватает данных. Мы собрали Merux специально под учёт и реальную торговлю.",
+        colTopic: "Что проверяем",
+        colOther: "ChatGPT, Claude, Gemini, DeepSeek",
+        colMerux: "Merux",
+        trainCards: [
+          {
+            stat: "2 500+ кейсов",
+            title: "Обучен на реальной торговле и услугах",
+            text: "Мы прогнали модели через 2 500 проверенных задач по 15 нишам: кофейни, СТО, салоны, стройматериалы и маркетплейсы со всеми типичными ловушками учёта."
+          },
+          {
+            stat: "SFT + DPO",
+            title: "Двухэтапное выравнивание без домыслов",
+            text: "Модель доучена на связке локальных кейсов и чистых финансовых отчётов, а затем откорректирована через DPO — она не смешивает прибыль с кассой и не гадает на пустых ячейках."
+          },
+          {
+            stat: "3 слоя защиты",
+            title: "Считает код, а не языковая модель",
+            text: "Перед ответом математику до тиына просчитывает серверный движок, а после ответа алгоритмы ещё раз сверяют каждую цифру с таблицей и профилем вашего магазина."
+          }
+        ],
+        rows: [
+          {
+            topic: "Арифметика и маржа",
+            other: "Складывает длинные таблицы в тексте — на десятках строк регулярно ошибается на тысячи тенге.",
+            merux: "Строки, дубликаты, скидки и комиссии считает код на сервере с точностью до тиына."
+          },
+          {
+            topic: "Прибыль vs свободные деньги",
+            other: "Часто списывает в убыток аванс за новую партию, покупку оборудования или тело кредита.",
+            merux: "Строго разделяет P&L (заработанная прибыль) и Cash Flow (деньги на счёте и кассовые разрывы)."
+          },
+          {
+            topic: "Таблицы из POS и локальные правила",
+            other: "Не знает комиссии Kaspi и Wolt, форму 910.00 (3%/4%), карго за кг и микс RU/KZ названий.",
+            merux: "Автоматически читает Kaspi, UMAG, Paloma365, iiko, 1С, МойСклад и Wildberries/Ozon и склеивает синонимы SKU."
+          },
+          {
+            topic: "Если в файле не хватает данных",
+            other: "Всё равно напишет красивый ответ с выдуманной себестоимостью или средним курсом.",
+            merux: "Остановит расчёт, покажет уже известную выручку и прямо перечислит, каких цифр не хватает."
+          },
+          {
+            topic: "Память о магазине",
+            other: "В каждом новом чате приходится заново объяснять налоги, кассу и закупочные цены.",
+            merux: "Запоминает ваш профиль, тарифы каналов и старый закуп — и сама предупреждает, если поставщик поднял цену."
+          }
+        ]
+      },
       pulse: [
         ["< 3 сек", "Разбор любой продажи"],
         ["QR и карты", "Авторасчёт комиссий"],
@@ -230,6 +282,58 @@
         { dark: true, stat: "100%", title: "Дәл есеп кодта — ИИ қателігінсіз", text: "ИИ мәтінді түсініп кеңес береді, ал әр теңге мен қойма қалдығын дәл формулалар есептейді." },
         { dark: false, stat: "30 сек", title: "Телефоннан WhatsApp арқылы оңай", text: "Смартфонда ұсақ Excel ұяшықтарын ашудың қажеті жоқ. Сатылымды 30 секундта тіркеңіз." }
       ],
+      compareSection: {
+        kicker: "Неге қарапайым чат-бот емес",
+        title: "Merux-тың ChatGPT, Claude, Gemini және DeepSeek-тен басты айырмашылығы",
+        sub: "Әмбебап ЖИ мәтінді жақсы жазғанымен, пайданы ойша есептеп шатасады, тауар сатып алуды шығынға қосады және кесте толық болмаса санды ойдан шығарады. Біз Merux-ты сауда мен қызмет саласының нақты есебіне бейімдеп құрдық.",
+        colTopic: "Не тексеріледі",
+        colOther: "ChatGPT, Claude, Gemini, DeepSeek",
+        colMerux: "Merux",
+        trainCards: [
+          {
+            stat: "2 500+ кейс",
+            title: "Нақты бизнес жағдайларында үйретілген",
+            text: "Модельдер 15 бағыттағы (кофейня, СТО, дүкен, клиника, маркетплейс) 2 500 тексерілген есеп пен жасырын қателіктер базасында дайындалды."
+          },
+          {
+            stat: "SFT + DPO",
+            title: "Екі сатылы оқыту — ойдан сан шығармайды",
+            text: "Жергілікті кейстер мен халықаралық қаржы есептері қосылып, кейін DPO арқылы реттелді: пайда мен кассаны шатастырмайды, дерек жетпесе болжам жасамайды."
+          },
+          {
+            stat: "3 қорғаныс қабаты",
+            title: "Санды ЖИ емес, сервер коды санайды",
+            text: "Жауап бермес бұрын әр тиынды дәл код есептейді, ал жауаптан кейін алгоритм барлық санды кестемен және дүкен профилімен қайта салыстырады."
+          }
+        ],
+        rows: [
+          {
+            topic: "Арифметика және маржа",
+            other: "Ұзын кестені мәтінмен қосып есептейді — ондаған жолда мыңдаған теңгеге жиі қателеседі.",
+            merux: "Барлық жолды, дубликатты, жеңілдікті және комиссияны сервер коды тиынға дейін есептейді."
+          },
+          {
+            topic: "Пайда мен кассадағы ақша",
+            other: "Жаңа тауарға алдын ала төлемді, жабдық алуды немесе несиенің негізгі қарызын жиі зиянға жазады.",
+            merux: "Таза пайда (P&L) мен шоттағы нақты ақша қозғалысын (Cash Flow) бөліп, кассалық алшақтықты дәл көрсетеді."
+          },
+          {
+            topic: "POS жүйелер мен жергілікті есеп",
+            other: "Kaspi мен Wolt комиссиясын, 910.00 нысанын (3%/4%), келіге карго және RU/KZ тауар атауларын білмейді.",
+            merux: "Kaspi, UMAG, Paloma365, iiko, 1С, МойСклад және WB/Ozon кестелерін танып, RU/KZ атауларын автоматты біріктіреді."
+          },
+          {
+            topic: "Кестеде дерек жетіспесе",
+            other: "Өзіндік құн немесе доллар бағамы болмаса да, шамалап пайда санап бере салады.",
+            merux: "Бос цифр ойлап таппайды: белгілі түсімді көрсетіп, нақты не жетіспейтінін тізіп береді."
+          },
+          {
+            topic: "Дүкен тарихын есте сақтау",
+            other: "Әр жаңа чатта салық режимін, комиссияны және бұрынғы бағаны қайта түсіндіру керек.",
+            merux: "Сіздің бизнес профиліңізді сақтап, жеткізуші бағаны көтерсе келесі есепте өзі ескертеді."
+          }
+        ]
+      },
       pulse: [
         ["< 3 сек", "Кез келген сатылымды талдау"],
         ["QR және карта", "Комиссияны автоесептеу"],
@@ -425,6 +529,58 @@
         { dark: true, stat: "100%", title: "Exact code math, zero AI hallucinations", text: "AI understands messy messages and writes plain advice, while deterministic code computes every tenge of profit and stock." },
         { dark: false, stat: "30 sec", title: "Built for phones, right from WhatsApp", text: "No pinching tiny spreadsheet cells on mobile. Log a sale or drop a receipt between customers." }
       ],
+      compareSection: {
+        kicker: "Beyond Generic Chatbots",
+        title: "Why Merux beats ChatGPT, Claude, Gemini, and DeepSeek on business numbers",
+        sub: "General chatbots write great prose, but they guess spreadsheet math in their head, confuse cash purchases with operating losses, and invent profit when key columns are missing. Merux is built specifically for real SME bookkeeping.",
+        colTopic: "What gets checked",
+        colOther: "ChatGPT, Claude, Gemini, DeepSeek",
+        colMerux: "Merux",
+        trainCards: [
+          {
+            stat: "2,500+ cases",
+            title: "Trained on 15 retail & service verticals",
+            text: "Fine-tuned on 2,500 math-verified cases across coffee shops, auto repair, clinics, beauty studios, and marketplaces with real accounting traps."
+          },
+          {
+            stat: "SFT + DPO",
+            title: "Two-stage alignment against hallucinations",
+            text: "Blended local merchant cases with verified open financial reports, then DPO-aligned so the model separates P&L from cash flow and refuses to guess missing inputs."
+          },
+          {
+            stat: "3-Layer Engine",
+            title: "Server code computes, AI explains",
+            text: "Every total, duplicate filter, and break-even price runs in exact server math before generation, then a post-check verifies every quoted figure."
+          }
+        ],
+        rows: [
+          {
+            topic: "Spreadsheet arithmetic",
+            other: "Adds numbers in token prediction—quietly drifts by thousands on multi-row tables.",
+            merux: "Computes every row, fee, discount, and return in exact integer server math."
+          },
+          {
+            topic: "Profit vs Cash Flow",
+            other: "Often subtracts inventory prepayments, equipment CapEx, or loan principal from net profit.",
+            merux: "Separates P&L operating profit from Cash Flow outflows and flags cash gaps clearly."
+          },
+          {
+            topic: "Local POS exports & taxes",
+            other: "Misses Kaspi/Wolt fee rules, 3%/4% simplified tax reserves, cargo-by-weight, and mixed RU/KZ SKU labels.",
+            merux: "Recognizes Kaspi, UMAG, Paloma365, iiko, 1C, MoySklad, and WB/Ozon columns and merges bilingual SKU aliases."
+          },
+          {
+            topic: "Incomplete tables",
+            other: "Assumes rough COGS or exchange rates to give a plausible-looking profit figure.",
+            merux: "Stops profit calculation, states only verified turnover, and lists the exact missing fields."
+          },
+          {
+            topic: "Business memory",
+            other: "Starts every new thread blank—forgetting your tax rate, channel fees, and supplier costs.",
+            merux: "Keeps your adaptive business profile and alerts you when supplier COGS quietly spikes across uploads."
+          }
+        ]
+      },
       pulse: [
         ["< 3 sec", "Plain-text sale parsing"],
         ["QR & Cards", "Automatic fee tracking"],
@@ -954,6 +1110,42 @@
           </div>
         </article>
       `).join("");
+    }
+
+    // Competitive Advantage & Model Training Comparison
+    const compareEl = document.getElementById("compare-content");
+    if (compareEl && c.compareSection) {
+      const cmp = c.compareSection;
+      compareEl.innerHTML = `
+        <div class="compare-head">
+          <span class="compare-kicker">${esc(cmp.kicker)}</span>
+          <h2 id="compare-title">${esc(cmp.title)}</h2>
+          <p>${esc(cmp.sub)}</p>
+        </div>
+        <div class="compare-grid">
+          ${cmp.trainCards.map((tc) => `
+            <article class="compare-train-card">
+              <div class="compare-train-num">${esc(tc.stat)}</div>
+              <h3>${esc(tc.title)}</h3>
+              <p>${esc(tc.text)}</p>
+            </article>
+          `).join("")}
+        </div>
+        <div class="compare-table-wrap">
+          <div class="compare-table-head">
+            <span>${esc(cmp.colTopic)}</span>
+            <span>${esc(cmp.colOther)}</span>
+            <span>${esc(cmp.colMerux)}</span>
+          </div>
+          ${cmp.rows.map((row) => `
+            <div class="compare-row">
+              <div class="compare-row-topic">${esc(row.topic)}</div>
+              <div class="compare-row-other" data-other-label="${esc(cmp.colOther)}">${esc(row.other)}</div>
+              <div class="compare-row-merux" data-merux-label="${esc(cmp.colMerux)}">${esc(row.merux)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
     }
 
     // Pulse strip
