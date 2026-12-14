@@ -1960,6 +1960,11 @@ function serveStatic(req, res, urlPath) {
   }
   const ROOT_ICON_MAP = {
     "/favicon.ico": "/site/merux-crystal-v5.ico",
+    "/merux-bot-v6.ico": "/site/merux-crystal-v5.ico",
+    "/merux-bot-16.png": "/site/merux-crystal-16.png",
+    "/merux-bot-32.png": "/site/merux-crystal-32.png",
+    "/merux-bot-64.png": "/site/merux-crystal-64.png",
+    "/merux-bot-180.png": "/site/merux-crystal-180.png",
     "/merux-crystal-v5.ico": "/site/merux-crystal-v5.ico",
     "/merux-crystal-16.png": "/site/merux-crystal-16.png",
     "/merux-crystal-32.png": "/site/merux-crystal-32.png",
@@ -2014,7 +2019,7 @@ function serveStatic(req, res, urlPath) {
     if (isCodeOrHtml) {
       headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
     } else if (isIcon) {
-      headers["Cache-Control"] = "public, max-age=3600";
+      headers["Cache-Control"] = "public, max-age=60, must-revalidate";
     }
     res.writeHead(200, headers);
     if (req.method === "HEAD") {

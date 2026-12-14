@@ -2609,10 +2609,10 @@
     if (!head) return;
     head.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach((el) => el.remove());
     const icons = [
-      { rel: "icon", type: "image/png", sizes: "32x32", href: "/merux-crystal-32.png?v=6" },
-      { rel: "icon", type: "image/png", sizes: "16x16", href: "/merux-crystal-16.png?v=6" },
-      { rel: "icon", type: "image/png", sizes: "64x64", href: "/merux-crystal-64.png?v=6" },
-      { rel: "shortcut icon", type: "image/x-icon", sizes: "any", href: "/merux-crystal-v5.ico?v=6" }
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/merux-bot-32.png" },
+      { rel: "icon", type: "image/png", sizes: "16x16", href: "/merux-bot-16.png" },
+      { rel: "icon", type: "image/png", sizes: "64x64", href: "/merux-bot-64.png" },
+      { rel: "shortcut icon", type: "image/x-icon", sizes: "any", href: "/merux-bot-v6.ico" }
     ];
     for (const ic of icons) {
       const link = document.createElement("link");
