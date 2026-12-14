@@ -9,7 +9,7 @@
       xlsx: "../profit_analytics_microbiz_tracker_v1.1_RU.xlsx",
       navFeatures: "Возможности",
       navAnalysis: "Аналитика",
-      navCompare: "Почему не ChatGPT",
+      navCompare: "Почему Merux",
       navLocal: "Для Казахстана",
       navCta: "Открыть ИИ-чат",
       heroTitle: "Узнайте, сколько бизнес зарабатывает на самом деле.",
