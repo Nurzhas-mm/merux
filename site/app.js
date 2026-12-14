@@ -786,7 +786,9 @@
   function updateAdminEntryVisibility() {
     const btn = document.getElementById("btn-open-admin");
     if (!btn) return;
-    btn.hidden = !isAdminOwner;
+    const show = Boolean(isAdminOwner && authUser && accessToken);
+    btn.hidden = !show;
+    btn.style.display = show ? "" : "none";
     const lbl = document.getElementById("lbl-open-admin");
     if (lbl) {
       lbl.textContent = lang === "KZ" ? "Админ-панель" : lang === "EN" ? "Admin Panel" : "Админ-панель";
@@ -855,15 +857,22 @@
   async function loadPlanLimits() {
     try {
       const res = await apiFetch("/api/limits");
-      if (!res.ok) return;
+      if (!res.ok) {
+        isAdminOwner = false;
+        updateAdminEntryVisibility();
+        return;
+      }
       const j = await res.json();
-      isAdminOwner = Boolean(j?.isOwner);
+      isAdminOwner = Boolean(j?.isOwner && authUser && accessToken);
       updateAdminEntryVisibility();
       if (j?.quota) {
         planQuota = j.quota;
         renderPlanQuota();
       }
-    } catch (_) {}
+    } catch (_) {
+      isAdminOwner = false;
+      updateAdminEntryVisibility();
+    }
   }
 
   function showToast(msg, isWarn = false) {

@@ -1918,11 +1918,19 @@ body {
 }
 
 /* Stealth Owner Admin Panel */
+[hidden] {
+  display: none !important;
+}
+
 .btn-admin-entry {
   color: var(--accent) !important;
   font-weight: 700 !important;
   background: var(--accent-soft) !important;
   border: 1px solid rgba(4, 120, 87, 0.22) !important;
+}
+
+.btn-admin-entry[hidden] {
+  display: none !important;
 }
 
 .admin-modal {
