@@ -17,8 +17,24 @@ import ExcelJS from "exceljs";
 import Busboy from "busboy";
 import yauzl from "yauzl";
 import { createClient } from "@supabase/supabase-js";
-import { preprocessFinanceTable, extractPromptFinanceParams } from "./lib/financePreprocess.mjs";
-import { retrieveFewShots, formatFewShotsBlock } from "./lib/fewShotRetriever.mjs";
+import {
+  preprocessFinanceTable,
+  extractPromptFinanceParams,
+  validateMathConsistency
+} from "./lib/financePreprocess.mjs";
+import {
+  normalizeBusinessProfile,
+  enrichProfileFromUpload,
+  enrichProfileFromChat,
+  formatBusinessProfileBlock
+} from "./lib/businessProfile.mjs";
+import {
+  classifyTask,
+  computeDeterministicTaskMetrics,
+  retrieveMultitaskFewShots,
+  formatMultitaskFewShotsBlock,
+  getTaskRulesBlock
+} from "./lib/taskRouter.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = __dirname;
@@ -549,7 +565,7 @@ const KZ_FINANCE_RULES = [
   `     * Unpaid B2B client invoices / deferred payment receivables (receivables_kzt)`,
   `     * Owner personal cash withdrawals / dividends (owner_draw_kzt — flag OWNER_DRAW_NOT_EXPENSE: explicitly state that personal owner draw is dividends/equity withdrawal, NOT an operating P&L expense!).`,
   `   - Formula: cash_flow = pnl_net_profit - stock_prepay_kzt - capex_kzt - receivables_kzt - owner_draw_kzt. Whenever cash_flow < 0 (CASH_GAP), explicitly call it a cash gap (кассовый разрыв / кассалық алшақтық) and list every non-P&L outflow causing it.`,
-  `4. ANOMALIES MANDATORY MENTION: Every anomaly present in VERIFIED_METRICS_JSON.anomalies (DUPLICATE_ROWS with ID & removed revenue, NEGATIVE_MARGIN_SKU with exact SKU name & loss, COGS_SPIKE with merged RU/KZ aliases & %, RETURN_DELIVERY_LOSS, CASH_SHORTAGE, OWNER_DRAW_NOT_EXPENSE, CASH_GAP) MUST be explicitly named in your reply.`,
+  `4. ANOMALIES MANDATORY MENTION: Every anomaly present in VERIFIED_METRICS_JSON.anomalies (DUPLICATE_ROWS with ID & removed revenue, NEGATIVE_MARGIN_SKU with exact SKU name, exact channel name when channel !== "ALL" e.g. Wolt/Kaspi, & loss, COGS_SPIKE with merged RU/KZ aliases & %, RETURN_DELIVERY_LOSS, CASH_SHORTAGE, OWNER_DRAW_NOT_EXPENSE, CASH_GAP) MUST be explicitly named in your reply.`,
   `5. RESPONSE STRUCTURE: (1) Executive verdict in 1-2 lines quoting exact P&L Net Profit (pnl_net_profit), margin %, and exact Net Cash Flow (cash_flow); (2) Key P&L breakdown + Cash Flow bridge; (3) Problematic SKUs & detected traps/anomalies; (4) 2-3 concrete actions.`
 ].join("\n");
 
@@ -561,15 +577,25 @@ const PRO_DEEP_DIAGNOSTICS_RULES = [
 
 function detectEffectiveLang(explicitLang, promptText = "") {
   const s = String(promptText || "");
-  if (/таза\s+пайданы|ақша\s+ағынын|шығынды\s+тауарлар|есептеп/i.test(s)) return "KZ";
+  if (/таза\s+пайданы|ақша\s+ағынын|шығынды\s+тауарлар|есептеп|жүйесінен\s+алынған|қаңтарда\s+сұраныс|жартыжылдық\s+түсім/i.test(s)) return "KZ";
   if (["RU", "KZ", "EN"].includes(explicitLang)) return explicitLang;
   return "RU";
 }
 
-function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "standart", promptText = "") {
-  const effectiveLang = detectEffectiveLang(lang, promptText);
+function buildSystemPrompt(
+  lang,
+  data,
+  metrics,
+  verifiedMetrics = null,
+  tier = "standart",
+  promptText = "",
+  taskInfo = null,
+  businessProfile = null
+) {
+  const effectiveLang = taskInfo?.replyLang || detectEffectiveLang(lang, promptText);
   const langName = langNameOf(effectiveLang);
   const isPro = tier === "pro";
+  const taskType = taskInfo?.task_type || "pnl_diagnosis";
   const catalog = (data?.inventory || [])
     .map((p) => `- ${p.name} (SKU: ${p.sku}, cost: ${p.cost} KZT, default price: ${p.defaultPrice || p.cost * 2} KZT)`)
     .join("\n");
@@ -581,23 +607,32 @@ function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "
   const parts = [
     `You are Merux, a sharp, plain-language AI financial analyst for small and medium business owners in Kazakhstan.`,
     `Always respond strictly in ${langName}. Be concise, practical, and exact with every number.`,
-    KZ_FINANCE_RULES
+    KZ_FINANCE_RULES,
+    getTaskRulesBlock(taskType, isPro)
   ];
 
-  if (isPro) {
+  if (isPro && taskType === "pnl_diagnosis") {
     parts.push(PRO_DEEP_DIAGNOSTICS_RULES);
   }
 
-  // Dynamic leakage-free Few-Shot examples from the 80-case training bank (1-shot for Standart/compact-Pro, 2-shot when Pro has higher token cap)
-  if (verifiedMetrics || /прибыль|cash\s*flow|касс|марж|пайда|убыт/i.test(promptText)) {
-    const groqFreeTpm = isPro && /groq\.com/i.test(process.env.QWEN_BASE_URL || "");
-    const shots = retrieveFewShots({
+  // Layer 2: Adaptive Workspace Business Profile (<= 250 tokens)
+  const profileBlock = formatBusinessProfileBlock(businessProfile || data?.business_profile);
+  if (profileBlock) {
+    parts.push(``, profileBlock);
+  }
+
+  // Layer 3 Online: Leakage-free Multitask Few-Shot RAG (1 best shot for Standart, 2 compact shots for Pro)
+  const groqFreeTpm = isPro && /groq\.com/i.test(process.env.QWEN_BASE_URL || "");
+  const shouldRetrieveShots = Boolean(verifiedMetrics) || taskType !== "pnl_diagnosis" || /прибыль|cash\s*flow|касс|марж|пайда|убыт|кредит|910|юнит/i.test(promptText);
+  if (shouldRetrieveShots) {
+    const shots = retrieveMultitaskFewShots({
+      taskInfo: taskInfo || { task_type: taskType, lang: effectiveLang.toLowerCase(), replyLang: effectiveLang, vertical: businessProfile?.vertical || "general" },
       verifiedMetrics,
       promptText,
-      lang: effectiveLang,
-      k: isPro && !groqFreeTpm ? 2 : 1
+      k: isPro ? 2 : 1,
+      compact: groqFreeTpm
     });
-    const shotsBlock = formatFewShotsBlock(shots);
+    const shotsBlock = formatMultitaskFewShotsBlock(shots);
     if (shotsBlock) {
       parts.push(``, shotsBlock);
     }
@@ -607,7 +642,7 @@ function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "
 
   if (verifiedMetrics) {
     // Keep VERIFIED_METRICS_JSON compact when Pro runs under tight token-per-minute limits (e.g., Groq 8k TPM)
-    const compactVm = isPro && JSON.stringify(verifiedMetrics).length > 2200
+    const compactVm = isPro && verifiedMetrics.by_sku && JSON.stringify(verifiedMetrics).length > 2200
       ? {
           rev: verifiedMetrics.rev,
           cogs: verifiedMetrics.cogs,
@@ -619,6 +654,8 @@ function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "
           opex_kzt: verifiedMetrics.opex_kzt,
           waste_kzt: verifiedMetrics.waste_kzt,
           cash_shortage_kzt: verifiedMetrics.cash_shortage_kzt,
+          loan_interest_kzt: verifiedMetrics.loan_interest_kzt,
+          loan_principal_kzt: verifiedMetrics.loan_principal_kzt,
           pnl_net_profit: verifiedMetrics.pnl_net_profit,
           pnl_margin_pct: verifiedMetrics.pnl_margin_pct,
           stock_prepay_kzt: verifiedMetrics.stock_prepay_kzt,
@@ -626,6 +663,8 @@ function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "
           receivables_kzt: verifiedMetrics.receivables_kzt,
           owner_draw_kzt: verifiedMetrics.owner_draw_kzt,
           cash_flow: verifiedMetrics.cash_flow,
+          data_quality_alert: verifiedMetrics.data_quality_alert,
+          missing_required_inputs: verifiedMetrics.missing_required_inputs,
           dup_removed_count: verifiedMetrics.dup_removed_count,
           dup_removed_rev: verifiedMetrics.dup_removed_rev,
           params_used: verifiedMetrics.params_used,
@@ -634,11 +673,15 @@ function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "
           top_skus: (verifiedMetrics.by_sku || []).slice(0, 6).map((s) => ({
             sku: s.sku, rev: s.rev, cogs: s.cogs, fees: s.fees, contribution: s.contribution
           })),
+          by_channel: (verifiedMetrics.by_channel || []).map((c) => ({
+            channel: c.channel, rev: c.rev, fees: c.fees, contribution: c.contribution
+          })),
+          negative_sku_channels: verifiedMetrics.negative_sku_channels,
           anomalies: verifiedMetrics.anomalies
         }
       : verifiedMetrics;
     parts.push(
-      `VERIFIED_METRICS_JSON (deterministic server calculation from uploaded table — TRUST 100%):`,
+      `VERIFIED_METRICS_JSON (deterministic server calculation — TRUST 100%):`,
       JSON.stringify(compactVm)
     );
   } else {
@@ -669,7 +712,9 @@ function buildSystemPrompt(lang, data, metrics, verifiedMetrics = null, tier = "
     ``,
     `Return ONLY a valid JSON object matching this exact schema (no markdown fences):`,
     `{`,
-    `  "reply": "Clear, structured financial response in ${langName} following the 4-part structure above.",`,
+    taskType === "schema_mapping"
+      ? `  "reply": "Strict JSON string with detected_source, column_mapping, ignored_columns, sku_alias_warning, missing_required_inputs",`
+      : `  "reply": "Clear, structured financial response in ${langName} following the rules above.",`,
     `  "actions": [`,
     `    // Include ONLY if the user explicitly asks to log or modify a transaction:`,
     `    // New sale:        {"type":"sale","product":"Exact catalog name","qty":1,"price":6500,"discount":0,"method":"QR","fee":62}`,
@@ -691,12 +736,18 @@ function normalizeExtractedJsonObj(obj, fallbackText) {
   if (!obj || typeof obj !== "object") {
     return { reply: fallbackText || "Done.", actions: [], highlights: [] };
   }
-  // Unwrap accidental double-nested {"reply": {"reply": "..."}} from open-weight JSON modes
+  // Unwrap accidental double-nested {"reply": {"reply": "..."}} or structured object reply (e.g. schema_mapping)
   let replyVal = obj.reply;
   if (replyVal && typeof replyVal === "object" && typeof replyVal.reply === "string") {
     replyVal = replyVal.reply;
+  } else if (replyVal && typeof replyVal === "object") {
+    replyVal = JSON.stringify(replyVal, null, 2);
   } else if (typeof replyVal !== "string") {
-    replyVal = typeof obj.summary === "string" ? obj.summary : (fallbackText || "");
+    if (obj.detected_source && obj.column_mapping) {
+      replyVal = JSON.stringify(obj, null, 2);
+    } else {
+      replyVal = typeof obj.summary === "string" ? obj.summary : (fallbackText || "");
+    }
   }
   return {
     ...obj,
@@ -2255,12 +2306,44 @@ const server = http.createServer(async (req, res) => {
     let reqLang = "RU";
     try {
       const body = await readJsonBody(req, MAX_JSON_BYTES);
-      reqLang = detectEffectiveLang(["RU", "KZ", "EN"].includes(body.lang) ? body.lang : "RU", body.message || "");
+      const existingProfile = normalizeBusinessProfile(body.business_profile || body.data?.business_profile);
+      const updatedProfile = enrichProfileFromChat(existingProfile, body.message || "");
+
       let verifiedMetrics = body.verified_metrics || null;
       if (!verifiedMetrics && body.table && Array.isArray(body.table.headers) && Array.isArray(body.table.rows)) {
-        verifiedMetrics = preprocessFinanceTable(body.table.headers, body.table.rows, { promptText: body.message || "" });
+        verifiedMetrics = preprocessFinanceTable(body.table.headers, body.table.rows, {
+          promptText: body.message || "",
+          businessProfile: updatedProfile
+        });
       }
-      const sysPrompt = buildSystemPrompt(reqLang, body.data, body.metrics, verifiedMetrics, planKey, body.message || "");
+
+      const taskInfo = classifyTask({
+        message: body.message || "",
+        history: body.history || [],
+        verifiedMetrics,
+        explicitLang: ["RU", "KZ", "EN"].includes(body.lang) ? body.lang : "RU",
+        businessProfile: updatedProfile
+      });
+      reqLang = taskInfo.replyLang || detectEffectiveLang(["RU", "KZ", "EN"].includes(body.lang) ? body.lang : "RU", body.message || "");
+
+      const taskVerifiedMetrics = computeDeterministicTaskMetrics({
+        taskInfo,
+        message: body.message || "",
+        history: body.history || [],
+        verifiedMetrics
+      });
+      const effectiveVerified = taskVerifiedMetrics || verifiedMetrics;
+
+      const sysPrompt = buildSystemPrompt(
+        reqLang,
+        body.data,
+        body.metrics,
+        effectiveVerified,
+        planKey,
+        body.message || "",
+        taskInfo,
+        updatedProfile
+      );
       const wantsStream = Boolean(body.stream) || String(req.headers["accept"] || "").includes("text/event-stream");
 
       if (wantsStream && (useQwenPro || active.provider === "gemini")) {
@@ -2306,11 +2389,16 @@ const server = http.createServer(async (req, res) => {
             );
           }
           clearInterval(keepAlive);
+          const checkedStream = taskInfo.task_type === "schema_mapping"
+            ? { reply: streamed.reply || "" }
+            : validateMathConsistency(streamed.reply || "", effectiveVerified, reqLang);
           sendSse("done", {
             mode: "live",
-            reply: streamed.reply || "",
+            task_type: taskInfo.task_type,
+            reply: checkedStream.reply || "",
             actions: Array.isArray(streamed.actions) ? streamed.actions : [],
             highlights: Array.isArray(streamed.highlights) ? streamed.highlights : [],
+            business_profile: updatedProfile,
             quota: quotaCheck.quota
           });
           return res.end();
@@ -2346,11 +2434,17 @@ const server = http.createServer(async (req, res) => {
           : await callDeepSeek(active.model, sysPrompt, body.message || "", body.history, clientAbort.signal);
       }
 
+      const checkedJson = taskInfo.task_type === "schema_mapping"
+        ? { reply: result.reply || "" }
+        : validateMathConsistency(result.reply || "", effectiveVerified, reqLang);
+
       return sendJson(res, 200, {
         mode: "live",
-        reply: result.reply || "",
+        task_type: taskInfo.task_type,
+        reply: checkedJson.reply || "",
         actions: Array.isArray(result.actions) ? result.actions : [],
         highlights: Array.isArray(result.highlights) ? result.highlights : [],
+        business_profile: updatedProfile,
         quota: quotaCheck.quota
       });
     } catch (err) {
@@ -2480,7 +2574,11 @@ const server = http.createServer(async (req, res) => {
 
         const { headers, cleanRows, stats } = cleanTabularRows(rawRows);
         const nonEmptyAll = rawRows.filter((r) => r.some((cell) => String(cell || "").trim() !== ""));
-        const verifiedMetrics = headers.length ? preprocessFinanceTable(headers, nonEmptyAll.slice(1), { promptText: uploadPrompt }) : null;
+        const existingProfile = normalizeBusinessProfile(data?.business_profile);
+        const verifiedMetrics = headers.length
+          ? preprocessFinanceTable(headers, nonEmptyAll.slice(1), { promptText: uploadPrompt, businessProfile: existingProfile })
+          : null;
+        const updatedProfile = enrichProfileFromUpload(existingProfile, { headers, verifiedMetrics, promptText: uploadPrompt });
         const sample = cleanRows.slice(0, 40).map((r) => {
           const obj = {};
           headers.forEach((h, i) => { obj[h] = r[i]; });
@@ -2530,6 +2628,7 @@ const server = http.createServer(async (req, res) => {
           stats,
           quota: uploadQuota.quota,
           verified_metrics: verifiedMetrics,
+          business_profile: updatedProfile,
           summary: final.summary || "",
           extracted_actions: Array.isArray(final.extracted_actions) ? final.extracted_actions : [],
           anomalies: mergedAnomalies,

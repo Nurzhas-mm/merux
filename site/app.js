@@ -599,7 +599,8 @@
       inventory: [],
       sales: [],
       returns: [],
-      expenses: []
+      expenses: [],
+      business_profile: null
     };
   }
 
@@ -1389,6 +1390,10 @@
               const hlHtml = buildHighlightsHtml(pkt.highlights);
               bubble.innerHTML = `<span class="ai-tag">${esc(tagText)}</span>${hlHtml}<div class="stream-reply">${formatAiReplyHtml(finalReply)}</div>`;
               const hasWarn = Array.isArray(pkt.highlights) && pkt.highlights.some((h) => h.tone === "warn");
+              if (pkt.business_profile && typeof pkt.business_profile === "object") {
+                data.business_profile = pkt.business_profile;
+                saveData();
+              }
               setMeruState(hasWarn ? "alert" : "positive", 3800);
               pushHistory("assistant", finalReply);
               box.scrollTop = box.scrollHeight;
@@ -1431,6 +1436,10 @@
         const payload = await res.json();
         if (payload.quota) { planQuota = payload.quota; renderPlanQuota(); }
         if (payload.mode === "live") {
+          if (payload.business_profile && typeof payload.business_profile === "object") {
+            data.business_profile = payload.business_profile;
+            saveData();
+          }
           const updated = applyAiActions(payload.actions);
           const updatedTxt = lang === "KZ" ? "Деректер жаңартылды" : lang === "EN" ? "Data Updated" : "Данные обновлены";
           const tagText = updated ? `Merux · ${updatedTxt}` : "Merux";
@@ -1687,6 +1696,10 @@
         setMeruState("alert", 4500);
         node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>${esc(payload.error || "Upload failed")}</div>`;
         return;
+      }
+      if (payload.business_profile && typeof payload.business_profile === "object") {
+        data.business_profile = payload.business_profile;
+        saveData();
       }
       setMeruState(Array.isArray(payload.anomalies) && payload.anomalies.length ? "alert" : "positive", 4000);
 

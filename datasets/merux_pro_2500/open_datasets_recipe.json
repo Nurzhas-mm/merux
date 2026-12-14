@@ -1,0 +1,40 @@
+{
+  "description": "Curated commercial-safe (MIT / Apache 2.0) open datasets to blend with Merux KZ SME dataset for QLoRA fine-tuning.",
+  "recommended_total_sft_size": "5,000 - 15,000 high-signal examples (avoid millions of repetitive rows to prevent model collapse)",
+  "recommended_mix": [
+    {
+      "name": "Merux KZ SME Multi-Task Pack (included)",
+      "share_pct": 55,
+      "license": "Proprietary (Merux)",
+      "role": "Kaspi/Wolt/POS rules, RU/KZ mix, P&L vs Cash Flow, Form 910.00, refusals"
+    },
+    {
+      "name": "TheFinAI/en-convfinqa (ConvFinQA)",
+      "source": "https://huggingface.co/datasets/TheFinAI/en-convfinqa",
+      "share_pct": 15,
+      "license": "MIT",
+      "role": "Multi-turn numerical reasoning chains over real financial tables"
+    },
+    {
+      "name": "FinQA / DocFinQA",
+      "source": "https://huggingface.co/datasets/kensho/DocFinQA",
+      "share_pct": 10,
+      "license": "MIT",
+      "role": "Multi-step arithmetic programs over real corporate financial reports"
+    },
+    {
+      "name": "Josephgflowers/Finance-Instruct-500k (curated 1-2k sample)",
+      "source": "https://huggingface.co/datasets/Josephgflowers/Finance-Instruct-500k",
+      "share_pct": 10,
+      "license": "Apache-2.0",
+      "role": "Broad financial concepts, ratios, and advisory fluency"
+    },
+    {
+      "name": "Kaggle Small Business Financial Dataset & Retail POS",
+      "source": "https://www.kaggle.com/datasets/gabriellecharlton/coffee-shop-financial-dataset-synthetic-2022-2023",
+      "share_pct": 10,
+      "license": "MIT",
+      "role": "Multi-account bookkeeping, payroll, and raw retail POS CSV structures"
+    }
+  ]
+}

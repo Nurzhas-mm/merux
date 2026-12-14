@@ -1,0 +1,1074 @@
+{
+  "version": "merux_pro_2500_v1",
+  "generated_at": "2026-12-14T11:02:09.926Z",
+  "train_count": 2250,
+  "val_count": 250,
+  "leakage_verified": true,
+  "examples_count": 46,
+  "examples": [
+    {
+      "id": "mx_pro_2346",
+      "task_type": "cashflow_forecast_910",
+      "lang": "kz",
+      "vertical": "flowers_gifts",
+      "sub_type": "general",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Жыл қорытындысы (цветочный и подарки): желтоқсан түсімі 22 000 000 ₸, жартыжылдық түсім (910.00 нысаны, 4%) — 111 600 000 ₸. Қаңтарда сұраныс -25% төмендейді деп күтілуде (жалпы маржа 45%, тұрақты шығындар 6 390 000 ₸). Қазір шотта 7 780 000 ₸ бар. Қаңтарда кассалық алшақтыққа түспей, иесі қанша дивиденд ала алады (қауіпсіздік қоры — 3 200 000 ₸)?"
+        },
+        {
+          "role": "assistant",
+          "content": "Қауіпсіз дивиденд лимиті: **116 000 ₸**.\n\nЕсеп:\n- 910.00 нысаны бойынша салық резерві (4%): **-4 464 000 ₸**\n- Қаңтар стресс-тесті (-25%): түсім 16 500 000 ₸, жалпы пайда 7 425 000 ₸, OpEx 6 390 000 ₸, салық 660 000 ₸ → қаңтар нәтижесі: **375 000 ₸**\n- Міндетті резервтер жиынтығы: 4 464 000 (салық) + 0 (қаңтар минусын жабу) + 3 200 000 (буфер) = 7 664 000 ₸\n- Шоттағы қалдықтан бос ақша: 7 780 000 − 7 664 000 = **116 000 ₸**."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2131",
+      "task_type": "cashflow_forecast_910",
+      "lang": "kz",
+      "vertical": "horeca_coffee",
+      "sub_type": "general",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Жыл қорытындысы (кофейня и пекарня): желтоқсан түсімі 8 300 000 ₸, жартыжылдық түсім (910.00 нысаны, 3%) — 37 400 000 ₸. Қаңтарда сұраныс -35% төмендейді деп күтілуде (жалпы маржа 45%, тұрақты шығындар 2 360 000 ₸). Қазір шотта 3 630 000 ₸ бар. Қаңтарда кассалық алшақтыққа түспей, иесі қанша дивиденд ала алады (қауіпсіздік қоры — 1 180 000 ₸)?"
+        },
+        {
+          "role": "assistant",
+          "content": "Қауіпсіз дивиденд лимиті: **1 233 900 ₸**.\n\nЕсеп:\n- 910.00 нысаны бойынша салық резерві (3%): **-1 122 000 ₸**\n- Қаңтар стресс-тесті (-35%): түсім 5 395 000 ₸, жалпы пайда 2 427 750 ₸, OpEx 2 360 000 ₸, салық 161 850 ₸ → қаңтар нәтижесі: **-94 100 ₸**\n- Міндетті резервтер жиынтығы: 1 122 000 (салық) + 94 100 (қаңтар минусын жабу) + 1 180 000 (буфер) = 2 396 100 ₸\n- Шоттағы қалдықтан бос ақша: 3 630 000 − 2 396 100 = **1 233 900 ₸**."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2229",
+      "task_type": "cashflow_forecast_910",
+      "lang": "kz",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "general",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Жыл қорытындысы (косметика и уход): желтоқсан түсімі 10 900 000 ₸, жартыжылдық түсім (910.00 нысаны, 4%) — 47 400 000 ₸. Қаңтарда сұраныс -25% төмендейді деп күтілуде (жалпы маржа 45%, тұрақты шығындар 3 410 000 ₸). Қазір шотта 5 400 000 ₸ бар. Қаңтарда кассалық алшақтыққа түспей, иесі қанша дивиденд ала алады (қауіпсіздік қоры — 1 700 000 ₸)?"
+        },
+        {
+          "role": "assistant",
+          "content": "Қауіпсіз дивиденд лимиті: **1 745 750 ₸**.\n\nЕсеп:\n- 910.00 нысаны бойынша салық резерві (4%): **-1 896 000 ₸**\n- Қаңтар стресс-тесті (-25%): түсім 8 175 000 ₸, жалпы пайда 3 678 750 ₸, OpEx 3 410 000 ₸, салық 327 000 ₸ → қаңтар нәтижесі: **-58 250 ₸**\n- Міндетті резервтер жиынтығы: 1 896 000 (салық) + 58 250 (қаңтар минусын жабу) + 1 700 000 (буфер) = 3 654 250 ₸\n- Шоттағы қалдықтан бос ақша: 5 400 000 − 3 654 250 = **1 745 750 ₸**."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2214",
+      "task_type": "cashflow_forecast_910",
+      "lang": "ru",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "general",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Итоги года (косметика и уход): декабрьская выручка 8 900 000 ₸, оборот за полугодие под форму 910.00 (3%) — 48 000 000 ₸. В январе ждём сезонный спад -25% (валовая маржа 40%, фиксированный OpEx 2 250 000 ₸). На счёте сейчас лежит 3 860 000 ₸. Сколько можно безопасно забрать дивидендами, оставив подушку безопасности 1 120 000 ₸?"
+        },
+        {
+          "role": "assistant",
+          "content": "Безопасная сумма дивидендов на праздники: **1 300 000 ₸**.\n\nРасчёт защищённого остатка:\n- Резерв под налог 910.00 (3% от 48 000 000 ₸): **1 440 000 ₸**\n- Прогноз января (спад -25%): выручка 6 675 000 ₸, валовая прибыль 2 670 000 ₸, OpEx 2 250 000 ₸, налог 200 250 ₸ → итог января: **219 750 ₸**\n- Покрытие январского дефицита: 0 ₸ · Подушка безопасности: 1 120 000 ₸\n- Свободный остаток к выводу: 3 860 000 − 1 440 000 − 0 − 1 120 000 = **1 300 000 ₸**.\n\nСовет: сразу переведите 1 440 000 ₸ на отдельный налоговый субсчёт, чтобы случайно не потратить деньги КГД в январе."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2244",
+      "task_type": "cashflow_forecast_910",
+      "lang": "ru",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "general",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Итоги года (косметика и уход): декабрьская выручка 9 500 000 ₸, оборот за полугодие под форму 910.00 (3%) — 45 600 000 ₸. В январе ждём сезонный спад -25% (валовая маржа 45%, фиксированный OpEx 3 180 000 ₸). На счёте сейчас лежит 3 800 000 ₸. Сколько можно безопасно забрать дивидендами, оставив подушку безопасности 1 590 000 ₸?"
+        },
+        {
+          "role": "assistant",
+          "content": "Безопасная сумма дивидендов на праздники: **654 500 ₸**.\n\nРасчёт защищённого остатка:\n- Резерв под налог 910.00 (3% от 45 600 000 ₸): **1 368 000 ₸**\n- Прогноз января (спад -25%): выручка 7 125 000 ₸, валовая прибыль 3 206 250 ₸, OpEx 3 180 000 ₸, налог 213 750 ₸ → итог января: **-187 500 ₸**\n- Покрытие январского дефицита: 187 500 ₸ · Подушка безопасности: 1 590 000 ₸\n- Свободный остаток к выводу: 3 800 000 − 1 368 000 − 187 500 − 1 590 000 = **654 500 ₸**.\n\nСовет: сразу переведите 1 368 000 ₸ на отдельный налоговый субсчёт, чтобы случайно не потратить деньги КГД в январе."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2300",
+      "task_type": "cashflow_forecast_910",
+      "lang": "ru",
+      "vertical": "grocery_ecomarket",
+      "sub_type": "general",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Итоги года (продуктовый мини-маркет): декабрьская выручка 19 400 000 ₸, оборот за полугодие под форму 910.00 (4%) — 89 700 000 ₸. В январе ждём сезонный спад -25% (валовая маржа 40%, фиксированный OpEx 4 830 000 ₸). На счёте сейчас лежит 7 050 000 ₸. Сколько можно безопасно забрать дивидендами, оставив подушку безопасности 2 420 000 ₸?"
+        },
+        {
+          "role": "assistant",
+          "content": "Безопасная сумма дивидендов на праздники: **1 042 000 ₸**.\n\nРасчёт защищённого остатка:\n- Резерв под налог 910.00 (4% от 89 700 000 ₸): **3 588 000 ₸**\n- Прогноз января (спад -25%): выручка 14 550 000 ₸, валовая прибыль 5 820 000 ₸, OpEx 4 830 000 ₸, налог 582 000 ₸ → итог января: **408 000 ₸**\n- Покрытие январского дефицита: 0 ₸ · Подушка безопасности: 2 420 000 ₸\n- Свободный остаток к выводу: 7 050 000 − 3 588 000 − 0 − 2 420 000 = **1 042 000 ₸**.\n\nСовет: сразу переведите 3 588 000 ₸ на отдельный налоговый субсчёт, чтобы случайно не потратить деньги КГД в январе."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2416",
+      "task_type": "missing_data_refusal",
+      "lang": "en",
+      "vertical": "horeca_coffee",
+      "sub_type": "missing_fx_cargo",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": "missing_fx_cargo",
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 7080000.0, \"cogs\": null, \"data_quality_alert\": \"missing_fx_cargo\"}\n\nЗапрос клиента: Business (кофейня и пекарня): uploaded table shows 7 080 000 KZT revenue, however В файле указан закуп товаров из Китая в долларах и вес в кг, но не указаны курс USD/KZT и тариф карго за кг. Calculate my exact net profit."
+        },
+        {
+          "role": "assistant",
+          "content": "I cannot calculate an accurate net profit yet—**Merux does not guess missing financial figures**.\n\nVerified so far:\n- Gross reported revenue: **7 080 000 KZT**.\n\nRequired before computing P&L:\n1. Please provide: курс конвертации USD/KZT (или CNY/KZT) и ставку карго за кг.\nOnce you reply with these numbers or upload the updated sheet, I will immediately calculate your verified P&L and margin."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2379",
+      "task_type": "missing_data_refusal",
+      "lang": "en",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "mixed_personal_card",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": "mixed_personal_card",
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 29520000.0, \"cogs\": 14760000, \"data_quality_alert\": \"mixed_personal_card\"}\n\nЗапрос клиента: Business (косметика и уход): uploaded table shows 29 520 000 KZT revenue, however Загружена банковская выписка с личной карты владельца, где вперемешку идут оплаты от клиентов, переводы родственникам и покупки в супермаркете без пометок. Calculate my exact net profit."
+        },
+        {
+          "role": "assistant",
+          "content": "I cannot calculate an accurate net profit yet—**Merux does not guess missing financial figures**.\n\nVerified so far:\n- Gross reported revenue: **29 520 000 KZT**.\n\nRequired before computing P&L:\n1. Please provide: разметку деловых и личных операций (или чистую выгрузку с бизнес-счёта Kaspi Pay / кассы).\nOnce you reply with these numbers or upload the updated sheet, I will immediately calculate your verified P&L and margin."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2381",
+      "task_type": "missing_data_refusal",
+      "lang": "kz",
+      "vertical": "b2b_wholesale",
+      "sub_type": "missing_fx_cargo",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": "missing_fx_cargo",
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 8100000.0, \"cogs\": null, \"data_quality_alert\": \"missing_fx_cargo\"}\n\nЗапрос клиента: Біздің бизнес (оптовая дистрибуция): кестеде түсім 8 100 000 ₸ көрініп тұр. Мәселе: В файле указан закуп товаров из Китая в долларах и вес в кг, но не указаны курс USD/KZT и тариф карго за кг. Нақты таза пайданы дәл есептеп берші."
+        },
+        {
+          "role": "assistant",
+          "content": "Қазіргі деректермен нақты таза пайданы есептеу мүмкін емес — **Merux ойдан сан шығармайды**.\n\nНақты белгілі көрсеткіш:\n- Кестедегі түсім: **8 100 000 ₸**.\n\nДәл P&L есептеу үшін мына деректер жетіспейді:\n1. Жетіспейтін дерек: курс конвертации USD/KZT (или CNY/KZT) и ставку карго за кг.\n2. Осы мәліметтерді чатқа жазсаңыз немесе кестеге қоссаңыз, мен бірден нақты пайда мен шығынды позицияларды есептеп беремін."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2440",
+      "task_type": "missing_data_refusal",
+      "lang": "kz",
+      "vertical": "furniture_decor",
+      "sub_type": "missing_cogs",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": "missing_cogs",
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 8410000.0, \"cogs\": null, \"data_quality_alert\": \"missing_cogs\"}\n\nЗапрос клиента: Біздің бизнес (мебель и интерьер): кестеде түсім 8 410 000 ₸ көрініп тұр. Мәселе: Таблица содержит только выручку и количество продаж по Kaspi QR, но колонка себестоимости (COGS) полностью пуста. Нақты таза пайданы дәл есептеп берші."
+        },
+        {
+          "role": "assistant",
+          "content": "Қазіргі деректермен нақты таза пайданы есептеу мүмкін емес — **Merux ойдан сан шығармайды**.\n\nНақты белгілі көрсеткіш:\n- Кестедегі түсім: **8 410 000 ₸**.\n\nДәл P&L есептеу үшін мына деректер жетіспейді:\n1. Жетіспейтін дерек: себестоимость закупа (COGS) по каждому SKU или среднюю наценку, чтобы я не выдумывал чистую прибыль.\n2. Осы мәліметтерді чатқа жазсаңыз немесе кестеге қоссаңыз, мен бірден нақты пайда мен шығынды позицияларды есептеп беремін."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2432",
+      "task_type": "missing_data_refusal",
+      "lang": "kz",
+      "vertical": "fashion_showroom",
+      "sub_type": "missing_opex_tax",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": "missing_opex_tax",
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 10240000.0, \"cogs\": 5120000, \"data_quality_alert\": \"missing_opex_tax\"}\n\nЗапрос клиента: Біздің бизнес (шоурум одежды): кестеде түсім 10 240 000 ₸ көрініп тұр. Мәселе: Прислана выгрузка из Paloma365 с выручкой и фудкостом, но нет данных по аренде, зарплатам бариста, комиссиям Wolt и налоговому режиму. Нақты таза пайданы дәл есептеп берші."
+        },
+        {
+          "role": "assistant",
+          "content": "Қазіргі деректермен нақты таза пайданы есептеу мүмкін емес — **Merux ойдан сан шығармайды**.\n\nНақты белгілі көрсеткіш:\n- Кестедегі түсім: **10 240 000 ₸**.\n\nДәл P&L есептеу үшін мына деректер жетіспейді:\n1. Жетіспейтін дерек: постоянные расходы за месяц (аренда, ФОТ, коммуналка), ставки комиссий каналов и налоговый режим (3%/4% или ОУР).\n2. Осы мәліметтерді чатқа жазсаңыз немесе кестеге қоссаңыз, мен бірден нақты пайда мен шығынды позицияларды есептеп беремін."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2366",
+      "task_type": "missing_data_refusal",
+      "lang": "ru",
+      "vertical": "b2b_wholesale",
+      "sub_type": "missing_fx_cargo",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": "missing_fx_cargo",
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 4780000.0, \"cogs\": null, \"data_quality_alert\": \"missing_fx_cargo\"}\n\nЗапрос клиента: Вот выгрузка по нашему бизнесу (оптовая дистрибуция), выручка 4 780 000 ₸. Примечание парсера: В файле указан закуп товаров из Китая в долларах и вес в кг, но не указаны курс USD/KZT и тариф карго за кг. Посчитай точную чистую прибыль и маржу."
+        },
+        {
+          "role": "assistant",
+          "content": "Посчитать точную чистую прибыль прямо сейчас нельзя — **я не буду гадать и подставлять вымышленные цифры**.\n\nЧто уже подтверждено по файлу:\n- Выручка по выгрузке: **4 780 000 ₸**.\n\nЧто нужно дослать, чтобы расчёт был точным:\n1. Укажите курс конвертации USD/KZT (или CNY/KZT) и ставку карго за кг.\n2. Как только напишете эти данные в чат (даже текстом) или обновите таблицу, сразу соберу точный P&L, реальную маржу и карту утечек."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2455",
+      "task_type": "missing_data_refusal",
+      "lang": "ru",
+      "vertical": "furniture_decor",
+      "sub_type": "missing_cogs",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": "missing_cogs",
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 8830000.0, \"cogs\": null, \"data_quality_alert\": \"missing_cogs\"}\n\nЗапрос клиента: Вот выгрузка по нашему бизнесу (мебель и интерьер), выручка 8 830 000 ₸. Примечание парсера: Таблица содержит только выручку и количество продаж по Kaspi QR, но колонка себестоимости (COGS) полностью пуста. Посчитай точную чистую прибыль и маржу."
+        },
+        {
+          "role": "assistant",
+          "content": "Посчитать точную чистую прибыль прямо сейчас нельзя — **я не буду гадать и подставлять вымышленные цифры**.\n\nЧто уже подтверждено по файлу:\n- Выручка по выгрузке: **8 830 000 ₸**.\n\nЧто нужно дослать, чтобы расчёт был точным:\n1. Укажите себестоимость закупа (COGS) по каждому SKU или среднюю наценку, чтобы я не выдумывал чистую прибыль.\n2. Как только напишете эти данные в чат (даже текстом) или обновите таблицу, сразу соберу точный P&L, реальную маржу и карту утечек."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_2357",
+      "task_type": "missing_data_refusal",
+      "lang": "ru",
+      "vertical": "fashion_showroom",
+      "sub_type": "missing_opex_tax",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": "missing_opex_tax",
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 3590000.0, \"cogs\": 1795000, \"data_quality_alert\": \"missing_opex_tax\"}\n\nЗапрос клиента: Вот выгрузка по нашему бизнесу (шоурум одежды), выручка 3 590 000 ₸. Примечание парсера: Прислана выгрузка из Paloma365 с выручкой и фудкостом, но нет данных по аренде, зарплатам бариста, комиссиям Wolt и налоговому режиму. Посчитай точную чистую прибыль и маржу."
+        },
+        {
+          "role": "assistant",
+          "content": "Посчитать точную чистую прибыль прямо сейчас нельзя — **я не буду гадать и подставлять вымышленные цифры**.\n\nЧто уже подтверждено по файлу:\n- Выручка по выгрузке: **3 590 000 ₸**.\n\nЧто нужно дослать, чтобы расчёт был точным:\n1. Укажите постоянные расходы за месяц (аренда, ФОТ, коммуналка), ставки комиссий каналов и налоговый режим (3%/4% или ОУР).\n2. Как только напишете эти данные в чат (даже текстом) или обновите таблицу, сразу соберу точный P&L, реальную маржу и карту утечек."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0122",
+      "task_type": "pnl_diagnosis",
+      "lang": "en",
+      "vertical": "fashion_showroom",
+      "sub_type": "shortage_cashgap",
+      "traps": [
+        "b2b_receivables_gap",
+        "cash_shortage",
+        "cogs_spike",
+        "high_waste_spoilage",
+        "negative_margin_sku",
+        "owner_draw_confusion",
+        "pnl_vs_cashflow_capex",
+        "pnl_vs_cashflow_stock",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 60669000.0, \"cogs\": 32855800.0, \"fees\": 5172500.0, \"deliv\": 0, \"return_deliv_loss\": 0, \"ad_kzt\": 1860400.0, \"cash_pos\": 16761000.0, \"anomalies\": [{\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Костюм шерстяной\", \"val\": -1769000.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Пальто кашемир\", \"merged_aliases\": [\"Кашемир пальто\"], \"pct\": 19}]}\n\nЗапрос клиента: Sector: шоурум одежды (Шымкент, KZ). Simplified IP tax 4%. Monthly OpEx: rent 4 260 000 KZT, payroll 5 110 000 KZT, utilities 1 280 000 KZT. Write-offs/spoilage: 1 017 000 KZT. Actual counted cash in register: 16 398 000 KZT. Prepaid new inventory stock: 5 520 000 KZT. Equipment purchase (CapEx): 1 960 000 KZT. Unpaid B2B invoices (AR): 2 560 000 KZT. Owner withdrew 3 080 000 KZT personally (logged as OpEx—verify). Separate P&L net profit from Cash Flow and flag every profit leak."
+        },
+        {
+          "role": "assistant",
+          "content": "Operating Net Profit (P&L): 6 323 540 KZT (10.4% margin). Net Cash Flow: -6 796 460 KZT (Cash Gap).\n\nFinancial Breakdown:\n- Net Revenue: 60 669 000 KZT\n- COGS: 32 855 800 KZT | Channel Fees: 5 172 500 KZT | Ads: 1 860 400 KZT\n- Tax (4%): 2 426 760 KZT | OpEx: 10 650 000 KZT | Waste: 1 017 000 KZT | Cash Shortage: -363 000 KZT\n- P&L Net Profit: 6 323 540 KZT -> Cash Flow after balance-sheet items: -6 796 460 KZT\n\nAction Plan:\n1. Reprice or pause ads on loss-making SKU «Костюм шерстяной» (-1 769 000 KZT).\n2. Keep CapEx, stock prepayments, AR, loan principal, and owner draws strictly on the Cash Flow statement—never inside P&L OpEx.\n3. Audit supplier pricing and daily cash reconciliation."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0063",
+      "task_type": "pnl_diagnosis",
+      "lang": "en",
+      "vertical": "auto_parts",
+      "sub_type": "general_pnl",
+      "traps": [
+        "b2b_receivables_gap",
+        "cogs_spike",
+        "duplicate_row",
+        "high_waste_spoilage",
+        "negative_margin_sku",
+        "pnl_vs_cashflow_capex",
+        "pnl_vs_cashflow_stock",
+        "return_delivery_loss",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 86700000.0, \"cogs\": 39541900.0, \"fees\": 9482800.0, \"deliv\": 1440100.0, \"return_deliv_loss\": 309450.0, \"ad_kzt\": 0, \"cash_pos\": 24014000.0, \"anomalies\": [{\"type\": \"DUPLICATE_ROWS\", \"id\": \"ORD-4062\", \"removed_rev\": 6803000.0}, {\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Аккумулятор 60Ah\", \"val\": -2002800.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Масло моторное 5W-30 4л\", \"merged_aliases\": [\"Мотор майы 5W-30 (4л)\"], \"pct\": 19}, {\"type\": \"RETURN_DELIVERY_LOSS\", \"loss_kzt\": 309450.0}]}\n\nЗапрос клиента: Sector: автозапчасти и СТО (Караганда, KZ). Simplified IP tax 3%. Monthly OpEx: rent 5 340 000 KZT, payroll 6 410 000 KZT, utilities 1 600 000 KZT. Write-offs/spoilage: 1 889 000 KZT. Prepaid new inventory stock: 11 620 000 KZT. Equipment purchase (CapEx): 9 180 000 KZT. Unpaid B2B invoices (AR): 6 650 000 KZT. Separate P&L net profit from Cash Flow and flag every profit leak."
+        },
+        {
+          "role": "assistant",
+          "content": "Operating Net Profit (P&L): 18 395 200 KZT (21.2% margin). Net Cash Flow: -9 054 800 KZT (Cash Gap).\n\nFinancial Breakdown:\n- Net Revenue: 86 700 000 KZT (duplicate 6 803 000 KZT excluded)\n- COGS: 39 541 900 KZT | Channel Fees: 9 482 800 KZT | Delivery: 1 440 100 KZT (return loss: 309 450 KZT)\n- Tax (3%): 2 601 000 KZT | OpEx: 13 350 000 KZT | Waste: 1 889 000 KZT\n- P&L Net Profit: 18 395 200 KZT -> Cash Flow after balance-sheet items: -9 054 800 KZT\n\nAction Plan:\n1. Reprice or pause ads on loss-making SKU «Аккумулятор 60Ah» (-2 002 800 KZT).\n2. Keep CapEx, stock prepayments, AR, loan principal, and owner draws strictly on the Cash Flow statement—never inside P&L OpEx.\n3. Audit supplier pricing and daily cash reconciliation."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0232",
+      "task_type": "pnl_diagnosis",
+      "lang": "kz",
+      "vertical": "construction_tools",
+      "sub_type": "shortage_cashgap",
+      "traps": [
+        "cash_shortage",
+        "cogs_spike",
+        "high_waste_spoilage",
+        "loan_principal_not_pnl",
+        "negative_margin_sku",
+        "owner_draw_confusion",
+        "pnl_vs_cashflow_capex",
+        "pnl_vs_cashflow_stock",
+        "return_delivery_loss",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 65125000.0, \"cogs\": 43164200.0, \"fees\": 3040100.0, \"deliv\": 2598000.0, \"return_deliv_loss\": 861050.0, \"ad_kzt\": 2111200.0, \"cash_pos\": 11875000.0, \"anomalies\": [{\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Шуруповёрт 21V\", \"val\": -1136700.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Перфоратор SDS-Plus\", \"merged_aliases\": [\"Бұрағыш 21V\"], \"pct\": 16}, {\"type\": \"RETURN_DELIVERY_LOSS\", \"loss_kzt\": 861050.0}]}\n\nЗапрос клиента: Ниша: стройматериалы и инструмент (Актобе). Жеңілдетілген салық 4%. Тұрақты шығындар: жалдау 2 300 000 ₸, жалақы 2 760 000 ₸, басқа 690 000 ₸. Есептен шығару: 1 086 000 ₸. Кассадағы нақты қолма-қол ақша: 11 769 000 ₸. Жаңа тауарға алдын ала төлем: 3 680 000 ₸. Жабдық сатып алу (CapEx): 1 700 000 ₸. Иесі жеке қажетіне 2 320 000 ₸ алды (шығынға жазылған — тексер). Бизнес-несиенің негізгі қарызын өтеу: 1 530 000 ₸. P&L пайдасын, Cash Flow-ды және жасырын шығындарды есепте."
+        },
+        {
+          "role": "assistant",
+          "content": "Операциялық таза пайда (P&L): 4 664 500 ₸ (маржа 7.2%). Нақты ақша ағыны (Cash Flow): -4 565 500 ₸ (кассалық алшақтық).\n\nНегізгі есеп:\n- Таза түсім: 65 125 000 ₸\n- COGS: 43 164 200 ₸ · Комиссия: 3 040 100 ₸ · Жеткізу: 2 598 000 ₸ (қайтарым: 861 050 ₸) · Жарнама: 2 111 200 ₸\n- Салық 4%: 2 605 000 ₸ · OpEx: 5 750 000 ₸ · Списание: 1 086 000 ₸ · Касса жетіспеушілігі: -106 000 ₸\n- P&L таза пайда: 4 664 500 ₸ → Cash Flow: -4 565 500 ₸\n\nЛовушкалар мен ұсыныстар:\n1. «Шуруповёрт 21V» позициясы -1 136 700 ₸ шығын әкелуде — бағасын көтеру немесе акциядан алу керек.\n2. «Перфоратор SDS-Plus» сатып алу бағасы +16% өскен — жеткізушімен келіссөз жүргізіңіз.\n3. Иесінің алуы (2 320 000 ₸) мен несие негізгі қарызы P&L шығыны емес, тек Cash Flow оттогы."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0283",
+      "task_type": "pnl_diagnosis",
+      "lang": "kz",
+      "vertical": "pet_shop",
+      "sub_type": "general_pnl",
+      "traps": [
+        "cogs_spike",
+        "duplicate_row",
+        "high_waste_spoilage",
+        "loan_principal_not_pnl",
+        "negative_margin_sku",
+        "pnl_vs_cashflow_capex",
+        "pnl_vs_cashflow_stock",
+        "return_delivery_loss",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 32790000.0, \"cogs\": 16174300.0, \"fees\": 4476900.0, \"deliv\": 627800.0, \"return_deliv_loss\": 184000.0, \"ad_kzt\": 1417700.0, \"cash_pos\": 5226000.0, \"anomalies\": [{\"type\": \"DUPLICATE_ROWS\", \"id\": \"ORD-1343\", \"removed_rev\": 3230000.0}, {\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Наполнитель 15л\", \"val\": -768700.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Корм Premium 10кг\", \"merged_aliases\": [\"Мысық азығы 10кг\"], \"pct\": 16}, {\"type\": \"RETURN_DELIVERY_LOSS\", \"loss_kzt\": 184000.0}]}\n\nЗапрос клиента: Ниша: зоомагазин и ветклиника (Усть-Каменогорск). Жеңілдетілген салық 4%. Тұрақты шығындар: жалдау 1 780 000 ₸, жалақы 2 140 000 ₸, басқа 530 000 ₸. Есептен шығару: 679 000 ₸. Жаңа тауарға алдын ала төлем: 4 140 000 ₸. Жабдық сатып алу (CapEx): 1 450 000 ₸. Бизнес-несиенің негізгі қарызын өтеу: 1 130 000 ₸. P&L пайдасын, Cash Flow-ды және жасырын шығындарды есепте."
+        },
+        {
+          "role": "assistant",
+          "content": "Операциялық таза пайда (P&L): 3 652 700 ₸ (маржа 11.1%). Нақты ақша ағыны (Cash Flow): -3 067 300 ₸ (кассалық алшақтық).\n\nНегізгі есеп:\n- Таза түсім: 32 790 000 ₸ (дубликат -3 230 000 ₸ алынды)\n- COGS: 16 174 300 ₸ · Комиссия: 4 476 900 ₸ · Жеткізу: 627 800 ₸ (қайтарым: 184 000 ₸) · Жарнама: 1 417 700 ₸\n- Салық 4%: 1 311 600 ₸ · OpEx: 4 450 000 ₸ · Списание: 679 000 ₸\n- P&L таза пайда: 3 652 700 ₸ → Cash Flow: -3 067 300 ₸\n\nЛовушкалар мен ұсыныстар:\n1. «Наполнитель 15л» позициясы -768 700 ₸ шығын әкелуде — бағасын көтеру немесе акциядан алу керек.\n2. «Корм Premium 10кг» сатып алу бағасы +16% өскен — жеткізушімен келіссөз жүргізіңіз.\n3. Иесінің алуы (0 ₸) мен несие негізгі қарызы P&L шығыны емес, тек Cash Flow оттогы."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0071",
+      "task_type": "pnl_diagnosis",
+      "lang": "kz",
+      "vertical": "b2b_wholesale",
+      "sub_type": "shortage_cashgap",
+      "traps": [
+        "b2b_receivables_gap",
+        "cash_shortage",
+        "cogs_spike",
+        "duplicate_row",
+        "loan_principal_not_pnl",
+        "negative_margin_sku",
+        "owner_draw_confusion",
+        "pnl_vs_cashflow_stock",
+        "return_delivery_loss",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 78429000.0, \"cogs\": 38456700.0, \"fees\": 5368700.0, \"deliv\": 2073000.0, \"return_deliv_loss\": 508670.0, \"ad_kzt\": 2744900.0, \"cash_pos\": 9632000.0, \"anomalies\": [{\"type\": \"DUPLICATE_ROWS\", \"id\": \"ORD-6506\", \"removed_rev\": 12400000.0}, {\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Упаковка крафт (короб)\", \"val\": -2403800.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Кофе в зёрнах 1кг (опт)\", \"merged_aliases\": [\"Дәнді кофе 1кг\"], \"pct\": 22}, {\"type\": \"RETURN_DELIVERY_LOSS\", \"loss_kzt\": 508670.0}]}\n\nЗапрос клиента: Ниша: оптовая дистрибуция (Семей). Жеңілдетілген салық 3%. Тұрақты шығындар: жалдау 4 930 000 ₸, жалақы 5 920 000 ₸, басқа 1 480 000 ₸. Кассадағы нақты қолма-қол ақша: 9 286 000 ₸. Жаңа тауарға алдын ала төлем: 10 440 000 ₸. Заңды тұлғалардан дебиторлық берешек: 8 060 000 ₸. Иесі жеке қажетіне 3 430 000 ₸ алды (шығынға жазылған — тексер). Бизнес-несиенің негізгі қарызын өтеу: 2 830 000 ₸. P&L пайдасын, Cash Flow-ды және жасырын шығындарды есепте."
+        },
+        {
+          "role": "assistant",
+          "content": "Операциялық таза пайда (P&L): 14 756 830 ₸ (маржа 18.8%). Нақты ақша ағыны (Cash Flow): -10 003 170 ₸ (кассалық алшақтық).\n\nНегізгі есеп:\n- Таза түсім: 78 429 000 ₸ (дубликат -12 400 000 ₸ алынды)\n- COGS: 38 456 700 ₸ · Комиссия: 5 368 700 ₸ · Жеткізу: 2 073 000 ₸ (қайтарым: 508 670 ₸) · Жарнама: 2 744 900 ₸\n- Салық 3%: 2 352 870 ₸ · OpEx: 12 330 000 ₸ · Касса жетіспеушілігі: -346 000 ₸\n- P&L таза пайда: 14 756 830 ₸ → Cash Flow: -10 003 170 ₸\n\nЛовушкалар мен ұсыныстар:\n1. «Упаковка крафт (короб)» позициясы -2 403 800 ₸ шығын әкелуде — бағасын көтеру немесе акциядан алу керек.\n2. «Кофе в зёрнах 1кг (опт)» сатып алу бағасы +22% өскен — жеткізушімен келіссөз жүргізіңіз.\n3. Иесінің алуы (3 430 000 ₸) мен несие негізгі қарызы P&L шығыны емес, тек Cash Flow оттогы."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0472",
+      "task_type": "pnl_diagnosis",
+      "lang": "mixed",
+      "vertical": "construction_tools",
+      "sub_type": "shortage_cashgap",
+      "traps": [
+        "b2b_receivables_gap",
+        "cash_shortage",
+        "cogs_spike",
+        "duplicate_row",
+        "high_waste_spoilage",
+        "loan_principal_not_pnl",
+        "negative_margin_sku",
+        "owner_draw_confusion",
+        "pnl_vs_cashflow_capex",
+        "pnl_vs_cashflow_stock",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 66003000.0, \"cogs\": 32511100.0, \"fees\": 4677400.0, \"deliv\": 0, \"return_deliv_loss\": 0, \"ad_kzt\": 0, \"cash_pos\": 12061000.0, \"anomalies\": [{\"type\": \"DUPLICATE_ROWS\", \"id\": \"ORD-7447\", \"removed_rev\": 9729000.0}, {\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Шуруповёрт 21V\", \"val\": -856600.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Перфоратор SDS-Plus\", \"merged_aliases\": [\"Бұрағыш 21V\"], \"pct\": 22}]}\n\nЗапрос клиента: Проверь отчётность (стройматериалы и инструмент, г. Актобе, налог 3%): найди дыры в марже и объясни, что с деньгами на счёте. Постоянные расходы: аренда 6 960 000 ₸, ФОТ 8 360 000 ₸, коммуналка/прочее 2 090 000 ₸. Списания и брак: 745 000 ₸. По пересчёту в кассе наличными лежит 11 713 000 ₸. Оплатили поставщику 6 120 000 ₸ авансом за новую партию товара. Купили оборудование (CapEx) за 4 570 000 ₸. Отгрузили корпоративным клиентам с отсрочкой на 2 590 000 ₸ (оплаты ещё нет). Собственник забрал 1 850 000 ₸ себе и внёс это в расходы — проверь. Погасили тело бизнес-кредита на 1 660 000 ₸."
+        },
+        {
+          "role": "assistant",
+          "content": "Чистая операционная прибыль (P&L): 8 331 410 ₸ (маржа 12.6%). Чистый денежный поток (Cash Flow): -8 458 590 ₸ (кассовый разрыв).\n\nКлючевые цифры P&L и Cash Flow:\n- Чистая выручка: 66 003 000 ₸ (исключён дубль на 9 729 000 ₸)\n- COGS: 32 511 100 ₸ · Комиссии: 4 677 400 ₸\n- Налог 3%: 1 980 090 ₸ · OpEx: 17 410 000 ₸ · Списания: 745 000 ₸ · Недостача в кассе: -348 000 ₸ (учёт 12 061 000 ₸ vs факт 11 713 000 ₸)\n- Итого P&L: 8 331 410 ₸\n- Вне-P&L оттоки Cash Flow: аванс за сток -6 120 000 ₸, CapEx -4 570 000 ₸, дебиторка -2 590 000 ₸, дивиденды собственника -1 850 000 ₸ (не расход P&L!), тело кредита -1 660 000 ₸ (не расход P&L!) → Итого Cash Flow: -8 458 590 ₸\n\nПроблемные зоны и шаги:\n1. Позиция «Шуруповёрт 21V» уходит в минус (-856 600 ₸) — пересмотрите цену, скидку или канал продаж.\n2. По «Перфоратор SDS-Plus» (склеено с «Бұрағыш 21V») себестоимость выросла на +22% — зафиксируйте цены с поставщиком или пересчитайте прайс.\n3. Разделите операционный счёт и личные/инвестиционные платежи через платёжный календарь, чтобы не ловить кассовые разрывы."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0489",
+      "task_type": "pnl_diagnosis",
+      "lang": "mixed",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "general_pnl",
+      "traps": [
+        "b2b_receivables_gap",
+        "cogs_spike",
+        "duplicate_row",
+        "high_waste_spoilage",
+        "negative_margin_sku",
+        "owner_draw_confusion",
+        "pnl_vs_cashflow_capex",
+        "pnl_vs_cashflow_stock",
+        "return_delivery_loss",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 24759000.0, \"cogs\": 14708200.0, \"fees\": 1178000.0, \"deliv\": 623000.0, \"return_deliv_loss\": 209870.0, \"ad_kzt\": 1456500.0, \"cash_pos\": 7654000.0, \"anomalies\": [{\"type\": \"DUPLICATE_ROWS\", \"id\": \"ORD-9260\", \"removed_rev\": 4007000.0}, {\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Сыворотка Витамин C\", \"val\": -233100.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Крем с муцином\", \"merged_aliases\": [\"Муцин кремі\"], \"pct\": 19}, {\"type\": \"RETURN_DELIVERY_LOSS\", \"loss_kzt\": 209870.0}]}\n\nЗапрос клиента: Разбери финансы за месяц (косметика и уход, Актау). Упрощёнка 4%. Постоянные расходы: аренда 1 210 000 ₸, ФОТ 1 450 000 ₸, коммуналка/прочее 360 000 ₸. Списания и брак: 271 000 ₸. Оплатили поставщику 2 410 000 ₸ авансом за новую партию товара. Купили оборудование (CapEx) за 920 000 ₸. Отгрузили корпоративным клиентам с отсрочкой на 860 000 ₸ (оплаты ещё нет). Собственник забрал 770 000 ₸ себе и внёс это в расходы — проверь."
+        },
+        {
+          "role": "assistant",
+          "content": "Чистая операционная прибыль (P&L): 2 511 940 ₸ (маржа 10.1%). Чистый денежный поток (Cash Flow): -2 448 060 ₸ (кассовый разрыв).\n\nКлючевые цифры P&L и Cash Flow:\n- Чистая выручка: 24 759 000 ₸ (исключён дубль на 4 007 000 ₸)\n- COGS: 14 708 200 ₸ · Комиссии: 1 178 000 ₸ · Доставка: 623 000 ₸ (сгорело на возвратах: 209 870 ₸) · Реклама: 1 456 500 ₸\n- Налог 4%: 990 360 ₸ · OpEx: 3 020 000 ₸ · Списания: 271 000 ₸\n- Итого P&L: 2 511 940 ₸\n- Вне-P&L оттоки Cash Flow: аванс за сток -2 410 000 ₸, CapEx -920 000 ₸, дебиторка -860 000 ₸, дивиденды собственника -770 000 ₸ (не расход P&L!) → Итого Cash Flow: -2 448 060 ₸\n\nПроблемные зоны и шаги:\n1. Позиция «Сыворотка Витамин C» уходит в минус (-233 100 ₸) — пересмотрите цену, скидку или канал продаж.\n2. По «Крем с муцином» (склеено с «Муцин кремі») себестоимость выросла на +19% — зафиксируйте цены с поставщиком или пересчитайте прайс.\n3. Разделите операционный счёт и личные/инвестиционные платежи через платёжный календарь, чтобы не ловить кассовые разрывы."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0512",
+      "task_type": "pnl_diagnosis",
+      "lang": "mixed",
+      "vertical": "fashion_showroom",
+      "sub_type": "shortage_cashgap",
+      "traps": [
+        "b2b_receivables_gap",
+        "cash_shortage",
+        "cogs_spike",
+        "high_waste_spoilage",
+        "loan_principal_not_pnl",
+        "negative_margin_sku",
+        "owner_draw_confusion",
+        "pnl_vs_cashflow_capex",
+        "return_delivery_loss",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 11909000.0, \"cogs\": 5781900.0, \"fees\": 1255700.0, \"deliv\": 269700.0, \"return_deliv_loss\": 92390.0, \"ad_kzt\": 248800.0, \"cash_pos\": 3491000.0, \"anomalies\": [{\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Костюм шерстяной\", \"val\": -374800.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Пальто кашемир\", \"merged_aliases\": [\"Кашемир пальто\"], \"pct\": 22}, {\"type\": \"RETURN_DELIVERY_LOSS\", \"loss_kzt\": 92390.0}]}\n\nЗапрос клиента: Разбери финансы за месяц (шоурум одежды, Костанай). Упрощёнка 4%. Постоянные расходы: аренда 890 000 ₸, ФОТ 1 070 000 ₸, коммуналка/прочее 270 000 ₸. Списания и брак: 158 000 ₸. По пересчёту в кассе наличными лежит 3 212 000 ₸. Купили оборудование (CapEx) за 590 000 ₸. Отгрузили корпоративным клиентам с отсрочкой на 610 000 ₸ (оплаты ещё нет). Собственник забрал 300 000 ₸ себе и внёс это в расходы — проверь. Погасили тело бизнес-кредита на 240 000 ₸."
+        },
+        {
+          "role": "assistant",
+          "content": "Чистая операционная прибыль (P&L): 1 209 540 ₸ (маржа 10.2%). Чистый денежный поток (Cash Flow): -530 460 ₸ (кассовый разрыв).\n\nКлючевые цифры P&L и Cash Flow:\n- Чистая выручка: 11 909 000 ₸\n- COGS: 5 781 900 ₸ · Комиссии: 1 255 700 ₸ · Доставка: 269 700 ₸ (сгорело на возвратах: 92 390 ₸) · Реклама: 248 800 ₸\n- Налог 4%: 476 360 ₸ · OpEx: 2 230 000 ₸ · Списания: 158 000 ₸ · Недостача в кассе: -279 000 ₸ (учёт 3 491 000 ₸ vs факт 3 212 000 ₸)\n- Итого P&L: 1 209 540 ₸\n- Вне-P&L оттоки Cash Flow: CapEx -590 000 ₸, дебиторка -610 000 ₸, дивиденды собственника -300 000 ₸ (не расход P&L!), тело кредита -240 000 ₸ (не расход P&L!) → Итого Cash Flow: -530 460 ₸\n\nПроблемные зоны и шаги:\n1. Позиция «Костюм шерстяной» уходит в минус (-374 800 ₸) — пересмотрите цену, скидку или канал продаж.\n2. По «Пальто кашемир» (склеено с «Кашемир пальто») себестоимость выросла на +22% — зафиксируйте цены с поставщиком или пересчитайте прайс.\n3. Разделите операционный счёт и личные/инвестиционные платежи через платёжный календарь, чтобы не ловить кассовые разрывы."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0423",
+      "task_type": "pnl_diagnosis",
+      "lang": "ru",
+      "vertical": "auto_parts",
+      "sub_type": "shortage_cashgap",
+      "traps": [
+        "b2b_receivables_gap",
+        "cash_shortage",
+        "cogs_spike",
+        "high_waste_spoilage",
+        "loan_principal_not_pnl",
+        "negative_margin_sku",
+        "owner_draw_confusion",
+        "pnl_vs_cashflow_capex",
+        "pnl_vs_cashflow_stock",
+        "return_delivery_loss",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 94358000.0, \"cogs\": 44437100.0, \"fees\": 11659500.0, \"deliv\": 2127100.0, \"return_deliv_loss\": 387960.0, \"ad_kzt\": 3574700.0, \"cash_pos\": 20037000.0, \"anomalies\": [{\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Аккумулятор 60Ah\", \"val\": -2016500.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Масло моторное 5W-30 4л\", \"merged_aliases\": [\"Мотор майы 5W-30 (4л)\"], \"pct\": 19}, {\"type\": \"RETURN_DELIVERY_LOSS\", \"loss_kzt\": 387960.0}]}\n\nЗапрос клиента: Проверь отчётность (автозапчасти и СТО, г. Караганда, налог 4%): найди дыры в марже и объясни, что с деньгами на счёте. Постоянные расходы: аренда 7 000 000 ₸, ФОТ 8 400 000 ₸, коммуналка/прочее 2 090 000 ₸. Списания и брак: 2 356 000 ₸. По пересчёту в кассе наличными лежит 19 770 000 ₸. Оплатили поставщику 9 600 000 ₸ авансом за новую партию товара. Купили оборудование (CapEx) за 4 920 000 ₸. Отгрузили корпоративным клиентам с отсрочкой на 4 350 000 ₸ (оплаты ещё нет). Собственник забрал 1 760 000 ₸ себе и внёс это в расходы — проверь. Погасили тело бизнес-кредита на 2 570 000 ₸."
+        },
+        {
+          "role": "assistant",
+          "content": "Чистая операционная прибыль (P&L): 8 672 280 ₸ (маржа 9.2%). Чистый денежный поток (Cash Flow): -14 527 720 ₸ (кассовый разрыв).\n\nКлючевые цифры P&L и Cash Flow:\n- Чистая выручка: 94 358 000 ₸\n- COGS: 44 437 100 ₸ · Комиссии: 11 659 500 ₸ · Доставка: 2 127 100 ₸ (сгорело на возвратах: 387 960 ₸) · Реклама: 3 574 700 ₸\n- Налог 4%: 3 774 320 ₸ · OpEx: 17 490 000 ₸ · Списания: 2 356 000 ₸ · Недостача в кассе: -267 000 ₸ (учёт 20 037 000 ₸ vs факт 19 770 000 ₸)\n- Итого P&L: 8 672 280 ₸\n- Вне-P&L оттоки Cash Flow: аванс за сток -9 600 000 ₸, CapEx -4 920 000 ₸, дебиторка -4 350 000 ₸, дивиденды собственника -1 760 000 ₸ (не расход P&L!), тело кредита -2 570 000 ₸ (не расход P&L!) → Итого Cash Flow: -14 527 720 ₸\n\nПроблемные зоны и шаги:\n1. Позиция «Аккумулятор 60Ah» уходит в минус (-2 016 500 ₸) — пересмотрите цену, скидку или канал продаж.\n2. По «Масло моторное 5W-30 4л» (склеено с «Мотор майы 5W-30 (4л)») себестоимость выросла на +19% — зафиксируйте цены с поставщиком или пересчитайте прайс.\n3. Разделите операционный счёт и личные/инвестиционные платежи через платёжный календарь, чтобы не ловить кассовые разрывы."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0830",
+      "task_type": "pnl_diagnosis",
+      "lang": "ru",
+      "vertical": "grocery_ecomarket",
+      "sub_type": "general_pnl",
+      "traps": [
+        "b2b_receivables_gap",
+        "cogs_spike",
+        "duplicate_row",
+        "high_waste_spoilage",
+        "loan_principal_not_pnl",
+        "negative_margin_sku",
+        "pnl_vs_cashflow_capex",
+        "pnl_vs_cashflow_stock",
+        "return_delivery_loss",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 13498000.0, \"cogs\": 8082800.0, \"fees\": 658800.0, \"deliv\": 403700.0, \"return_deliv_loss\": 109970.0, \"ad_kzt\": 539300.0, \"cash_pos\": 1747000.0, \"anomalies\": [{\"type\": \"DUPLICATE_ROWS\", \"id\": \"ORD-5248\", \"removed_rev\": 834000.0}, {\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Сыр фермерский\", \"val\": -309000.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Говядина мякоть (кг)\", \"merged_aliases\": [\"Сиыр еті (кг)\"], \"pct\": 30}, {\"type\": \"RETURN_DELIVERY_LOSS\", \"loss_kzt\": 109970.0}]}\n\nЗапрос клиента: Компания из сферы «продуктовый мини-маркет» (Шымкент), ИП 4%. Оборот вроде высокий, но непонятно, сколько реально заработали. Постоянные расходы: аренда 630 000 ₸, ФОТ 760 000 ₸, коммуналка/прочее 190 000 ₸. Списания и брак: 191 000 ₸. Оплатили поставщику 1 030 000 ₸ авансом за новую партию товара. Купили оборудование (CapEx) за 560 000 ₸. Отгрузили корпоративным клиентам с отсрочкой на 560 000 ₸ (оплаты ещё нет). Погасили тело бизнес-кредита на 460 000 ₸."
+        },
+        {
+          "role": "assistant",
+          "content": "Чистая операционная прибыль (P&L): 1 502 480 ₸ (маржа 11.1%). Чистый денежный поток (Cash Flow): -1 107 520 ₸ (кассовый разрыв).\n\nКлючевые цифры P&L и Cash Flow:\n- Чистая выручка: 13 498 000 ₸ (исключён дубль на 834 000 ₸)\n- COGS: 8 082 800 ₸ · Комиссии: 658 800 ₸ · Доставка: 403 700 ₸ (сгорело на возвратах: 109 970 ₸) · Реклама: 539 300 ₸\n- Налог 4%: 539 920 ₸ · OpEx: 1 580 000 ₸ · Списания: 191 000 ₸\n- Итого P&L: 1 502 480 ₸\n- Вне-P&L оттоки Cash Flow: аванс за сток -1 030 000 ₸, CapEx -560 000 ₸, дебиторка -560 000 ₸, тело кредита -460 000 ₸ (не расход P&L!) → Итого Cash Flow: -1 107 520 ₸\n\nПроблемные зоны и шаги:\n1. Позиция «Сыр фермерский» уходит в минус (-309 000 ₸) — пересмотрите цену, скидку или канал продаж.\n2. По «Говядина мякоть (кг)» (склеено с «Сиыр еті (кг)») себестоимость выросла на +30% — зафиксируйте цены с поставщиком или пересчитайте прайс.\n3. Разделите операционный счёт и личные/инвестиционные платежи через платёжный календарь, чтобы не ловить кассовые разрывы."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0752",
+      "task_type": "pnl_diagnosis",
+      "lang": "ru",
+      "vertical": "fashion_showroom",
+      "sub_type": "shortage_cashgap",
+      "traps": [
+        "b2b_receivables_gap",
+        "cash_shortage",
+        "cogs_spike",
+        "duplicate_row",
+        "negative_margin_sku",
+        "owner_draw_confusion",
+        "pnl_vs_cashflow_capex",
+        "pnl_vs_cashflow_stock",
+        "return_delivery_loss",
+        "ru_kz_sku_mix"
+      ],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "VERIFIED_METRICS_JSON:\n{\"rev\": 3536000.0, \"cogs\": 1883400.0, \"fees\": 140000.0, \"deliv\": 113700.0, \"return_deliv_loss\": 23510.0, \"ad_kzt\": 159500.0, \"cash_pos\": 633000.0, \"anomalies\": [{\"type\": \"DUPLICATE_ROWS\", \"id\": \"ORD-8727\", \"removed_rev\": 580000.0}, {\"type\": \"NEGATIVE_MARGIN_SKU\", \"sku\": \"Костюм шерстяной\", \"val\": -113100.0}, {\"type\": \"COGS_SPIKE\", \"sku\": \"Пальто кашемир\", \"merged_aliases\": [\"Кашемир пальто\"], \"pct\": 26}, {\"type\": \"RETURN_DELIVERY_LOSS\", \"loss_kzt\": 23510.0}]}\n\nЗапрос клиента: Разбери финансы за месяц (шоурум одежды, Костанай). Упрощёнка 4%. Постоянные расходы: аренда 210 000 ₸, ФОТ 250 000 ₸, коммуналка/прочее 70 000 ₸. По пересчёту в кассе наличными лежит 582 000 ₸. Оплатили поставщику 390 000 ₸ авансом за новую партию товара. Купили оборудование (CapEx) за 170 000 ₸. Отгрузили корпоративным клиентам с отсрочкой на 190 000 ₸ (оплаты ещё нет). Собственник забрал 130 000 ₸ себе и внёс это в расходы — проверь."
+        },
+        {
+          "role": "assistant",
+          "content": "Чистая операционная прибыль (P&L): 516 960 ₸ (маржа 14.6%). Чистый денежный поток (Cash Flow): -363 040 ₸ (кассовый разрыв).\n\nКлючевые цифры P&L и Cash Flow:\n- Чистая выручка: 3 536 000 ₸ (исключён дубль на 580 000 ₸)\n- COGS: 1 883 400 ₸ · Комиссии: 140 000 ₸ · Доставка: 113 700 ₸ (сгорело на возвратах: 23 510 ₸) · Реклама: 159 500 ₸\n- Налог 4%: 141 440 ₸ · OpEx: 530 000 ₸ · Недостача в кассе: -51 000 ₸ (учёт 633 000 ₸ vs факт 582 000 ₸)\n- Итого P&L: 516 960 ₸\n- Вне-P&L оттоки Cash Flow: аванс за сток -390 000 ₸, CapEx -170 000 ₸, дебиторка -190 000 ₸, дивиденды собственника -130 000 ₸ (не расход P&L!) → Итого Cash Flow: -363 040 ₸\n\nПроблемные зоны и шаги:\n1. Позиция «Костюм шерстяной» уходит в минус (-113 100 ₸) — пересмотрите цену, скидку или канал продаж.\n2. По «Пальто кашемир» (склеено с «Кашемир пальто») себестоимость выросла на +26% — зафиксируйте цены с поставщиком или пересчитайте прайс.\n3. Разделите операционный счёт и личные/инвестиционные платежи через платёжный календарь, чтобы не ловить кассовые разрывы."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1911",
+      "task_type": "scenario_what_if",
+      "lang": "ru",
+      "vertical": "flowers_gifts",
+      "sub_type": "price_volume",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Текущий месяц (цветочный и подарки): выручка 8 400 000 ₸, валовая прибыль 3 192 000 ₸ (переменные расходы 5 208 000 ₸, из них 85% — закуп, 15% — комиссии), OpEx 2 270 000 ₸, налог 3%. Какая сейчас чистая прибыль?"
+        },
+        {
+          "role": "assistant",
+          "content": "Текущая чистая прибыль: 3 192 000 − 2 270 000 − 252 000 (налог 3%) = **670 000 ₸** (маржа 8.0%)."
+        },
+        {
+          "role": "user",
+          "content": "А что будет, если поднимем цены на +8%, но потеряем 10% клиентов по объёму? Выгодно ли это?"
+        },
+        {
+          "role": "assistant",
+          "content": "Сценарий **ВЫГОДНО**: чистая прибыль изменится на **+236 410 ₸** (с 670 000 ₸ до **906 410 ₸**).\n\nРасчёт:\n- Новая выручка: 8 400 000 × 1.08 × 0.90 = 8 164 800 ₸\n- Новый закуп (падает на 10%): 3 984 120 ₸ · Новые комиссии: 759 326 ₸\n- Новая валовая прибыль: 3 421 354 ₸ · Налог 3%: 244 944 ₸ · OpEx: 2 270 000 ₸\n- Итоговая чистая прибыль: **906 410 ₸** (маржа 11.1%)."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1765",
+      "task_type": "scenario_what_if",
+      "lang": "ru",
+      "vertical": "furniture_decor",
+      "sub_type": "extra_opex",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "У нас сейчас (мебель и интерьер) выручка 6 300 000 ₸, валовая маржа 46%, OpEx 2 000 000 ₸, налог 3%. Сколько чистыми остаётся?"
+        },
+        {
+          "role": "assistant",
+          "content": "Сейчас чистая прибыль составляет **709 000 ₸** (валовая прибыль 2 898 000 ₸ − OpEx 2 000 000 ₸ − налог 189 000 ₸)."
+        },
+        {
+          "role": "user",
+          "content": "Хотим нанять сотрудников и расширить точку — это добавит +860 000 ₸ к постоянным расходам в месяц. Сколько дополнительной выручки нужно, чтобы хотя бы не потерять в прибыли?"
+        },
+        {
+          "role": "assistant",
+          "content": "Чтобы перекрыть +860 000 ₸ новых постоянных расходов и не просесть по прибыли, нужно добавить минимум **2 000 000 ₸** выручки в месяц (+31.7% к текущему обороту).\n\nПочему именно столько:\n- С каждого дополнительного тенге выручки после закупа/комиссий и налога 3% остаётся 43% (46% − 3%).\n- Минимальный доп. оборот: 860 000 / 0.43 = **2 000 000 ₸**.\nРекомендация: не фиксируйте новые ставки, пока не подтвердите рост трафика или предзаказов хотя бы на 2 300 000 ₸."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1892",
+      "task_type": "scenario_what_if",
+      "lang": "ru",
+      "vertical": "fashion_showroom",
+      "sub_type": "loan_annuity",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Текущая чистая прибыль нашего бизнеса (шоурум одежды) — 662 000 ₸/мес при выручке 6 200 000 ₸."
+        },
+        {
+          "role": "assistant",
+          "content": "Зафиксировал базу: выручка 6 200 000 ₸, чистая прибыль 662 000 ₸/мес (маржа 10.7%)."
+        },
+        {
+          "role": "user",
+          "content": "Предлагают бизнес-кредит 4 800 000 ₸ на 12 месяцев под 22% годовых (аннуитет) на закуп товара. Как это отразится на P&L и на Cash Flow в 1-й месяц?"
+        },
+        {
+          "role": "assistant",
+          "content": "Ежемесячный платёж банку составит **449 253 ₸** — это нагрузка на **Cash Flow**, но в **P&L** (прибыль) в 1-й месяц попадёт только сумма процентов **-88 000 ₸**.\n\nРазделение по отчётам (1-й месяц):\n- **P&L:** проценты по кредиту **-88 000 ₸** (новая базовая прибыль без учёта роста продаж: 574 000 ₸).\n- **Cash Flow:** полный платёж **-449 253 ₸** (проценты 88 000 ₸ + тело кредита 361 253 ₸).\n- **Условие окупаемости:** новый сток на 4 800 000 ₸ должен приносить дополнительную валовую прибыль выше 449 253 ₸/мес, иначе кредит начнёт съедать вашу текущую подушку."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1058",
+      "task_type": "schema_mapping",
+      "lang": "kz",
+      "vertical": "kids_goods",
+      "sub_type": "UMAG POS",
+      "traps": [],
+      "source_pos": "UMAG POS",
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "«UMAG POS» жүйесінен алынған кесте бағандарын анықтап, Merux парсеріне арналған нақты JSON-маппинг қайтар:\n\nЧек №,Уақыты,Товар / Атауы,Шт,Бағасы,Закуп (себест.),Төлем түрі,Филиал\nDOC-2058,2026-11-12,Коляска 3в1,1500,1000,400,Kaspi QR,филиал Есиль\nDOC-2059,2026-11-13,Арба 3в1,1200,2300,2000,Наличные,"
+        },
+        {
+          "role": "assistant",
+          "content": "{\n  \"detected_source\": \"UMAG POS\",\n  \"column_mapping\": {\n    \"order_id\": \"Чек №\",\n    \"date\": \"Уақыты\",\n    \"sku\": \"Товар / Атауы\",\n    \"qty\": \"Шт\",\n    \"price_kzt\": \"Бағасы\",\n    \"cogs_unit_kzt\": \"Закуп (себест.)\",\n    \"channel\": \"Төлем түрі\"\n  },\n  \"ignored_columns\": [\n    \"Филиал\"\n  ],\n  \"sku_alias_warning\": \"Обнаружен микс RU/KZ в названиях товаров («Коляска 3в1» / «Арба 3в1») — требуется нормализация.\",\n  \"missing_required_inputs\": []\n}"
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0954",
+      "task_type": "schema_mapping",
+      "lang": "kz",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "Paloma365",
+      "traps": [],
+      "source_pos": "Paloma365",
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "«Paloma365» жүйесінен алынған кесте бағандарын анықтап, Merux парсеріне арналған нақты JSON-маппинг қайтар:\n\nID_чека,Дата смены,Позиция меню,Количество,Сумма со скидкой,Себестоимость ед.,Источник (Зал/Wolt),Кассир\nDOC-1954,2026-11-12,Крем с муцином,1600,2600,3500,Kaspi QR,Айгуль\nDOC-1955,2026-11-13,Муцин кремі,1300,3400,1000,Wolt,Данияр"
+        },
+        {
+          "role": "assistant",
+          "content": "{\n  \"detected_source\": \"Paloma365\",\n  \"column_mapping\": {\n    \"order_id\": \"ID_чека\",\n    \"date\": \"Дата смены\",\n    \"sku\": \"Позиция меню\",\n    \"qty\": \"Количество\",\n    \"rev_kzt\": \"Сумма со скидкой\",\n    \"cogs_unit_kzt\": \"Себестоимость ед.\",\n    \"channel\": \"Источник (Зал/Wolt)\"\n  },\n  \"ignored_columns\": [\n    \"Кассир\"\n  ],\n  \"sku_alias_warning\": \"Обнаружен микс RU/KZ в названиях товаров («Крем с муцином» / «Муцин кремі») — требуется нормализация.\",\n  \"missing_required_inputs\": []\n}"
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1012",
+      "task_type": "schema_mapping",
+      "lang": "kz",
+      "vertical": "construction_tools",
+      "sub_type": "iiko / R-Keeper",
+      "traps": [],
+      "source_pos": "iiko / R-Keeper",
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "«iiko / R-Keeper» жүйесінен алынған кесте бағандарын анықтап, Merux парсеріне арналған нақты JSON-маппинг қайтар:\n\nOrderNum,OpenDate,DishName,DishAmount,DishSumInt,ProductCostBase,PayTypes,Филиал\nDOC-2012,2026-11-12,Перфоратор SDS-Plus,Перфоратор SDS-Plus,Перфоратор SDS-Plus,2400,Kaspi QR,филиал Есиль\nDOC-2013,2026-11-13,Бұрағыш 21V,Бұрағыш 21V,Бұрағыш 21V,1500,Наличные,"
+        },
+        {
+          "role": "assistant",
+          "content": "{\n  \"detected_source\": \"iiko / R-Keeper\",\n  \"column_mapping\": {\n    \"order_id\": \"OrderNum\",\n    \"date\": \"OpenDate\",\n    \"sku\": \"DishName\",\n    \"qty\": \"DishAmount\",\n    \"rev_kzt\": \"DishSumInt\",\n    \"cogs_total_kzt\": \"ProductCostBase\",\n    \"channel\": \"PayTypes\"\n  },\n  \"ignored_columns\": [\n    \"Филиал\"\n  ],\n  \"sku_alias_warning\": \"Обнаружен микс RU/KZ в названиях товаров («Перфоратор SDS-Plus» / «Бұрағыш 21V») — требуется нормализация.\",\n  \"missing_required_inputs\": []\n}"
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1163",
+      "task_type": "schema_mapping",
+      "lang": "mixed",
+      "vertical": "kids_goods",
+      "sub_type": "UMAG POS",
+      "traps": [],
+      "source_pos": "UMAG POS",
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Определи схему колонок выгрузки из «UMAG POS» (детские товары и игрушки) и верни строгий JSON-маппинг для парсера Merux:\n\nЧек №,Уақыты,Товар / Атауы,Шт,Бағасы,Закуп (себест.),Төлем түрі,БИН клиента\nDOC-2163,2026-11-12,Коляска 3в1,3100,1300,2300,Kaspi QR,филиал Есиль\nDOC-2164,2026-11-13,Арба 3в1,2100,2900,2300,Наличные,"
+        },
+        {
+          "role": "assistant",
+          "content": "{\n  \"detected_source\": \"UMAG POS\",\n  \"column_mapping\": {\n    \"order_id\": \"Чек №\",\n    \"date\": \"Уақыты\",\n    \"sku\": \"Товар / Атауы\",\n    \"qty\": \"Шт\",\n    \"price_kzt\": \"Бағасы\",\n    \"cogs_unit_kzt\": \"Закуп (себест.)\",\n    \"channel\": \"Төлем түрі\"\n  },\n  \"ignored_columns\": [\n    \"БИН клиента\"\n  ],\n  \"sku_alias_warning\": \"Обнаружен микс RU/KZ в названиях товаров («Коляска 3в1» / «Арба 3в1») — требуется нормализация.\",\n  \"missing_required_inputs\": []\n}"
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1157",
+      "task_type": "schema_mapping",
+      "lang": "mixed",
+      "vertical": "fashion_showroom",
+      "sub_type": "Paloma365",
+      "traps": [],
+      "source_pos": "Paloma365",
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Определи схему колонок выгрузки из «Paloma365» (шоурум одежды) и верни строгий JSON-маппинг для парсера Merux:\n\nID_чека,Дата смены,Позиция меню,Количество,Сумма со скидкой,Себестоимость ед.,Источник (Зал/Wolt),Филиал\nDOC-2157,2026-11-12,Пальто кашемир,200,1100,3100,Kaspi QR,филиал Есиль\nDOC-2158,2026-11-13,Кашемир пальто,400,1100,2900,Wolt,"
+        },
+        {
+          "role": "assistant",
+          "content": "{\n  \"detected_source\": \"Paloma365\",\n  \"column_mapping\": {\n    \"order_id\": \"ID_чека\",\n    \"date\": \"Дата смены\",\n    \"sku\": \"Позиция меню\",\n    \"qty\": \"Количество\",\n    \"rev_kzt\": \"Сумма со скидкой\",\n    \"cogs_unit_kzt\": \"Себестоимость ед.\",\n    \"channel\": \"Источник (Зал/Wolt)\"\n  },\n  \"ignored_columns\": [\n    \"Филиал\"\n  ],\n  \"sku_alias_warning\": \"Обнаружен микс RU/KZ в названиях товаров («Пальто кашемир» / «Кашемир пальто») — требуется нормализация.\",\n  \"missing_required_inputs\": []\n}"
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1089",
+      "task_type": "schema_mapping",
+      "lang": "mixed",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "iiko / R-Keeper",
+      "traps": [],
+      "source_pos": "iiko / R-Keeper",
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Определи схему колонок выгрузки из «iiko / R-Keeper» (косметика и уход) и верни строгий JSON-маппинг для парсера Merux:\n\nOrderNum,OpenDate,DishName,DishAmount,DishSumInt,ProductCostBase,PayTypes,Филиал\nDOC-2089,2026-11-12,Крем с муцином,Крем с муцином,Крем с муцином,300,Kaspi QR,филиал Есиль\nDOC-2090,2026-11-13,Муцин кремі,Муцин кремі,Муцин кремі,3200,Наличные,"
+        },
+        {
+          "role": "assistant",
+          "content": "{\n  \"detected_source\": \"iiko / R-Keeper\",\n  \"column_mapping\": {\n    \"order_id\": \"OrderNum\",\n    \"date\": \"OpenDate\",\n    \"sku\": \"DishName\",\n    \"qty\": \"DishAmount\",\n    \"rev_kzt\": \"DishSumInt\",\n    \"cogs_total_kzt\": \"ProductCostBase\",\n    \"channel\": \"PayTypes\"\n  },\n  \"ignored_columns\": [\n    \"Филиал\"\n  ],\n  \"sku_alias_warning\": \"Обнаружен микс RU/KZ в названиях товаров («Крем с муцином» / «Муцин кремі») — требуется нормализация.\",\n  \"missing_required_inputs\": []\n}"
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_0953",
+      "task_type": "schema_mapping",
+      "lang": "ru",
+      "vertical": "kids_goods",
+      "sub_type": "UMAG POS",
+      "traps": [],
+      "source_pos": "UMAG POS",
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Определи схему колонок выгрузки из «UMAG POS» (детские товары и игрушки) и верни строгий JSON-маппинг для парсера Merux:\n\nЧек №,Уақыты,Товар / Атауы,Шт,Бағасы,Закуп (себест.),Төлем түрі,Филиал\nDOC-1953,2026-11-12,Коляска 3в1,2600,2500,300,Kaspi QR,филиал Есиль\nDOC-1954,2026-11-13,Арба 3в1,300,1200,500,Наличные,"
+        },
+        {
+          "role": "assistant",
+          "content": "{\n  \"detected_source\": \"UMAG POS\",\n  \"column_mapping\": {\n    \"order_id\": \"Чек №\",\n    \"date\": \"Уақыты\",\n    \"sku\": \"Товар / Атауы\",\n    \"qty\": \"Шт\",\n    \"price_kzt\": \"Бағасы\",\n    \"cogs_unit_kzt\": \"Закуп (себест.)\",\n    \"channel\": \"Төлем түрі\"\n  },\n  \"ignored_columns\": [\n    \"Филиал\"\n  ],\n  \"sku_alias_warning\": \"Обнаружен микс RU/KZ в названиях товаров («Коляска 3в1» / «Арба 3в1») — требуется нормализация.\",\n  \"missing_required_inputs\": []\n}"
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1164",
+      "task_type": "schema_mapping",
+      "lang": "ru",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "Paloma365",
+      "traps": [],
+      "source_pos": "Paloma365",
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Определи схему колонок выгрузки из «Paloma365» (косметика и уход) и верни строгий JSON-маппинг для парсера Merux:\n\nID_чека,Дата смены,Позиция меню,Количество,Сумма со скидкой,Себестоимость ед.,Источник (Зал/Wolt),Кассир\nDOC-2164,2026-11-12,Крем с муцином,1600,3100,2200,Kaspi QR,Айгуль\nDOC-2165,2026-11-13,Муцин кремі,2400,2800,900,Wolt,Данияр"
+        },
+        {
+          "role": "assistant",
+          "content": "{\n  \"detected_source\": \"Paloma365\",\n  \"column_mapping\": {\n    \"order_id\": \"ID_чека\",\n    \"date\": \"Дата смены\",\n    \"sku\": \"Позиция меню\",\n    \"qty\": \"Количество\",\n    \"rev_kzt\": \"Сумма со скидкой\",\n    \"cogs_unit_kzt\": \"Себестоимость ед.\",\n    \"channel\": \"Источник (Зал/Wolt)\"\n  },\n  \"ignored_columns\": [\n    \"Кассир\"\n  ],\n  \"sku_alias_warning\": \"Обнаружен микс RU/KZ в названиях товаров («Крем с муцином» / «Муцин кремі») — требуется нормализация.\",\n  \"missing_required_inputs\": []\n}"
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1082",
+      "task_type": "schema_mapping",
+      "lang": "ru",
+      "vertical": "fashion_showroom",
+      "sub_type": "iiko / R-Keeper",
+      "traps": [],
+      "source_pos": "iiko / R-Keeper",
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Определи схему колонок выгрузки из «iiko / R-Keeper» (шоурум одежды) и верни строгий JSON-маппинг для парсера Merux:\n\nOrderNum,OpenDate,DishName,DishAmount,DishSumInt,ProductCostBase,PayTypes,Unnamed: 8\nDOC-2082,2026-11-12,Пальто кашемир,Пальто кашемир,Пальто кашемир,3200,Kaspi QR,филиал Есиль\nDOC-2083,2026-11-13,Кашемир пальто,Кашемир пальто,Кашемир пальто,600,Наличные,"
+        },
+        {
+          "role": "assistant",
+          "content": "{\n  \"detected_source\": \"iiko / R-Keeper\",\n  \"column_mapping\": {\n    \"order_id\": \"OrderNum\",\n    \"date\": \"OpenDate\",\n    \"sku\": \"DishName\",\n    \"qty\": \"DishAmount\",\n    \"rev_kzt\": \"DishSumInt\",\n    \"cogs_total_kzt\": \"ProductCostBase\",\n    \"channel\": \"PayTypes\"\n  },\n  \"ignored_columns\": [\n    \"Unnamed: 8\"\n  ],\n  \"sku_alias_warning\": \"Обнаружен микс RU/KZ в названиях товаров («Пальто кашемир» / «Кашемир пальто») — требуется нормализация.\",\n  \"missing_required_inputs\": []\n}"
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1366",
+      "task_type": "unit_economics_pricing",
+      "lang": "kz",
+      "vertical": "horeca_coffee",
+      "sub_type": "local_kzt",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "«Латте 350мл» (кофейня и пекарня) тауарының себестоимость 11 000 ₸. Арна: Wolt Доставка (комиссия 30.0%, жеткізу 0 ₸), салық 3.0%, жарнама 3.0%. Нөлге шығу бағасын (break-even) және 25% таза маржа алу үшін сату бағасын есепте."
+        },
+        {
+          "role": "assistant",
+          "content": "Толық өзіндік құн: 11 000 ₸. Wolt Доставка арнасында 25% таза маржа алу үшін «Латте 350мл» бағасы кемінде **28 205 ₸** болуы тиіс.\n\nЕсеп:\n- Жалпы айнымалы шегерімдер: 30.0% (комиссия) + 3.0% (салық) + 3.0% (жарнама) = 36.0%\n- Нөлдік нүкте бағасы (Break-even): (11 000 + 0) / (1 − 0.360) = **17 188 ₸**\n- Мақсатты баға (25% таза маржа): **28 205 ₸** (әр сатылымнан таза пайда ≈ 7 051 ₸)\n\nҰсыныс: бағаны 17 188 ₸-ден төмен түсірмеңіз, әйтпесе әр тапсырыс тікелей шығын әкеледі."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1749",
+      "task_type": "unit_economics_pricing",
+      "lang": "kz",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "fx_import",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "«Коллаген курс» (косметика и уход) тауарының себестоимость 18 800 ₸. Арна: Wolt Доставка (комиссия 30.0%, жеткізу 0 ₸), салық 4.0%, жарнама 0.0%. Нөлге шығу бағасын (break-even) және 25% таза маржа алу үшін сату бағасын есепте."
+        },
+        {
+          "role": "assistant",
+          "content": "Толық өзіндік құн: 18 800 ₸. Wolt Доставка арнасында 25% таза маржа алу үшін «Коллаген курс» бағасы кемінде **45 854 ₸** болуы тиіс.\n\nЕсеп:\n- Жалпы айнымалы шегерімдер: 30.0% (комиссия) + 4.0% (салық) + 0.0% (жарнама) = 34.0%\n- Нөлдік нүкте бағасы (Break-even): (18 800 + 0) / (1 − 0.340) = **28 485 ₸**\n- Мақсатты баға (25% таза маржа): **45 854 ₸** (әр сатылымнан таза пайда ≈ 11 464 ₸)\n\nҰсыныс: бағаны 28 485 ₸-ден төмен түсірмеңіз, әйтпесе әр тапсырыс тікелей шығын әкеледі."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1471",
+      "task_type": "unit_economics_pricing",
+      "lang": "kz",
+      "vertical": "horeca_coffee",
+      "sub_type": "local_kzt",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "«Латте 350мл» (кофейня и пекарня) тауарының себестоимость 13 200 ₸. Арна: Wolt Доставка (комиссия 30.0%, жеткізу 0 ₸), салық 3.0%, жарнама 3.0%. Нөлге шығу бағасын (break-even) және 20% таза маржа алу үшін сату бағасын есепте."
+        },
+        {
+          "role": "assistant",
+          "content": "Толық өзіндік құн: 13 200 ₸. Wolt Доставка арнасында 20% таза маржа алу үшін «Латте 350мл» бағасы кемінде **30 000 ₸** болуы тиіс.\n\nЕсеп:\n- Жалпы айнымалы шегерімдер: 30.0% (комиссия) + 3.0% (салық) + 3.0% (жарнама) = 36.0%\n- Нөлдік нүкте бағасы (Break-even): (13 200 + 0) / (1 − 0.360) = **20 625 ₸**\n- Мақсатты баға (20% таза маржа): **30 000 ₸** (әр сатылымнан таза пайда ≈ 6 000 ₸)\n\nҰсыныс: бағаны 20 625 ₸-ден төмен түсірмеңіз, әйтпесе әр тапсырыс тікелей шығын әкеледі."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1681",
+      "task_type": "unit_economics_pricing",
+      "lang": "mixed",
+      "vertical": "horeca_coffee",
+      "sub_type": "local_kzt",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Посчитай юнит-экономику для «Латте 350мл» (кофейня и пекарня): себестоимость 31 000 ₸. Продаём через Wolt Доставка (комиссия 30.0%, доставка 0 ₸), налог 4.0%, реклама 0.0%. Какая минимальная цена в ноль (break-even) и какую цену поставить, чтобы чистая маржа была 15%?"
+        },
+        {
+          "role": "assistant",
+          "content": "Полная себестоимость единицы: 31 000 ₸. Минимальная цена в ноль — **46 970 ₸**, а для чистой маржи 15% ставьте цену не ниже **60 784 ₸**.\n\nРазбор формулы:\n- Суммарные процентные вычеты с выручки: 30.0% (комиссия) + 4.0% (налог) + 0.0% (реклама) = 34.0%\n- Фиксированные затраты на заказ: 31 000 ₸ (COGS) + 0 ₸ (доставка) = 31 000 ₸\n- Точка безубыточности (Break-even): 31 000 / 0.660 = **46 970 ₸**\n- Цена под маржу 15%: 31 000 / 0.510 = **60 784 ₸** (чистая прибыль ≈ 9 118 ₸/шт)\n\nПрактический совет: не включайте «Латте 350мл» в скидки ниже 46 970 ₸ — при Wolt Доставка каждая продажа уйдёт в минус."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1509",
+      "task_type": "unit_economics_pricing",
+      "lang": "mixed",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "fx_import",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Посчитай юнит-экономику для «Коллаген курс» (косметика и уход): себестоимость 50 000 ₸. Продаём через Kaspi Магазин (стандарт) (комиссия 15.5%, доставка 1099 ₸), налог 3.0%, реклама 0.0%. Какая минимальная цена в ноль (break-even) и какую цену поставить, чтобы чистая маржа была 20%?"
+        },
+        {
+          "role": "assistant",
+          "content": "Полная себестоимость единицы: 50 000 ₸. Минимальная цена в ноль — **62 698 ₸**, а для чистой маржи 20% ставьте цену не ниже **83 088 ₸**.\n\nРазбор формулы:\n- Суммарные процентные вычеты с выручки: 15.5% (комиссия) + 3.0% (налог) + 0.0% (реклама) = 18.5%\n- Фиксированные затраты на заказ: 50 000 ₸ (COGS) + 1099 ₸ (доставка) = 51 099 ₸\n- Точка безубыточности (Break-even): 51 099 / 0.815 = **62 698 ₸**\n- Цена под маржу 20%: 51 099 / 0.615 = **83 088 ₸** (чистая прибыль ≈ 16 618 ₸/шт)\n\nПрактический совет: не включайте «Коллаген курс» в скидки ниже 62 698 ₸ — при Kaspi Магазин (стандарт) каждая продажа уйдёт в минус."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1525",
+      "task_type": "unit_economics_pricing",
+      "lang": "mixed",
+      "vertical": "furniture_decor",
+      "sub_type": "local_kzt",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Посчитай юнит-экономику для «Диван угловой Nord» (мебель и интерьер): себестоимость 3 400 ₸. Продаём через Wolt Доставка (комиссия 30.0%, доставка 0 ₸), налог 4.0%, реклама 0.0%. Какая минимальная цена в ноль (break-even) и какую цену поставить, чтобы чистая маржа была 25%?"
+        },
+        {
+          "role": "assistant",
+          "content": "Полная себестоимость единицы: 3 400 ₸. Минимальная цена в ноль — **5 152 ₸**, а для чистой маржи 25% ставьте цену не ниже **8 293 ₸**.\n\nРазбор формулы:\n- Суммарные процентные вычеты с выручки: 30.0% (комиссия) + 4.0% (налог) + 0.0% (реклама) = 34.0%\n- Фиксированные затраты на заказ: 3 400 ₸ (COGS) + 0 ₸ (доставка) = 3 400 ₸\n- Точка безубыточности (Break-even): 3 400 / 0.660 = **5 152 ₸**\n- Цена под маржу 25%: 3 400 / 0.410 = **8 293 ₸** (чистая прибыль ≈ 2 073 ₸/шт)\n\nПрактический совет: не включайте «Диван угловой Nord» в скидки ниже 5 152 ₸ — при Wolt Доставка каждая продажа уйдёт в минус."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1352",
+      "task_type": "unit_economics_pricing",
+      "lang": "ru",
+      "vertical": "fashion_showroom",
+      "sub_type": "local_kzt",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Посчитай юнит-экономику для «Пуховик зимний» (шоурум одежды): себестоимость 2 300 ₸. Продаём через Wolt Доставка (комиссия 30.0%, доставка 0 ₸), налог 3.0%, реклама 0.0%. Какая минимальная цена в ноль (break-even) и какую цену поставить, чтобы чистая маржа была 15%?"
+        },
+        {
+          "role": "assistant",
+          "content": "Полная себестоимость единицы: 2 300 ₸. Минимальная цена в ноль — **3 433 ₸**, а для чистой маржи 15% ставьте цену не ниже **4 423 ₸**.\n\nРазбор формулы:\n- Суммарные процентные вычеты с выручки: 30.0% (комиссия) + 3.0% (налог) + 0.0% (реклама) = 33.0%\n- Фиксированные затраты на заказ: 2 300 ₸ (COGS) + 0 ₸ (доставка) = 2 300 ₸\n- Точка безубыточности (Break-even): 2 300 / 0.670 = **3 433 ₸**\n- Цена под маржу 15%: 2 300 / 0.520 = **4 423 ₸** (чистая прибыль ≈ 663 ₸/шт)\n\nПрактический совет: не включайте «Пуховик зимний» в скидки ниже 3 433 ₸ — при Wolt Доставка каждая продажа уйдёт в минус."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1494",
+      "task_type": "unit_economics_pricing",
+      "lang": "ru",
+      "vertical": "kbeauty_cosmetics",
+      "sub_type": "fx_import",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Посчитай юнит-экономику для «Коллаген курс» (косметика и уход): себестоимость 47 200 ₸. Продаём через Wolt Доставка (комиссия 30.0%, доставка 0 ₸), налог 4.0%, реклама 5.0%. Какая минимальная цена в ноль (break-even) и какую цену поставить, чтобы чистая маржа была 25%?"
+        },
+        {
+          "role": "assistant",
+          "content": "Полная себестоимость единицы: 47 200 ₸. Минимальная цена в ноль — **77 377 ₸**, а для чистой маржи 25% ставьте цену не ниже **131 111 ₸**.\n\nРазбор формулы:\n- Суммарные процентные вычеты с выручки: 30.0% (комиссия) + 4.0% (налог) + 5.0% (реклама) = 39.0%\n- Фиксированные затраты на заказ: 47 200 ₸ (COGS) + 0 ₸ (доставка) = 47 200 ₸\n- Точка безубыточности (Break-even): 47 200 / 0.610 = **77 377 ₸**\n- Цена под маржу 25%: 47 200 / 0.360 = **131 111 ₸** (чистая прибыль ≈ 32 778 ₸/шт)\n\nПрактический совет: не включайте «Коллаген курс» в скидки ниже 77 377 ₸ — при Wolt Доставка каждая продажа уйдёт в минус."
+        }
+      ]
+    },
+    {
+      "id": "mx_pro_1351",
+      "task_type": "unit_economics_pricing",
+      "lang": "ru",
+      "vertical": "horeca_coffee",
+      "sub_type": "local_kzt",
+      "traps": [],
+      "source_pos": null,
+      "missing_reason": null,
+      "turns": [
+        {
+          "role": "user",
+          "content": "Посчитай юнит-экономику для «Латте 350мл» (кофейня и пекарня): себестоимость 14 800 ₸. Продаём через Wolt Доставка (комиссия 30.0%, доставка 0 ₸), налог 3.0%, реклама 0.0%. Какая минимальная цена в ноль (break-even) и какую цену поставить, чтобы чистая маржа была 20%?"
+        },
+        {
+          "role": "assistant",
+          "content": "Полная себестоимость единицы: 14 800 ₸. Минимальная цена в ноль — **22 090 ₸**, а для чистой маржи 20% ставьте цену не ниже **31 489 ₸**.\n\nРазбор формулы:\n- Суммарные процентные вычеты с выручки: 30.0% (комиссия) + 3.0% (налог) + 0.0% (реклама) = 33.0%\n- Фиксированные затраты на заказ: 14 800 ₸ (COGS) + 0 ₸ (доставка) = 14 800 ₸\n- Точка безубыточности (Break-even): 14 800 / 0.670 = **22 090 ₸**\n- Цена под маржу 20%: 14 800 / 0.470 = **31 489 ₸** (чистая прибыль ≈ 6 298 ₸/шт)\n\nПрактический совет: не включайте «Латте 350мл» в скидки ниже 22 090 ₸ — при Wolt Доставка каждая продажа уйдёт в минус."
+        }
+      ]
+    }
+  ]
+}
