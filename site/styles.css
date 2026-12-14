@@ -2789,13 +2789,13 @@ body {
 }
 
 @keyframes meru-shard-l {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-3.5px) rotate(-10deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.4px); }
 }
 
 @keyframes meru-shard-r {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(3px) rotate(12deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2.4px); }
 }
 
 @keyframes meru-blink {
