@@ -10,7 +10,12 @@
       navFeatures: "Возможности",
       navAnalysis: "Аналитика",
       navCompare: "Почему Merux",
+      navPricing: "Тарифы",
       navLocal: "Для Казахстана",
+      legalPrivacy: "Политика конфиденциальности",
+      legalTerms: "Условия использования",
+      legalDisclaimer: "Дисклеймер ИИ и налогов",
+      deleteCloudData: "Удалить облачные данные",
       navCta: "Открыть ИИ-чат",
       heroTitle: "Узнайте, сколько бизнес зарабатывает на самом деле.",
       heroLead: "Платёжные приложения показывают оборот, а не чистую прибыль. Напишите Merux о продажах или скиньте выписку PDF/Excel — через 30 секунд увидите реальную маржу, комиссии и товары к дозакупу.",
@@ -51,7 +56,7 @@
           {
             stat: "6 режимов + DPO",
             title: "Специализированные правила без домыслов",
-            text: "Роутер определяет тип задачи (P&L, юнит-экономика, форма 910.00, прогнозы, маппинг POS, честный отказ) и включает анти-ошибки; под выделенные веса уже собран SFT + DPO датасет."
+            text: "Роутер определяет тип задачи (P&L, юнит-экономика, форма 910.00, прогнозы, маппинг POS, честный отказ) и использует нашу базу из 4 000+ проверенных кейсов в RAG-подсказках — веса пока не переобучались, пакет SFT + DPO подготовлен для следующего этапа."
           },
           {
             stat: "3 слоя защиты",
@@ -259,7 +264,12 @@
       navFeatures: "Мүмкіндіктер",
       navAnalysis: "Талдау",
       navCompare: "Неге Merux",
+      navPricing: "Тарифтер",
       navLocal: "Қазақстан үшін",
+      legalPrivacy: "Құпиялылық саясаты",
+      legalTerms: "Пайдалану шарттары",
+      legalDisclaimer: "ЖИ және салық ескертуі",
+      deleteCloudData: "Бұлтты деректерді жою",
       navCta: "ИИ-чатты ашу",
       heroTitle: "Бизнесіңіздің нақты таза пайдасын 30 секундта көріңіз.",
       heroLead: "Төлем қосымшалары тек айналымды көрсетеді, таза пайданы емес. Merux-қа сатылымды жазыңыз немесе PDF/Excel файлын жүктеңіз — нақты маржаны, комиссияны және таусылып жатқан тауарды 30 секундта көресіз.",
@@ -300,7 +310,7 @@
           {
             stat: "6 режим + DPO",
             title: "Ойдан сан қоспайтын қатаң жүйе",
-            text: "Роутер 6 бағыттың бірін таңдап (P&L, юнит-экономика, 910.00, болжам, POS маппинг, адал бас тарту), қателіктерден сақтайды; жеке салмақтарға арналған SFT + DPO жинағы да дайын."
+            text: "Роутер 6 бағыттың бірін таңдап (P&L, юнит-экономика, 910.00, болжам, POS маппинг, адал бас тарту), 4 000+ тексерілген кейсті RAG-кеңестерде қолданады; болашақта салмақтарды оқытуға арналған SFT + DPO жинағы дайын."
           },
           {
             stat: "3 қорғаныс қабаты",
@@ -507,11 +517,16 @@
       navFeatures: "Capabilities",
       navAnalysis: "Analyses",
       navCompare: "Why Merux",
+      navPricing: "Plans",
       navLocal: "For Kazakhstan",
+      legalPrivacy: "Privacy Policy",
+      legalTerms: "Terms of Use",
+      legalDisclaimer: "AI & Tax Disclaimer",
+      deleteCloudData: "Delete Cloud Data",
       navCta: "Open AI Chat",
       heroTitle: "See what your business actually keeps, not just revenue.",
       heroLead: "Payment apps show gross turnover, not real profit. Message Merux or drop a CSV/PDF statement to see your exact net margin, fees, and low stock in 30 seconds.",
-      heroPrimaryCta: "Check My Profit Free",
+      heroPrimaryCta: "Check My Profit",
       heroSecondaryCta: "How it works",
       stageTitle: "Merux · Live Workspace Preview",
       stageStatus: "Ready",
@@ -548,7 +563,7 @@
           {
             stat: "6 modes + DPO",
             title: "Strict task routing & error guards",
-            text: "A dedicated router picks the exact workflow (P&L, unit economics, 910.00 tax, what-if, POS mapping, honest refusal) and enforces anti-error rules, backed by a prepared SFT + DPO pack."
+            text: "A dedicated router picks the exact workflow (P&L, unit economics, 910.00 tax, what-if, POS mapping, honest refusal) and retrieves from 4,000+ curated cases via RAG; our SFT + DPO pack is prepared for future weight fine-tuning."
           },
           {
             stat: "3-Layer Engine",
@@ -782,6 +797,414 @@
   let toastTimer = null;
   let planQuota = null;
   let isAdminOwner = false;
+  let turnstileSiteKey = "";
+  let turnstileToken = "";
+  let turnstileWidgetId = null;
+  let firstUploadTracked = false;
+
+  const PRICING_COPY = {
+    RU: {
+      kicker: "Тарифы Merux",
+      title: "Понятные лимиты для старта и масштабирования",
+      sub: "Проверьте работу Merux без регистрации, перейдите на Standart после входа или подключите Pro для глубокого анализа больших выгрузок.",
+      trust: [
+        "RLS-изоляция данных в Supabase",
+        "Данные клиентов не обучают внешние модели",
+        "Удаление облачного кабинета в 1 клик"
+      ],
+      cards: [
+        {
+          id: "guest",
+          name: "Гость",
+          tag: "Без входа",
+          sub: "Быстрый тест на вашем первом вопросе или выписке.",
+          features: [
+            "5 сообщений в ИИ-чате в сутки",
+            "2 загрузки файлов (CSV, Excel, PDF, фото чеков)",
+            "Детерминированный расчёт прибыли, комиссий и аномалий",
+            "Мгновенный старт без создания аккаунта"
+          ],
+          cta: "Попробовать сейчас",
+          action: "guest"
+        },
+        {
+          id: "standart",
+          name: "Standart",
+          tag: "Базовый аккаунт",
+          sub: "Для ежедневного учёта и контроля маржи малого бизнеса.",
+          featured: true,
+          features: [
+            "50 сообщений в сутки и 10 файлов в сутки",
+            "Облачный кабинет с RLS-изоляцией и историей",
+            "Адаптивная память магазина (SKU, POS, закупочные цены)",
+            "Выгрузка чистых отчётов в Excel (.xlsx)"
+          ],
+          cta: "Создать аккаунт Standart",
+          action: "standart"
+        },
+        {
+          id: "pro",
+          name: "Pro",
+          tag: "Максимальный объём",
+          sub: "Для активных продавцов и компаний с регулярными выгрузками.",
+          pro: true,
+          features: [
+            "300 сообщений в сутки и 50 файлов в сутки",
+            "Расширенный Pro-движок и 2-shot финансовый RAG",
+            "Глубокий разбор Cash Flow Bridge, дебиторки и 910.00",
+            "Приоритетное подключение и сопровождение пилота"
+          ],
+          cta: "Открыть и запросить Pro",
+          action: "pro"
+        }
+      ]
+    },
+    KZ: {
+      kicker: "Merux тарифтері",
+      title: "Бастау мен өсуге арналған түсінікті лимиттер",
+      sub: "Тіркелмей-ақ сынап көріңіз, аккаунт ашып Standart тарифін пайдаланыңыз немесе үлкен көлемге Pro қосыңыз.",
+      trust: [
+        "Supabase RLS деректер оқшаулауы",
+        "Клиент деректері сыртқы модельдерді оқытпайды",
+        "Бұлтты деректерді 1 батырмамен жою"
+      ],
+      cards: [
+        {
+          id: "guest",
+          name: "Қонақ",
+          tag: "Тіркеусіз",
+          sub: "Алғашқы сұрақ немесе файлмен жылдам тексеру.",
+          features: [
+            "Күніне 5 хабарлама",
+            "Күніне 2 файл жүктеу (CSV, Excel, PDF, чек)",
+            "Пайда, комиссия және қателерді нақты есептеу",
+            "Аккаунтсыз бірден бастау"
+          ],
+          cta: "Қазір сынап көру",
+          action: "guest"
+        },
+        {
+          id: "standart",
+          name: "Standart",
+          tag: "Негізгі аккаунт",
+          sub: "Күнделікті есеп пен маржаны бақылауға арналған.",
+          featured: true,
+          features: [
+            "Күніне 50 хабарлама және 10 файл",
+            "RLS қорғалған бұлтты кабинет және тарих",
+            "Дүкен профилі (SKU, POS, сатып алу бағалары)",
+            "Таза Excel (.xlsx) есебін жүктеу"
+          ],
+          cta: "Standart аккаунтын ашу",
+          action: "standart"
+        },
+        {
+          id: "pro",
+          name: "Pro",
+          tag: "Жоғары көлем",
+          sub: "Тұрақты үлкен есептер мен терең талдауға арналған.",
+          pro: true,
+          features: [
+            "Күніне 300 хабарлама және 50 файл",
+            "Кеңейтілген Pro-движок және 2-shot RAG",
+            "Cash Flow Bridge, дебиторка және 910.00 терең талдауы",
+            "Басымды қосу және пилоттық қолдау"
+          ],
+          cta: "Pro қосуға өтінім",
+          action: "pro"
+        }
+      ]
+    },
+    EN: {
+      kicker: "Merux Plans",
+      title: "Clear daily limits built for small business owners",
+      sub: "Try Merux without signing up, unlock full cloud persistence on Standart, or step up to Pro for high-volume analytics.",
+      trust: [
+        "Supabase RLS row-level isolation",
+        "Customer data never trains external models",
+        "One-click cloud workspace deletion"
+      ],
+      cards: [
+        {
+          id: "guest",
+          name: "Guest",
+          tag: "No account",
+          sub: "Instant trial on your first question or uploaded sheet.",
+          features: [
+            "5 chat messages per day",
+            "2 file uploads per day (CSV, Excel, PDF, receipts)",
+            "Deterministic profit, fee & anomaly checks",
+            "Zero signup friction to get started"
+          ],
+          cta: "Try right now",
+          action: "guest"
+        },
+        {
+          id: "standart",
+          name: "Standart",
+          tag: "Account plan",
+          sub: "Built for everyday margin tracking and clean bookkeeping.",
+          featured: true,
+          features: [
+            "50 chat messages & 10 file uploads per day",
+            "Cloud workspace with Supabase RLS & chat history",
+            "Adaptive shop memory (SKU aliases, POS, COGS baseline)",
+            "Clean formula-safe Excel (.xlsx) exports"
+          ],
+          cta: "Create Standart Account",
+          action: "standart"
+        },
+        {
+          id: "pro",
+          name: "Pro",
+          tag: "High volume",
+          sub: "For busy merchants running frequent statements and scenarios.",
+          pro: true,
+          features: [
+            "300 chat messages & 50 file uploads per day",
+            "Extended Pro engine + 2-shot financial RAG",
+            "Deep Cash Flow Bridge, receivables & 910.00 planning",
+            "Priority pilot onboarding & support"
+          ],
+          cta: "Open & Request Pro",
+          action: "pro"
+        }
+      ]
+    }
+  };
+
+  const LEGAL_DOCS = {
+    RU: {
+      privacy: {
+        title: "Политика конфиденциальности Merux",
+        html: `
+          <div class="legal-note-banner">Пилотная редакция документа. Перед коммерческим масштабированием документ подлежит финальной юридической проверке с учётом Закона РК «О персональных данных и их защите».</div>
+          <h3>1. Какие данные хранятся</h3>
+          <p>При регистрации сохраняется ваш email (Supabase Auth) и данные рабочего пространства (JSON-структура сделок, профиля бизнеса и истории чата), изолированные на уровне строк БД (Row Level Security — доступ только по вашему JWT). Для контроля дневных гостевых лимитов IP-адрес хешируется с ежедневной солью (SHA-256) и в открытом виде в базе не хранится.</p>
+          <h3>2. Обработка ИИ-провайдерами</h3>
+          <p>Тексты запросов и извлечённые сводки передаются внешним API-провайдерам ИИ исключительно для формирования ответа в вашей сессии. Merux не использует ваши финансовые таблицы для обучения публичных моделей. Рекомендуем не загружать избыточные персональные данные клиентов (ИИН, номера карт).</p>
+          <h3>3. Права пользователя и удаление данных</h3>
+          <p>Вы можете в любой момент выгрузить данные в Excel (.xlsx) или полностью удалить облачное рабочее пространство кнопкой «Удалить облачные данные» в меню чата.</p>
+        `
+      },
+      terms: {
+        title: "Условия использования Merux",
+        html: `
+          <div class="legal-note-banner">Пилотная редакция. Используя Merux, вы соглашаетесь с правилами сервиса и дневными лимитами выбранного тарифа.</div>
+          <h3>1. Доступ и тарифы</h3>
+          <p>Гостевой режим предоставляет до 5 сообщений и 2 загрузок файлов в сутки. После регистрации на тарифе Standart доступны расширенные дневные квоты и облачная синхронизация; тариф Pro активируется по согласованию с командой Merux.</p>
+          <h3>2. Ограничения и безопасность</h3>
+          <p>Запрещены попытки обхода лимитов, автоматизированный парсинг, загрузка вредоносных архивов или файлов, нарушающих законодательство. Сервис применяет rate limiting и проверки целостности файлов.</p>
+          <h3>3. Доступность сервиса</h3>
+          <p>Сервис предоставляется по принципу «как есть» (as-is) в рамках пилотной и продуктовой эксплуатации.</p>
+        `
+      },
+      disclaimer: {
+        title: "Дисклеймер ИИ и налоговых расчётов",
+        html: `
+          <h3>1. Не является официальным бухгалтерским или налоговым ПО</h3>
+          <p>Merux — инструмент операционной бизнес-аналитики. Расчёты P&amp;L, Cash Flow, юнит-экономики и налоговых резервов носят управленческий информационный характер и не заменяют бухгалтера или сдачу официальной налоговой отчётности.</p>
+          <h3>2. Налоговые ставки в Казахстане (с 2026 года)</h3>
+          <p>Базовая ставка по упрощённой декларации (форма 910.00) применяется к доходу без вычета расходов и может корректироваться местными маслихатами в пределах ±50% (от 2% до 6%, например 3% в Астане). Перед уплатой налогов всегда сверяйте актуальную ставку по вашему региону и ОКЭД на kgd.gov.kz или с бухгалтером.</p>
+          <h3>3. Ответственность за исходные файлы</h3>
+          <p>Точность расчётов напрямую зависит от полноты загружаемых данных (наличия себестоимости, статусов возвратов, комиссий и курса валют). При отсутствии критических полей Merux отказывается выдумывать прибыль.</p>
+        `
+      }
+    },
+    KZ: {
+      privacy: {
+        title: "Merux құпиялылық саясаты",
+        html: `
+          <div class="legal-note-banner">Пилоттық нұсқа. Коммерциялық кеңейту алдында ҚР «Дербес деректер және оларды қорғау туралы» Заңына сәйкес заңгер тексерісінен өтеді.</div>
+          <h3>1. Қандай деректер сақталады</h3>
+          <p>Тіркелген кезде email (Supabase Auth) және жұмыс кеңістігінің деректері сақталады; әр қолданушының деректері RLS (Row Level Security) арқылы оқшауланған. Қонақ лимиттері үшін IP-мекенжай тәуліктік тұзбен SHA-256 хештеледі және ашық түрде сақталмайды.</p>
+          <h3>2. ЖИ-провайдерлер арқылы өңдеу</h3>
+          <p>Сұраныстар тек ағымдағы жауапты дайындау үшін ЖИ API-ге жіберіледі. Клиенттердің қаржылық кестелері жалпы модельдерді оқытуға қолданылмайды.</p>
+          <h3>3. Деректерді жою құқығы</h3>
+          <p>Кез келген уақытта деректерді Excel-ге жүктеуге немесе «Бұлтты деректерді жою» батырмасы арқылы толық өшіруге болады.</p>
+        `
+      },
+      terms: {
+        title: "Merux пайдалану шарттары",
+        html: `
+          <div class="legal-note-banner">Пилоттық нұсқа. Merux қызметін пайдалану арқылы тариф лимиттері мен қауіпсіздік ережелеріне келісесіз.</div>
+          <h3>1. Тарифтер мен лимиттер</h3>
+          <p>Қонақ режимінде күніне 5 хабарлама және 2 файл қолжетімді. Standart аккаунтында кеңейтілген күндік лимиттер мен бұлтты сақтау ашылады; Pro тарифі сұраныс бойынша қосылады.</p>
+          <h3>2. Қауіпсіздік талаптары</h3>
+          <p>Лимиттерді айналып өту, автоматты парсинг және зиянды файлдарды жүктеуге тыйым салынады.</p>
+        `
+      },
+      disclaimer: {
+        title: "ЖИ және салық есептері бойынша ескерту",
+        html: `
+          <h3>1. Ресми бухгалтерлік бағдарлама емес</h3>
+          <p>Merux — операциялық бизнес-аналитика құралы. P&amp;L, Cash Flow және салық резерві есептері тек басқарушылық бағалау ретінде беріледі және ресми салық есептілігін алмастырмайды.</p>
+          <h3>2. ҚР 2026 жылғы 910.00 салық мөлшерлемелері</h3>
+          <p>Жеңілдетілген декларация бойынша базалық мөлшерлеме кірістен (шығындарды шегермей) есептеледі және өңірлік мәслихат шешімімен ±50% (2%–6%) өзгеруі мүмкін. Ресми төлем алдында kgd.gov.kz немесе бухгалтер арқылы нақтылаңыз.</p>
+        `
+      }
+    },
+    EN: {
+      privacy: {
+        title: "Merux Privacy Policy",
+        html: `
+          <div class="legal-note-banner">Pilot edition. Final legal review will be completed prior to full commercial billing launch.</div>
+          <h3>1. Data We Store</h3>
+          <p>When you sign up, we store your email (Supabase Auth) and workspace JSON isolated via Postgres Row Level Security (accessible strictly with your verified JWT). Guest rate counters use daily salted SHA-256 IP hashes—raw guest IP addresses are never persisted in Postgres.</p>
+          <h3>2. AI Processing</h3>
+          <p>Query context and deterministic summaries are sent to external AI APIs solely to generate responses in your session. Merux does not use your uploaded financial data to train external models.</p>
+          <h3>3. Export &amp; Right to Erasure</h3>
+          <p>You can export your workspace to Excel (.xlsx) or permanently erase your cloud workspace at any time via “Delete Cloud Data” in the sidebar.</p>
+        `
+      },
+      terms: {
+        title: "Merux Terms of Use",
+        html: `
+          <div class="legal-note-banner">Pilot edition. By using Merux you agree to fair usage limits and security policies.</div>
+          <h3>1. Access &amp; Daily Quotas</h3>
+          <p>Guests receive 5 chat messages and 2 file uploads per day. Standart accounts unlock higher daily quotas and cloud sync; Pro access is enabled upon request.</p>
+          <h3>2. Acceptable Use</h3>
+          <p>Automated scraping, quota evasion, and malicious archive/file uploads are prohibited and enforced via rate limiting and strict file validation.</p>
+        `
+      },
+      disclaimer: {
+        title: "AI & Tax Estimate Disclaimer",
+        html: `
+          <h3>1. Operational Analytics Only</h3>
+          <p>Merux provides operational management analytics (P&amp;L, Cash Flow, SKU margins, tax reserves) and is not statutory accounting software or legal/tax filing advice.</p>
+          <h3>2. Kazakhstan 2026 Simplified Tax Rules</h3>
+          <p>Simplified declaration (Form 910.00) rates apply to gross revenue without expense deductions and may vary by region (±50% maslikhat adjustment, 2%–6%). Always confirm your applicable regional rate with a qualified accountant or kgd.gov.kz.</p>
+        `
+      }
+    }
+  };
+
+  function trackEvent(eventName) {
+    try {
+      const headers = { "Content-Type": "application/json" };
+      if (accessToken) headers["Authorization"] = `Bearer ${accessToken}`;
+      fetch("/api/event", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ event: eventName, lang }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  function initTurnstile(siteKey) {
+    turnstileSiteKey = String(siteKey || "").trim();
+    if (!turnstileSiteKey) return;
+    if (document.getElementById("cf-turnstile-script")) return;
+    const mount = () => {
+      const host = document.getElementById("turnstile-host");
+      if (!host || !window.turnstile || turnstileWidgetId !== null) return;
+      try {
+        turnstileWidgetId = window.turnstile.render(host, {
+          sitekey: turnstileSiteKey,
+          appearance: "interaction-only",
+          callback: (tok) => { turnstileToken = tok || ""; },
+          "expired-callback": () => { turnstileToken = ""; },
+          "error-callback": () => { turnstileToken = ""; }
+        });
+      } catch (_) {}
+    };
+    const s = document.createElement("script");
+    s.id = "cf-turnstile-script";
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.async = true;
+    s.defer = true;
+    s.onload = mount;
+    document.head.appendChild(s);
+  }
+
+  function resetTurnstileWidget() {
+    turnstileToken = "";
+    if (window.turnstile && turnstileWidgetId !== null) {
+      try { window.turnstile.reset(turnstileWidgetId); } catch (_) {}
+    }
+  }
+
+  function openLegalModal(docKey) {
+    const docs = LEGAL_DOCS[lang] || LEGAL_DOCS.RU;
+    const doc = docs[docKey] || docs.privacy;
+    const titleEl = document.getElementById("legal-modal-title");
+    const bodyEl = document.getElementById("legal-modal-body");
+    const modal = document.getElementById("legal-modal");
+    const backdrop = document.getElementById("legal-backdrop");
+    if (!modal || !backdrop || !titleEl || !bodyEl) return;
+    titleEl.textContent = doc.title;
+    bodyEl.innerHTML = doc.html;
+    backdrop.hidden = false;
+    modal.hidden = false;
+  }
+
+  function closeLegalModal() {
+    const modal = document.getElementById("legal-modal");
+    const backdrop = document.getElementById("legal-backdrop");
+    if (modal) modal.hidden = true;
+    if (backdrop) backdrop.hidden = true;
+  }
+
+  function renderPricing() {
+    const el = document.getElementById("pricing-content");
+    if (!el) return;
+    const p = PRICING_COPY[lang] || PRICING_COPY.RU;
+    el.innerHTML = `
+      <div class="pricing-head">
+        <span class="compare-kicker">${esc(p.kicker)}</span>
+        <h2 id="pricing-title">${esc(p.title)}</h2>
+        <p>${esc(p.sub)}</p>
+      </div>
+      <div class="pricing-grid">
+        ${p.cards.map((card) => `
+          <article class="pricing-card${card.featured ? " featured" : ""}${card.pro ? " pro-card" : ""}">
+            <div class="pricing-card-head">
+              <h3>${esc(card.name)}</h3>
+              <span class="pricing-tag">${esc(card.tag)}</span>
+            </div>
+            <p class="pricing-sub">${esc(card.sub)}</p>
+            <ul class="pricing-list">
+              ${card.features.map((f) => `<li>${esc(f)}</li>`).join("")}
+            </ul>
+            <button type="button" class="btn ${card.pro ? "btn-light" : card.featured ? "btn-primary" : "btn-outline"} pricing-cta" data-pricing-cta="${esc(card.action)}">${esc(card.cta)}</button>
+          </article>
+        `).join("")}
+      </div>
+      <div class="pricing-trust-strip">
+        ${p.trust.map((item) => `<span>✓ ${esc(item)}</span>`).join("")}
+      </div>
+    `;
+  }
+
+  async function deleteCloudWorkspace() {
+    if (!authUser || !accessToken) return;
+    const confirmMsg =
+      lang === "KZ"
+        ? "Бұлтты жұмыс кеңістігіндегі барлық деректер мен чат тарихын жоюға сенімдісіз бе?"
+        : lang === "EN"
+        ? "Permanently delete your cloud workspace data and chat history?"
+        : "Удалить все данные вашего облачного кабинета и историю чата безвозвратно?";
+    if (!window.confirm(confirmMsg)) return;
+    try {
+      const res = await apiFetch("/api/workspace", { method: "DELETE" });
+      if (!res.ok) throw new Error("delete_failed");
+      localStorage.removeItem(storageKey(lang));
+      data = loadData(lang);
+      cloudVersion = null;
+      renderSidebar();
+      resetChatThread();
+      const doneMsg =
+        lang === "KZ"
+          ? "Бұлтты деректер жойылды."
+          : lang === "EN"
+          ? "Cloud workspace data deleted."
+          : "Облачные данные удалены.";
+      showToast(doneMsg);
+    } catch (_) {
+      showToast(lang === "EN" ? "Could not delete cloud data." : "Не удалось удалить облачные данные.", true);
+    }
+  }
 
   function updateAdminEntryVisibility() {
     const btn = document.getElementById("btn-open-admin");
@@ -943,8 +1366,19 @@
     const headers = { ...(options.headers || {}) };
     if (accessToken) {
       headers["Authorization"] = `Bearer ${accessToken}`;
+    } else if (turnstileSiteKey && turnstileToken && (url === "/api/chat" || url === "/api/upload")) {
+      headers["X-Turnstile-Token"] = turnstileToken;
     }
     const res = await fetch(url, { ...options, headers });
+    if (!accessToken && turnstileSiteKey && (url === "/api/chat" || url === "/api/upload")) {
+      resetTurnstileWidget();
+    }
+    if (res.status === 403) {
+      try {
+        const j = await res.clone().json();
+        if (j.code === "bot_detected" && j.error) showToast(j.error, true);
+      } catch (_) {}
+    }
     if (res.status === 429) {
       let sec = 60;
       let customErr = null;
@@ -1239,6 +1673,7 @@
       <div class="diag-callout">${esc(c.s2DiagCallout)}</div>
     `;
     renderDiagExplorer();
+    renderPricing();
 
     // Showcase 3
     document.getElementById("s3-points").innerHTML = c.s3Points.map(([t, d]) => `
@@ -1273,6 +1708,10 @@
     const navAuth = document.getElementById("btn-nav-auth");
     if (navAuth) {
       navAuth.textContent = authUser ? authUser.email.split("@")[0] : c.signIn;
+    }
+    const delWsBtn = document.getElementById("btn-delete-workspace");
+    if (delWsBtn) {
+      delWsBtn.hidden = !(authUser && accessToken);
     }
     if (!banner) return;
     if (authUser) {
@@ -1339,6 +1778,7 @@
       btn.addEventListener("click", () => {
         activeDiagIdx = Number(btn.getAttribute("data-diag-idx")) || 0;
         renderDiagExplorer();
+    renderPricing();
       });
     });
 
@@ -1878,6 +2318,7 @@
     document.getElementById("view-landing").hidden = true;
     document.getElementById("view-chat").hidden = false;
     renderSidebar();
+    trackEvent("chat_opened");
     if (!document.getElementById("chat-messages").children.length) {
       resetChatThread();
     }
@@ -1929,6 +2370,7 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
+      trackEvent("export_xlsx");
     } catch (_) {
       appendMsg("ai", `<span class="ai-tag warn">Merux</span><div>Could not generate .xlsx export. Please try again.</div>`);
     } finally {
@@ -2050,6 +2492,10 @@
       pushHistory("assistant", `Analyzed uploaded file ${file.name}: ${payload.summary || ""}`);
       const box = document.getElementById("chat-messages");
       box.scrollTop = box.scrollHeight;
+      if (!firstUploadTracked) {
+        firstUploadTracked = true;
+        trackEvent("first_upload_completed");
+      }
       maybePromptOnGuestLimitReached(payload.quota, "upload");
     } catch (_) {
       node.querySelector(".msg-bubble").innerHTML = `<span class="ai-tag warn">Merux</span><div>Could not process the uploaded file.</div>`;
@@ -2224,6 +2670,9 @@
       const res = await fetch("/api/config");
       if (!res.ok) return;
       const cfg = await res.json();
+      if (cfg.turnstileSiteKey) {
+        initTurnstile(cfg.turnstileSiteKey);
+      }
       if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase?.createClient) return;
 
       sbClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
@@ -2366,6 +2815,35 @@
         return;
       }
 
+      const legalBtn = e.target.closest("[data-legal]");
+      if (legalBtn) {
+        openLegalModal(legalBtn.dataset.legal);
+        return;
+      }
+
+      const pricingBtn = e.target.closest("[data-pricing-cta]");
+      if (pricingBtn) {
+        const act = pricingBtn.dataset.pricingCta;
+        trackEvent("pricing_viewed");
+        if (act === "guest") {
+          openChat(null);
+        } else if (act === "standart") {
+          if (authUser) openChat(null);
+          else openAuthModal("signup");
+        } else if (act === "pro") {
+          openChat(null);
+          const proHint =
+            lang === "KZ"
+              ? "Pro тарифін қосу үшін аккаунт ашып, Merux командасына хабарласыңыз."
+              : lang === "EN"
+              ? "Create your account and reach out to the Merux team to enable Pro limits."
+              : "Создайте аккаунт и свяжитесь с командой Merux для активации тарифа Pro.";
+          if (!authUser) openAuthModal("signup", proHint);
+          else showToast(proHint);
+        }
+        return;
+      }
+
       if (e.target.closest("#btn-sign-out")) {
         if (sbClient) await sbClient.auth.signOut();
         authUser = null;
@@ -2436,6 +2914,9 @@
     document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
     document.getElementById("btn-close-auth").addEventListener("click", closeAuthModal);
     document.getElementById("auth-backdrop").addEventListener("click", closeAuthModal);
+    document.getElementById("btn-close-legal")?.addEventListener("click", closeLegalModal);
+    document.getElementById("legal-backdrop")?.addEventListener("click", closeLegalModal);
+    document.getElementById("btn-delete-workspace")?.addEventListener("click", deleteCloudWorkspace);
     document.getElementById("btn-auth-mode-toggle").addEventListener("click", () => {
       authMode = authMode === "signin" ? "signup" : "signin";
       updateAuthModalText();
@@ -2463,10 +2944,12 @@
           errEl.className = "auth-error";
           errEl.hidden = false;
         } else if (authMode === "signup" && !resData?.session) {
+          trackEvent("signup_completed");
           errEl.textContent = COPY[lang].authCheckEmail;
           errEl.className = "auth-error auth-info";
           errEl.hidden = false;
         } else {
+          if (authMode === "signup") trackEvent("signup_completed");
           if (resData?.session) {
             authUser = resData.session.user;
             accessToken = resData.session.access_token;
@@ -2489,6 +2972,7 @@
         if (!document.getElementById("data-drawer").hidden) closeDrawer();
         if (!document.getElementById("auth-modal").hidden) closeAuthModal();
         if (!document.getElementById("admin-modal")?.hidden) closeAdminModal();
+        if (!document.getElementById("legal-modal")?.hidden) closeLegalModal();
       }
     });
 
@@ -2593,6 +3077,7 @@
     refreshTabFavicon();
     initAdminModal();
     loadPlanLimits();
+    trackEvent("landing_view");
   }
 
   function closeAdminModal() {
@@ -2633,10 +3118,29 @@
       form.hidden = true;
       dash.hidden = false;
       const st = j.stats || {};
+      const fn = st.funnel || {};
       statsEl.innerHTML = `
         <div class="admin-stat-card"><span>Аккаунты</span><strong>${Number(st.totalUsers || 0)}</strong></div>
         <div class="admin-stat-card"><span>Тариф Pro</span><strong>${Number(st.proUsers || 0)}</strong></div>
         <div class="admin-stat-card"><span>Тариф Standart</span><strong>${Number(st.standartUsers || 0)}</strong></div>
+      `;
+      let funnelBox = document.getElementById("admin-funnel-box");
+      if (!funnelBox) {
+        funnelBox = document.createElement("div");
+        funnelBox.id = "admin-funnel-box";
+        funnelBox.className = "admin-funnel-box";
+        statsEl.insertAdjacentElement("afterend", funnelBox);
+      }
+      funnelBox.innerHTML = `
+        <div class="admin-funnel-title">Воронка за 7 дней (без ПДн)</div>
+        <div class="admin-funnel-grid">
+          <div class="admin-funnel-item"><span>Landing</span><strong>${Number(fn.landing_view || 0)}</strong></div>
+          <div class="admin-funnel-item"><span>Открыли чат</span><strong>${Number(fn.chat_opened || 0)}</strong></div>
+          <div class="admin-funnel-item"><span>Загрузки</span><strong>${Number(fn.first_upload_completed || 0)}</strong></div>
+          <div class="admin-funnel-item"><span>Упор в лимит</span><strong>${Number(fn.guest_limit_hit || 0)}</strong></div>
+          <div class="admin-funnel-item"><span>Регистрации</span><strong>${Number(fn.signup_completed || 0)}</strong></div>
+          <div class="admin-funnel-item"><span>Экспорт XLSX</span><strong>${Number(fn.export_xlsx || 0)}</strong></div>
+        </div>
       `;
       const users = Array.isArray(j.users) ? j.users : [];
       listEl.innerHTML = users.map((u) => {

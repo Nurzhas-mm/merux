@@ -64,6 +64,18 @@ async function smoke() {
         j.quota?.used === undefined
     },
     { name: "workspace_401", url: `${BASE}/api/workspace`, expect: 401 },
+    { name: "workspace_delete_401", url: `${BASE}/api/workspace`, method: "DELETE", expect: 401 },
+    { name: "robots_txt", url: `${BASE}/robots.txt`, expect: 200 },
+    { name: "sitemap_xml", url: `${BASE}/sitemap.xml`, expect: 200 },
+    {
+      name: "funnel_event_200",
+      url: `${BASE}/api/event`,
+      method: "POST",
+      extraHeaders: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event: "landing_view", lang: "RU" }),
+      expect: 200,
+      assertJson: (j) => j.ok === true
+    },
     { name: "leak_block_server_mjs", url: `${BASE}/server.mjs`, expect: 404 },
     { name: "leak_block_dotenv", url: `${BASE}/.env`, expect: 404 },
     { name: "stealth_admin_404", url: `${BASE}/api/admin/overview`, expect: 404 },

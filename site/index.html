@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Merux — понятный учёт продаж, комиссий, расходов и склада для малого бизнеса. Загрузите выписку или напишите в чат — получите чистую прибыль без формул." />
+  <meta name="theme-color" content="#047857" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Merux" />
+  <meta property="og:title" content="Merux — Чистая прибыль и финансовый AI-аналитик для малого бизнеса" />
+  <meta property="og:description" content="Загрузите Excel, CSV, PDF или фото чека — детерминированный движок посчитает чистую прибыль, Cash Flow, комиссии и убыточные товары за 30 секунд." />
+  <meta property="og:url" content="https://merux-production.up.railway.app/site/" />
+  <meta property="og:image" content="https://merux-production.up.railway.app/merux-bot-180.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Merux — Чистая прибыль и учёт для малого бизнеса" />
+  <meta name="twitter:description" content="Детерминированная финансовая аналитика P&L и Cash Flow, сверка комиссий и честный ИИ без галлюцинаций." />
   <title>Merux — Чистая прибыль и учёт для малого бизнеса</title>
   <link rel="icon" type="image/svg+xml" href="/site/favicon.svg?v=7" />
   <link rel="icon" type="image/png" sizes="32x32" href="/merux-bot-32.png?v=7" />
@@ -13,8 +23,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/merux-bot-180.png?v=7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -42,6 +52,7 @@
           <a href="#showcase-explore" data-i18n="navFeatures">Capabilities</a>
           <a href="#showcase-bento" data-i18n="navAnalysis">Why Merux</a>
           <a href="#showcase-compare" data-i18n="navCompare">Почему Merux</a>
+          <a href="#showcase-pricing" data-i18n="navPricing">Тарифы</a>
         </div>
 
         <div class="nav-actions">
@@ -267,6 +278,11 @@
         <div class="compare-inner" id="compare-content"></div>
       </section>
 
+      <!-- TRANSPARENT PLANS (GUEST / STANDART / PRO) -->
+      <section id="showcase-pricing" class="pricing-section" aria-labelledby="pricing-title">
+        <div class="pricing-inner" id="pricing-content"></div>
+      </section>
+
       <!-- FINAL CTA BAND -->
       <section id="closing-cta" class="closing-cta">
         <div class="closing-inner">
@@ -287,6 +303,11 @@
     <footer class="landing-footer">
       <div class="landing-footer-inner">
         <span>Merux · Business Intelligence</span>
+        <div class="footer-legal-links">
+          <button type="button" class="footer-legal-btn" data-legal="privacy" data-i18n="legalPrivacy">Политика конфиденциальности</button>
+          <button type="button" class="footer-legal-btn" data-legal="terms" data-i18n="legalTerms">Условия использования</button>
+          <button type="button" class="footer-legal-btn" data-legal="disclaimer" data-i18n="legalDisclaimer">Дисклеймер ИИ и налогов</button>
+        </div>
         <span data-i18n="footerNote">Operational business insights · Not statutory tax or accounting software</span>
       </div>
     </footer>
@@ -337,6 +358,10 @@
           <button type="button" class="btn-sidebar-link" id="btn-reset-chat">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             <span data-i18n="resetDemo">Clear Data</span>
+          </button>
+          <button type="button" class="btn-sidebar-link btn-danger-subtle" id="btn-delete-workspace" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            <span data-i18n="deleteCloudData">Удалить облачные данные</span>
           </button>
         </div>
       </div>
@@ -479,10 +504,23 @@
     </div>
   </div>
 
+  <!-- LEGAL & TRUST MODAL (PRIVACY / TERMS / AI DISCLAIMER) -->
+  <div id="legal-backdrop" class="drawer-backdrop" hidden></div>
+  <div id="legal-modal" class="auth-modal legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+    <div class="auth-modal-head">
+      <h2 id="legal-modal-title">Privacy Policy</h2>
+      <button type="button" class="btn-subtle" id="btn-close-legal" aria-label="Close">✕</button>
+    </div>
+    <div id="legal-modal-body" class="legal-modal-body"></div>
+  </div>
+
+  <!-- OPTIONAL CLOUDFLARE TURNSTILE CONTAINER (MOUNTED ONLY WHEN CONFIGURED) -->
+  <div id="turnstile-host" class="turnstile-host" aria-hidden="true"></div>
+
   <!-- TOAST NOTIFICATIONS -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-  <script src="app.js?v=15" defer></script>
+  <script src="app.js?v=16" defer></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
   --radius-lg: 22px;
   --shadow-soft: 0 10px 34px -10px rgb(5 46 38 / 0.08), 0 2px 8px -2px rgb(5 46 38 / 0.04);
   --shadow-stage: 0 28px 64px -20px rgb(5 46 38 / 0.14), 0 4px 16px -4px rgb(5 46 38 / 0.06);
-  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -2829,7 +2829,281 @@ body {
   100% { transform: translateY(0) scale(1); }
 }
 
+/* ==================== PRICING SECTION ==================== */
+.pricing-section {
+  padding: 4.5rem 1.25rem;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.pricing-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.pricing-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2.5rem;
+}
+
+.pricing-head h2 {
+  margin: 0.45rem 0 0.65rem;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.pricing-head p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.pricing-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.5rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.pricing-card.featured {
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 18px 42px -18px rgb(4 120 87 / 0.25);
+}
+
+.pricing-card.pro-card {
+  background: linear-gradient(160deg, var(--bg-obsidian), var(--bg-obsidian-2));
+  border-color: rgba(110, 231, 183, 0.25);
+  color: #ecfdf5;
+}
+
+.pricing-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pricing-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+}
+
+.pricing-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pricing-card.pro-card .pricing-tag {
+  background: rgba(110, 231, 183, 0.16);
+  color: #a7f3d0;
+}
+
+.pricing-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.pricing-card.pro-card .pricing-sub {
+  color: rgba(236, 253, 245, 0.82);
+}
+
+.pricing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  flex: 1;
+}
+
+.pricing-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.45;
+}
+
+.pricing-list li::before {
+  content: "✓";
+  color: var(--emerald);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.pricing-card.pro-card .pricing-list li::before {
+  color: #6ee7b7;
+}
+
+.pricing-cta {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.4rem;
+}
+
+.pricing-trust-strip {
+  margin-top: 1.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.4rem;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+/* ==================== FOOTER LEGAL & LEGAL MODAL ==================== */
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+}
+
+.footer-legal-btn {
+  background: none;
+  border: 0;
+  padding: 0.15rem 0.25rem;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-legal-btn:hover {
+  color: var(--accent);
+}
+
+.legal-modal {
+  width: min(640px, calc(100vw - 1.5rem));
+  max-height: 84vh;
+  overflow-y: auto;
+}
+
+.legal-modal-body {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  line-height: 1.62;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.legal-modal-body h3 {
+  margin: 0.4rem 0 0;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.legal-modal-body p {
+  margin: 0;
+}
+
+.legal-note-banner {
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-size: 0.82rem;
+  border: 1px solid rgba(180, 83, 9, 0.2);
+}
+
+.btn-danger-subtle {
+  color: var(--red) !important;
+}
+
+.btn-danger-subtle[hidden] {
+  display: none !important;
+}
+
+.admin-funnel-box {
+  margin: 0.5rem 0 0.9rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.admin-funnel-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-bottom: 0.5rem;
+}
+
+.admin-funnel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.admin-funnel-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.admin-funnel-item span {
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.admin-funnel-item strong {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.turnstile-host {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 40;
+}
+
+@media (max-width: 900px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal.pre-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   .meru-mascot .meru-body,
   .meru-mascot .meru-shadow,
   .meru-mascot .meru-shard-l,

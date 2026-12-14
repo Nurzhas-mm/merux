@@ -55,7 +55,7 @@ const SECURITY_HEADERS = {
   "X-Permitted-Cross-Domain-Policies": "none",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 };
 
 const UPSTREAM_TIMEOUT_MS = 40_000;
@@ -378,7 +378,102 @@ function checkRateLimit(req, bucketName, user = null) {
   return { allowed: true };
 }
 
-// Daily Guest / Standart / Pro plan quotas (percentage-only usage exposure)
+// Optional Cloudflare Turnstile anti-bot protection for guest /api/chat and /api/upload
+const TURNSTILE_SITE_KEY = (process.env.TURNSTILE_SITE_KEY || "").trim();
+const TURNSTILE_SECRET_KEY = (process.env.TURNSTILE_SECRET_KEY || "").trim();
+const turnstileTokenCache = new Map();
+
+function isTurnstileEnabled() {
+  return Boolean(TURNSTILE_SITE_KEY && TURNSTILE_SECRET_KEY);
+}
+
+function botDetectedMessage(lang) {
+  if (lang === "KZ") return "Қауіпсіздік тексерісі өтпеді. Бетті жаңартып, қайта көріңіз немесе аккаунтқа кіріңіз.";
+  if (lang === "EN") return "Security verification failed. Please refresh the page and try again, or sign in.";
+  return "Проверка безопасности не пройдена. Обновите страницу и попробуйте снова или войдите в аккаунт.";
+}
+
+async function verifyTurnstileForGuest(req, bodyToken = "") {
+  if (!isTurnstileEnabled()) return { ok: true, skipped: true };
+  const token = String(req.headers["x-turnstile-token"] || bodyToken || "").trim();
+  if (!token || token.length > 2048) return { ok: false, reason: "missing_token" };
+
+  const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+  const cached = turnstileTokenCache.get(tokenHash);
+  if (cached && cached.expiresAt > Date.now()) {
+    return { ok: cached.ok, cached: true };
+  }
+  if (turnstileTokenCache.size > 500) {
+    const now = Date.now();
+    for (const [k, v] of turnstileTokenCache.entries()) {
+      if (v.expiresAt <= now) turnstileTokenCache.delete(k);
+    }
+  }
+
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), 5_000);
+  try {
+    const form = new URLSearchParams({
+      secret: TURNSTILE_SECRET_KEY,
+      response: token,
+      remoteip: getClientIp(req)
+    });
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+      signal: ac.signal
+    });
+    clearTimeout(timer);
+    if (!r.ok) return { ok: false, reason: `http_${r.status}` };
+    const j = await r.json().catch(() => ({}));
+    const ok = Boolean(j?.success);
+    if (ok) {
+      turnstileTokenCache.set(tokenHash, { ok: true, expiresAt: Date.now() + 5 * 60_000 });
+    }
+    return { ok, reason: ok ? "verified" : "rejected" };
+  } catch (err) {
+    clearTimeout(timer);
+    console.warn("[Merux] Turnstile verification error:", err.message);
+    return { ok: false, reason: "verify_unavailable" };
+  }
+}
+
+// Privacy-first product funnel events (strict allowlist, zero PII / zero financial data)
+const FUNNEL_ALLOWLIST = new Set([
+  "landing_view",
+  "chat_opened",
+  "pricing_viewed",
+  "first_upload_completed",
+  "guest_limit_hit",
+  "signup_completed",
+  "export_xlsx",
+  "workspace_deleted"
+]);
+
+function recordFunnelEvent(eventName, lang = "RU", tier = "guest") {
+  if (!supabaseDb || !FUNNEL_ALLOWLIST.has(eventName)) return;
+  const cleanLang = ["RU", "KZ", "EN"].includes(String(lang || "").toUpperCase())
+    ? String(lang).toUpperCase()
+    : "RU";
+  const cleanTier = ["guest", "standart", "pro"].includes(String(tier || "").toLowerCase())
+    ? String(tier).toLowerCase()
+    : "guest";
+  supabaseDb
+    .from("funnel_events")
+    .insert({
+      event_day: todayAlmaty(),
+      event_name: eventName,
+      lang: cleanLang,
+      tier: cleanTier
+    })
+    .then(({ error }) => {
+      if (error) console.warn("[Merux] funnel_events insert skipped:", error.message);
+    })
+    .catch(() => {});
+}
+
+// Daily Guest / Standart / Pro plan quotas (persisted in Supabase Postgres; percentage-only exposure)
 const PLAN_LIMITS = {
   guest:    { label: "Guest",    tier: "guest",    chat: 5,   upload: 2 },
   standart: { label: "Standart", tier: "standart", chat: 50,  upload: 10 },
@@ -387,14 +482,22 @@ const PLAN_LIMITS = {
 const planCache = new Map();
 const dailyUsage = new Map();
 
-function todayUtc() {
-  return new Date().toISOString().slice(0, 10);
+// Kazakhstan uses a single UTC+5 timezone (Asia/Almaty)
+const ALMATY_OFFSET_MS = 5 * 60 * 60 * 1000;
+
+function todayAlmaty() {
+  return new Date(Date.now() + ALMATY_OFFSET_MS).toISOString().slice(0, 10);
 }
 
-function secondsUntilUtcMidnight() {
-  const now = new Date();
-  const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0);
-  return Math.max(60, Math.ceil((next - now.getTime()) / 1000));
+function secondsUntilAlmatyMidnight() {
+  const shifted = new Date(Date.now() + ALMATY_OFFSET_MS);
+  const nextMidnightShifted = Date.UTC(
+    shifted.getUTCFullYear(),
+    shifted.getUTCMonth(),
+    shifted.getUTCDate() + 1,
+    0, 0, 0
+  );
+  return Math.max(60, Math.ceil((nextMidnightShifted - shifted.getTime()) / 1000));
 }
 
 async function resolveUserPlanKey(user) {
@@ -418,29 +521,36 @@ async function resolveUserPlanKey(user) {
   return planKey;
 }
 
-function getDailyUsageBucket(req, user) {
-  const day = todayUtc();
+function buildUsageKey(req, user, day = todayAlmaty()) {
+  if (user?.id) return `${day}:user:${user.id}`;
+  // Hash guest IP with daily rotating salt so raw client IPs are never stored in Postgres
+  const ipHash = crypto
+    .createHash("sha256")
+    .update(`${getClientIp(req)}|${day}|merux-guest-salt-v1`)
+    .digest("hex")
+    .slice(0, 24);
+  return `${day}:ip:${ipHash}`;
+}
+
+function getDailyUsageBucketMemory(key, day) {
   if (dailyUsage.size > 500) {
     for (const k of dailyUsage.keys()) {
       if (!k.startsWith(day + ":")) dailyUsage.delete(k);
     }
   }
-  const subject = user?.id ? `user:${user.id}` : `ip:${getClientIp(req)}`;
-  const key = `${day}:${subject}`;
   let entry = dailyUsage.get(key);
   if (!entry) {
     entry = { chat: 0, upload: 0 };
     dailyUsage.set(key, entry);
   }
-  return { day, entry };
+  return entry;
 }
 
-function buildQuotaSnapshot(req, user, planKey) {
+function formatQuotaSnapshot(user, planKey, day, chatCount, uploadCount) {
   const effectiveKey = planKey || (user?.id ? "standart" : "guest");
   const cfg = PLAN_LIMITS[effectiveKey] || PLAN_LIMITS.guest;
-  const { day, entry } = getDailyUsageBucket(req, user);
-  const chatPct = Math.min(100, Math.round((entry.chat / cfg.chat) * 100));
-  const uploadPct = Math.min(100, Math.round((entry.upload / cfg.upload) * 100));
+  const chatPct = Math.min(100, Math.round((Number(chatCount || 0) / cfg.chat) * 100));
+  const uploadPct = Math.min(100, Math.round((Number(uploadCount || 0) / cfg.upload) * 100));
   return {
     plan: cfg.label,
     tier: cfg.tier,
@@ -454,20 +564,64 @@ function buildQuotaSnapshot(req, user, planKey) {
   };
 }
 
-function consumeDailyQuota(req, user, planKey, kind) {
-  const cfg = PLAN_LIMITS[planKey] || PLAN_LIMITS.standart;
-  const { entry } = getDailyUsageBucket(req, user);
+async function getQuotaSnapshotAsync(req, user, planKey) {
+  const day = todayAlmaty();
+  const key = buildUsageKey(req, user, day);
+  if (supabaseDb) {
+    try {
+      const { data, error } = await supabaseDb
+        .from("usage_counters")
+        .select("chat_count, upload_count")
+        .eq("key", key)
+        .maybeSingle();
+      if (!error) {
+        return formatQuotaSnapshot(user, planKey, day, data?.chat_count || 0, data?.upload_count || 0);
+      }
+    } catch (_) {}
+  }
+  const entry = getDailyUsageBucketMemory(key, day);
+  return formatQuotaSnapshot(user, planKey, day, entry.chat, entry.upload);
+}
+
+async function consumeDailyQuotaAsync(req, user, planKey, kind) {
+  const effectiveKey = planKey || (user?.id ? "standart" : "guest");
+  const cfg = PLAN_LIMITS[effectiveKey] || PLAN_LIMITS.guest;
+  const day = todayAlmaty();
+  const key = buildUsageKey(req, user, day);
+
+  if (supabaseDb) {
+    try {
+      const { data, error } = await supabaseDb.rpc("increment_usage_counter", {
+        p_key: key,
+        p_kind: kind,
+        p_limit: cfg[kind]
+      });
+      if (!error && Array.isArray(data) && data.length > 0) {
+        const row = data[0];
+        return {
+          allowed: Boolean(row.allowed),
+          retryAfterSec: row.allowed ? 0 : secondsUntilAlmatyMidnight(),
+          quota: formatQuotaSnapshot(user, effectiveKey, day, row.chat_count, row.upload_count)
+        };
+      }
+    } catch (err) {
+      console.warn("[Merux] Persistent quota RPC fallback to memory:", err.message);
+    }
+  }
+
+  const entry = getDailyUsageBucketMemory(key, day);
   if (entry[kind] >= cfg[kind]) {
     return {
       allowed: false,
-      retryAfterSec: secondsUntilUtcMidnight(),
-      quota: buildQuotaSnapshot(req, user, planKey)
+      retryAfterSec: secondsUntilAlmatyMidnight(),
+      quota: formatQuotaSnapshot(user, effectiveKey, day, entry.chat, entry.upload)
     };
   }
   entry[kind] += 1;
   return {
     allowed: true,
-    quota: buildQuotaSnapshot(req, user, planKey)
+    retryAfterSec: 0,
+    quota: formatQuotaSnapshot(user, effectiveKey, day, entry.chat, entry.upload)
   };
 }
 
@@ -2064,6 +2218,17 @@ function serveStatic(req, res, urlPath) {
 const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || "/").split("?")[0];
 
+  if (req.method === "GET" && urlPath === "/robots.txt") {
+    res.writeHead(200, { ...SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" });
+    return res.end("User-agent: *\nAllow: /site/\nDisallow: /api/\nSitemap: https://merux-production.up.railway.app/sitemap.xml\n");
+  }
+
+  if (req.method === "GET" && urlPath === "/sitemap.xml") {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://merux-production.up.railway.app/site/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n</urlset>\n`;
+    res.writeHead(200, { ...SECURITY_HEADERS, "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" });
+    return res.end(xml);
+  }
+
   if (req.method === "GET" && urlPath === "/api/health") {
     return sendJson(res, 200, { ok: true, uptime: Math.round(process.uptime() * 100) / 100 });
   }
@@ -2071,8 +2236,26 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && urlPath === "/api/config") {
     return sendJson(res, 200, {
       supabaseUrl: SUPABASE_URL,
-      supabaseAnonKey: SUPABASE_ANON_KEY
+      supabaseAnonKey: SUPABASE_ANON_KEY,
+      turnstileSiteKey: TURNSTILE_SITE_KEY
     });
+  }
+
+  if (req.method === "POST" && urlPath === "/api/event") {
+    try {
+      const rl = checkRateLimit(req, "export", null);
+      if (!rl.allowed) return sendJson(res, 204, {});
+      const body = await readJsonBody(req, 4_096);
+      const evt = String(body?.event || "").trim();
+      if (FUNNEL_ALLOWLIST.has(evt)) {
+        const user = await verifySupabaseUser(req);
+        const tier = user?.id ? await resolveUserPlanKey(user) : "guest";
+        recordFunnelEvent(evt, body?.lang || "RU", tier);
+      }
+      return sendJson(res, 200, { ok: true });
+    } catch (_) {
+      return sendJson(res, 200, { ok: true });
+    }
   }
 
   if (req.method === "GET" && urlPath === "/api/status") {
@@ -2086,7 +2269,7 @@ const server = http.createServer(async (req, res) => {
     const planKey = await resolveUserPlanKey(user);
     return sendJson(res, 200, {
       ok: true,
-      quota: buildQuotaSnapshot(req, user, planKey),
+      quota: await getQuotaSnapshotAsync(req, user, planKey),
       isOwner: isPinnedAdminUser(user)
     });
   }
@@ -2114,12 +2297,19 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "GET" && urlPath === "/api/admin/overview") {
       try {
-        const [{ data: usersPage, error: uErr }, { data: wsRows, error: wErr }] = await Promise.all([
+        const sevenDaysAgo = new Date(Date.now() + ALMATY_OFFSET_MS - 7 * 86400_000).toISOString().slice(0, 10);
+        const [{ data: usersPage, error: uErr }, { data: wsRows, error: wErr }, { data: funnelRows }] = await Promise.all([
           supabaseDb.auth.admin.listUsers({ page: 1, perPage: 200 }),
-          supabaseDb.from("workspaces").select("user_id, plan, lang, version, updated_at")
+          supabaseDb.from("workspaces").select("user_id, plan, lang, version, updated_at"),
+          supabaseDb.from("funnel_events").select("event_name").gte("event_day", sevenDaysAgo).limit(5000)
         ]);
         if (uErr) throw uErr;
         if (wErr) throw wErr;
+
+        const funnel = {};
+        for (const r of funnelRows || []) {
+          funnel[r.event_name] = (funnel[r.event_name] || 0) + 1;
+        }
 
         const wsMap = new Map((wsRows || []).map((w) => [w.user_id, w]));
         const users = (usersPage?.users || []).map((u) => {
@@ -2144,7 +2334,8 @@ const server = http.createServer(async (req, res) => {
             proUsers: proCount,
             standartUsers: users.length - proCount,
             totalAiCalls,
-            uptimeSec: Math.round(process.uptime())
+            uptimeSec: Math.round(process.uptime()),
+            funnel
           },
           users
         });
@@ -2193,7 +2384,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Protected workspace endpoints (Supabase Auth JWT required)
-  if (urlPath === "/api/workspace" && (req.method === "GET" || req.method === "PUT")) {
+  if (urlPath === "/api/workspace" && (req.method === "GET" || req.method === "PUT" || req.method === "DELETE")) {
     const user = await verifySupabaseUser(req);
     if (!user) {
       return sendJson(res, 401, { error: "Unauthorized. Please sign in." });
@@ -2214,6 +2405,23 @@ const server = http.createServer(async (req, res) => {
       } catch (err) {
         console.error("GET /api/workspace error:", err.message);
         return sendJson(res, 500, { error: "Could not load cloud workspace." });
+      }
+    }
+
+    if (req.method === "DELETE") {
+      try {
+        const { error: delErr } = await supabaseDb
+          .from("workspaces")
+          .delete()
+          .eq("user_id", user.id);
+        if (delErr) throw delErr;
+        planCache.delete(user.id);
+        logUsage("DELETE /api/workspace", user);
+        recordFunnelEvent("workspace_deleted", "RU", "standart");
+        return sendJson(res, 200, { ok: true, deleted: true });
+      } catch (err) {
+        console.error("DELETE /api/workspace error:", err.message);
+        return sendJson(res, 500, { error: "Could not delete cloud workspace." });
       }
     }
 
@@ -2322,8 +2530,15 @@ const server = http.createServer(async (req, res) => {
     try {
       const body = await readJsonBody(req, MAX_JSON_BYTES);
       reqLang = detectEffectiveLang(["RU", "KZ", "EN"].includes(body.lang) ? body.lang : "RU", body.message || "");
-      const quotaCheck = consumeDailyQuota(req, user, planKey, "chat");
+      if (!user?.id && isTurnstileEnabled()) {
+        const tsCheck = await verifyTurnstileForGuest(req, body.turnstileToken || "");
+        if (!tsCheck.ok) {
+          return sendJson(res, 403, { error: botDetectedMessage(reqLang), code: "bot_detected" });
+        }
+      }
+      const quotaCheck = await consumeDailyQuotaAsync(req, user, planKey, "chat");
       if (!quotaCheck.allowed && !isPinnedAdminUser(user)) {
+        if (!user?.id) recordFunnelEvent("guest_limit_hit", reqLang, "guest");
         return sendJson(
           res,
           429,
@@ -2551,6 +2766,7 @@ const server = http.createServer(async (req, res) => {
       let lang = "RU";
       let data = {};
       let uploadPrompt = "";
+      let bodyTurnstileToken = "";
 
       let maxFileBytes = MAX_UPLOAD_FILE_BYTES;
       if (ct.includes("multipart/form-data")) {
@@ -2561,6 +2777,7 @@ const server = http.createServer(async (req, res) => {
         fileBuf = parsed.file.buffer;
         lang = parsed.fields.lang || "RU";
         uploadPrompt = parsed.fields.prompt || parsed.fields.message || "";
+        bodyTurnstileToken = parsed.fields.turnstileToken || "";
         if (parsed.fields.data) {
           try { data = JSON.parse(parsed.fields.data); } catch (_) {}
         }
@@ -2573,14 +2790,23 @@ const server = http.createServer(async (req, res) => {
         fileBuf = Buffer.from(body.dataBase64, "base64");
         lang = body.lang || "RU";
         uploadPrompt = body.prompt || body.message || "";
+        bodyTurnstileToken = body.turnstileToken || "";
         data = body.data || {};
       }
 
       // Unified validation for both multipart and JSON upload paths
       const ext = validateUploadedFile(filename, fileBuf, maxFileBytes);
 
-      const uploadQuota = consumeDailyQuota(req, user, planKey, "upload");
+      if (!user?.id && isTurnstileEnabled()) {
+        const tsCheck = await verifyTurnstileForGuest(req, bodyTurnstileToken);
+        if (!tsCheck.ok) {
+          return sendJson(res, 403, { error: botDetectedMessage(lang), code: "bot_detected" });
+        }
+      }
+
+      const uploadQuota = await consumeDailyQuotaAsync(req, user, planKey, "upload");
       if (!uploadQuota.allowed && !isPinnedAdminUser(user)) {
+        if (!user?.id) recordFunnelEvent("guest_limit_hit", lang, "guest");
         return sendJson(
           res,
           429,
