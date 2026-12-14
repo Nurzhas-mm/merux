@@ -2608,11 +2608,23 @@
     const head = document.head;
     if (!head) return;
     head.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach((el) => el.remove());
+    const svgIcon = [
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">',
+      '<rect width="32" height="32" rx="8" fill="#064E3B"/>',
+      '<polygon points="16,2 19.2,4.8 16,7.2 12.8,4.8" fill="#A7F3D0"/>',
+      '<rect x="4" y="7" width="24" height="20.5" rx="6.5" fill="#10B981" stroke="#A7F3D0" stroke-width="1.2"/>',
+      '<rect x="7.5" y="12" width="17" height="10.5" rx="4.2" fill="#022C22"/>',
+      '<rect x="11" y="14.9" width="3.1" height="4.6" rx="1.55" fill="#6EE7B7"/>',
+      '<rect x="17.9" y="14.9" width="3.1" height="4.6" rx="1.55" fill="#6EE7B7"/>',
+      '<rect x="12.5" y="24.2" width="7" height="1.5" rx="0.75" fill="#A7F3D0"/>',
+      "</svg>"
+    ].join("");
     const icons = [
-      { rel: "icon", type: "image/png", sizes: "32x32", href: "/merux-bot-32.png" },
-      { rel: "icon", type: "image/png", sizes: "16x16", href: "/merux-bot-16.png" },
-      { rel: "icon", type: "image/png", sizes: "64x64", href: "/merux-bot-64.png" },
-      { rel: "shortcut icon", type: "image/x-icon", sizes: "any", href: "/merux-bot-v6.ico" }
+      { rel: "icon", type: "image/svg+xml", sizes: "any", href: "data:image/svg+xml," + encodeURIComponent(svgIcon) },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/merux-bot-32.png?v=7" },
+      { rel: "icon", type: "image/png", sizes: "16x16", href: "/merux-bot-16.png?v=7" },
+      { rel: "icon", type: "image/png", sizes: "64x64", href: "/merux-bot-64.png?v=7" },
+      { rel: "shortcut icon", type: "image/x-icon", sizes: "any", href: "/merux-bot-v6.ico?v=7" }
     ];
     for (const ic of icons) {
       const link = document.createElement("link");
