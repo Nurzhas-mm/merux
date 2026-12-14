@@ -1889,6 +1889,14 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.quota-row-meta strong.warn {
+  color: var(--amber);
+}
+
+.quota-row-meta strong.full {
+  color: var(--red);
+}
+
 .quota-bar {
   height: 4px;
   width: 100%;

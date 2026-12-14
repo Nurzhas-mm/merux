@@ -637,7 +637,7 @@
   function renderPlanQuota() {
     const box = document.getElementById("plan-quota-box");
     if (!box) return;
-    if (!planQuota || !planQuota.signedIn || !planQuota.usagePct) {
+    if (!planQuota || !planQuota.signedIn || (!planQuota.remainingPct && !planQuota.usagePct)) {
       box.hidden = true;
       return;
     }
@@ -647,14 +647,23 @@
     const chatLbl = lang === "KZ" ? "Хабарламалар" : lang === "EN" ? "Messages" : "Сообщения";
     const uploadLbl = lang === "KZ" ? "Файлдар" : lang === "EN" ? "Files" : "Файлы";
 
-    const rowHtml = (label, rawPct) => {
-      const pct = Math.max(0, Math.min(100, Math.round(Number(rawPct) || 0)));
-      const cls = pct >= 100 ? "full" : pct >= 80 ? "warn" : "";
+    const getRemainingPct = (kind) => {
+      if (planQuota.remainingPct && typeof planQuota.remainingPct[kind] === "number") {
+        return planQuota.remainingPct[kind];
+      }
+      const used = Number(planQuota.usagePct?.[kind] || 0);
+      return Math.max(0, 100 - used);
+    };
+
+    // Countdown display from 100% down to 0%
+    const rowHtml = (label, rawRemPct) => {
+      const pct = Math.max(0, Math.min(100, Math.round(Number(rawRemPct) || 0)));
+      const cls = pct <= 0 ? "full" : pct <= 20 ? "warn" : "";
       return `
         <div class="quota-row">
           <div class="quota-row-meta">
             <span>${esc(label)}</span>
-            <strong>${pct}%</strong>
+            <strong class="${cls}">${pct}%</strong>
           </div>
           <div class="quota-bar"><div class="quota-bar-fill ${cls}" style="width:${pct}%"></div></div>
         </div>
@@ -667,8 +676,8 @@
         <span>${esc(titleTxt)}</span>
         <span class="plan-badge${isPro ? " pro" : ""}">${esc(planLabel)}</span>
       </div>
-      ${rowHtml(chatLbl, planQuota.usagePct.chat)}
-      ${rowHtml(uploadLbl, planQuota.usagePct.upload)}
+      ${rowHtml(chatLbl, getRemainingPct("chat"))}
+      ${rowHtml(uploadLbl, getRemainingPct("upload"))}
     `;
   }
 
@@ -1026,16 +1035,20 @@
     const c = COPY[lang];
     const m = computeMetrics();
     renderAuthBanner();
-    document.getElementById("snap-business-name").textContent = data.businessName;
+    const snapName = document.getElementById("snap-business-name");
+    if (snapName) snapName.textContent = data.businessName;
     document.getElementById("chat-header-sub").textContent = c.chatHeaderSub;
     document.getElementById("chat-input").placeholder = c.placeholder;
 
-    document.getElementById("snap-grid").innerHTML = `
-      <div class="snap-tile"><span>${esc(c.snapLabels.rev)}</span><strong>${fmtKzt(m.netRev)}</strong></div>
-      <div class="snap-tile"><span>${esc(c.snapLabels.profit)}</span><strong>${fmtKzt(m.opResult)}</strong></div>
-      <div class="snap-tile"><span>${esc(c.snapLabels.fees)}</span><strong>${fmtKzt(m.fees)}</strong></div>
-      <div class="snap-tile ${m.lowStock.length ? "alert" : ""}"><span>${esc(c.snapLabels.reorders)}</span><strong>${m.lowStock.length}</strong></div>
-    `;
+    const snapGrid = document.getElementById("snap-grid");
+    if (snapGrid) {
+      snapGrid.innerHTML = `
+        <div class="snap-tile"><span>${esc(c.snapLabels.rev)}</span><strong>${fmtKzt(m.netRev)}</strong></div>
+        <div class="snap-tile"><span>${esc(c.snapLabels.profit)}</span><strong>${fmtKzt(m.opResult)}</strong></div>
+        <div class="snap-tile"><span>${esc(c.snapLabels.fees)}</span><strong>${fmtKzt(m.fees)}</strong></div>
+        <div class="snap-tile ${m.lowStock.length ? "alert" : ""}"><span>${esc(c.snapLabels.reorders)}</span><strong>${m.lowStock.length}</strong></div>
+      `;
+    }
 
     document.getElementById("quick-actions").innerHTML = c.quickActions.map((qa) => `
       <button type="button" class="quick-btn" data-analysis="${qa.id}">${esc(qa.label)}</button>
@@ -2123,7 +2136,8 @@
     });
 
     document.getElementById("btn-export-live").addEventListener("click", exportLiveWorkbook);
-    document.getElementById("btn-open-drawer").addEventListener("click", () => openDrawer("tx"));
+    const openDrawerBtn = document.getElementById("btn-open-drawer");
+    if (openDrawerBtn) openDrawerBtn.addEventListener("click", () => openDrawer("tx"));
     document.getElementById("btn-close-drawer").addEventListener("click", closeDrawer);
     document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
     document.getElementById("btn-close-auth").addEventListener("click", closeAuthModal);
