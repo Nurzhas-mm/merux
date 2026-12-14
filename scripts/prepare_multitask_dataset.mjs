@@ -19,8 +19,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
 const PACK_DIR = path.join(ROOT, "datasets", "merux_pro_2500");
 
-const SFT_PATH = path.join(PACK_DIR, "merux_2500_multitask_sft.jsonl");
-const DPO_PATH = path.join(PACK_DIR, "merux_50_dpo_pairs.jsonl");
+const SFT_PATH = fs.existsSync(path.join(ROOT, "datasets", "merux_2500_multitask_sft.jsonl"))
+  ? path.join(ROOT, "datasets", "merux_2500_multitask_sft.jsonl")
+  : path.join(PACK_DIR, "merux_2500_multitask_sft.jsonl");
+const DPO_PATH = fs.existsSync(path.join(ROOT, "datasets", "merux_50_dpo_pairs.jsonl"))
+  ? path.join(ROOT, "datasets", "merux_50_dpo_pairs.jsonl")
+  : path.join(PACK_DIR, "merux_50_dpo_pairs.jsonl");
+const CATALOG_PATH = path.join(ROOT, "datasets", "verified_open_datasets_catalog.json");
 const TRAIN_OUT = path.join(PACK_DIR, "train_2250.jsonl");
 const VAL_OUT = path.join(PACK_DIR, "val_250.jsonl");
 const VAL_IDS_OUT = path.join(PACK_DIR, "val_250_ids.json");
@@ -96,6 +101,18 @@ function validateMessages(messages, idxLabel) {
 function main() {
   if (!fs.existsSync(SFT_PATH)) throw new Error(`Missing ${SFT_PATH}`);
   if (!fs.existsSync(DPO_PATH)) throw new Error(`Missing ${DPO_PATH}`);
+
+  // License safety audit on verified_open_datasets_catalog.json (ensure NC datasets stay blocked)
+  if (fs.existsSync(CATALOG_PATH)) {
+    const cat = JSON.parse(fs.readFileSync(CATALOG_PATH, "utf8"));
+    const ncItems = (cat.datasets || []).filter((d) => !d.commercial_safe || /NC/i.test(String(d.license || "")));
+    for (const bad of ncItems) {
+      if (bad.recommended_sample > 0 || bad.hf_load_id) {
+        throw new Error(`LICENSE VIOLATION: Non-commercial dataset ${bad.id} (${bad.license}) has active sample/hf_load_id!`);
+      }
+    }
+    console.log(`License audit PASS: ${(cat.datasets || []).length - ncItems.length} commercial-safe entries, ${ncItems.length} NC blocked (${ncItems.map((x) => x.id).join(", ")})`);
+  }
 
   // 1. Validate 2,500 SFT records
   const sftRawLines = fs.readFileSync(SFT_PATH, "utf8").split(/\r?\n/).filter(Boolean);

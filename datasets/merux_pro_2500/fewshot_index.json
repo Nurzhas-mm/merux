@@ -1,6 +1,6 @@
 {
   "version": "merux_pro_2500_v1",
-  "generated_at": "2026-12-14T11:02:09.926Z",
+  "generated_at": "2026-12-14T11:50:18.471Z",
   "train_count": 2250,
   "val_count": 250,
   "leakage_verified": true,

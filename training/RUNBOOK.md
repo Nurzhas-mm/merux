@@ -14,27 +14,31 @@ This runbook produces dedicated fine-tuned **Merux Qwen Pro** weights while prev
 ---
 
 ## 2. Step 1 — Audit, Split & Blend SFT + DPO Datasets
-Ensure the 90/10 leakage-free split exists (`val_250.jsonl` is **never** included in training or Few-Shot):
+Ensure the unified leakage-free 90/10 split (`val_250_ids.json` shared across both Few-Shot RAG and QLoRA) and commercial-safe open financial blend exist:
 ```bash
 node scripts/prepare_multitask_dataset.mjs
-python3 training/blend_open_and_merux.py
+python3 training/download_and_blend_datasets.py --offline-check
+python3 training/download_and_blend_datasets.py --output-dir training/built
 ```
-Outputs:
-- `training/blended_sft_train.jsonl` (~4,090 ChatML rows: 55% `train_2250.jsonl` + 45% ConvFinQA / DocFinQA / Finance-Instruct-500k)
-- `training/blended_dpo_train.jsonl` (`merux_50_dpo_pairs.jsonl` + any auto-collected live failures from `datasets/merux_pro_2500/dpo_collected_failures.jsonl`)
-
-> Tip: For an offline dry-run without Hugging Face downloads, run `python3 training/blend_open_and_merux.py --merux-only`.
+Outputs in `training/built/` (gitignored):
+- `training/built/blended_sft_train.jsonl` (**3,969** ChatML rows: **56.7%** Merux KZ + **43.3%** commercial-safe MIT / Apache-2.0 / CC-BY-4.0 open datasets including ConvFinQA, FinQA, TAT-QA, Finance-Instruct-500k, Sujet-Finance-Instruct-177k, and ISSAI MMLU-Pro Kazakh/Russian; `MBZUAI/KazMMLU` `CC-BY-NC-4.0` strictly blocked)
+- `training/built/merux_sft_val.jsonl` (250 isolated validation cases, 0 overlap with train & Few-Shot)
+- `training/built/merux_dpo_train.jsonl` (50 gold DPO pairs + any live failures collected by `tests/eval_multitask.mjs`)
+- `training/built/blend_report.json` (provenance & license report)
 
 ---
 
 ## 3. Step 2 — Run Two-Stage QLoRA SFT + DPO Training
 ```bash
-python3 training/train_qwen_sft_dpo.py \
-  --base-model unsloth/Qwen2.5-14B-Instruct-bnb-4bit \
-  --max-seq-len 4096 \
-  --sft-epochs 2 \
-  --dpo-epochs 1 \
-  --export-merged-16bit
+pip install -r training/requirements_training.txt
+python3 training/train_qwen_qlora_dpo.py \
+  --base-model Qwen/Qwen2.5-14B-Instruct \
+  --train-file training/built/blended_sft_train.jsonl \
+  --val-file training/built/merux_sft_val.jsonl \
+  --dpo-file training/built/merux_dpo_train.jsonl \
+  --epochs 2 \
+  --lr 1.5e-4 \
+  --export-merged
 ```
 Key hyperparameters (anti-overfit & anti-collapse):
 - **Stage 1 (SFT):** QLoRA `r=16`, `lora_alpha=32`, 4-bit NF4, `lr=1.5e-4` cosine, `eval_loss` every 50 steps against `datasets/merux_pro_2500/val_250.jsonl` with `EarlyStoppingCallback(patience=3)`.

@@ -1,0 +1,207 @@
+{
+  "verified_at": "2026-12-14",
+  "target_sft_blend": {
+    "merux_kz_local_share_pct": 55,
+    "open_verified_share_pct": 45,
+    "recommended_total_examples": 4500,
+    "note": "Optimal SFT size for QLoRA on Qwen without catastrophic forgetting or synthetic model collapse."
+  },
+  "datasets": [
+    {
+      "id": "TheFinAI/en-convfinqa",
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/datasets/TheFinAI/en-convfinqa",
+      "rows": "12,600",
+      "license": "MIT",
+      "commercial_safe": true,
+      "languages": [
+        "en"
+      ],
+      "modality": "Tabular + Text (Multi-turn QA)",
+      "merux_role": "Multi-turn numerical reasoning chains over real financial tables (P&L, balance sheets)",
+      "recommended_sample": 700,
+      "hf_load_id": "TheFinAI/en-convfinqa",
+      "priority": "Tier 1 (Core)"
+    },
+    {
+      "id": "ibm-research/finqa",
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/datasets/ibm-research/finqa",
+      "rows": "~8,000 Q&A (2,800 reports)",
+      "license": "MIT / Apache-2.0",
+      "commercial_safe": true,
+      "languages": [
+        "en"
+      ],
+      "modality": "Tabular + Text",
+      "merux_role": "Step-by-step arithmetic reasoning over real corporate financial reports",
+      "recommended_sample": 450,
+      "hf_load_id": "ibm-research/finqa",
+      "priority": "Tier 1 (Core)"
+    },
+    {
+      "id": "kensho/DocFinQA",
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/datasets/kensho/DocFinQA",
+      "rows": "1,000 - 10,000 (~7,400)",
+      "license": "MIT",
+      "commercial_safe": true,
+      "languages": [
+        "en"
+      ],
+      "modality": "Long-context Financial Documents + QA",
+      "merux_role": "Long financial document comprehension and multi-step calculations",
+      "recommended_sample": 350,
+      "hf_load_id": "kensho/DocFinQA",
+      "priority": "Tier 1 (Core)"
+    },
+    {
+      "id": "TheFinAI/en-tatqa",
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/datasets/TheFinAI/en-tatqa",
+      "rows": "1,670 (FinBen split)",
+      "license": "CC-BY-4.0",
+      "commercial_safe": true,
+      "languages": [
+        "en"
+      ],
+      "modality": "Hybrid Tabular + Text QA",
+      "merux_role": "Extracting and combining numbers across tables and footnotes",
+      "recommended_sample": 250,
+      "hf_load_id": "TheFinAI/en-tatqa",
+      "priority": "Tier 1 (Core)"
+    },
+    {
+      "id": "Josephgflowers/Finance-Instruct-500k",
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/datasets/Josephgflowers/Finance-Instruct-500k",
+      "rows": "518,000",
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "languages": [
+        "en"
+      ],
+      "modality": "Text (Instructions & Conversations)",
+      "merux_role": "Broad financial advisory fluency and business terminology (curated sample only)",
+      "recommended_sample": 350,
+      "hf_load_id": "Josephgflowers/Finance-Instruct-500k",
+      "priority": "Tier 2 (Breadth)"
+    },
+    {
+      "id": "sujet-ai/Sujet-Finance-Instruct-177k",
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/datasets/sujet-ai/Sujet-Finance-Instruct-177k",
+      "rows": "177,000 (clean subset: 33,200)",
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "languages": [
+        "en"
+      ],
+      "modality": "Text (QA, Classification, NER)",
+      "merux_role": "Structured financial entity extraction and classification",
+      "recommended_sample": 200,
+      "hf_load_id": "sujet-ai/Sujet-Finance-Instruct-177k",
+      "priority": "Tier 2 (Breadth)"
+    },
+    {
+      "id": "issai/MMLU-Pro_Kazakh_Russian",
+      "platform": "Hugging Face (ISSAI NU, Astana)",
+      "url": "https://huggingface.co/datasets/issai/MMLU-Pro_Kazakh_Russian",
+      "rows": "10,000 - 100,000 (filter: business/economics)",
+      "license": "MIT",
+      "commercial_safe": true,
+      "languages": [
+        "kk",
+        "ru"
+      ],
+      "modality": "Text (Bilingual KZ/RU Reasoning)",
+      "merux_role": "Preserves strong Kazakh and Russian business/economics terminology during fine-tuning",
+      "recommended_sample": 200,
+      "hf_load_id": "issai/MMLU-Pro_Kazakh_Russian",
+      "priority": "Tier 1 (KZ/RU)"
+    },
+    {
+      "id": "naver-clova-ix/cord-v2",
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2",
+      "rows": "1,000 annotated receipt images",
+      "license": "CC-BY-4.0",
+      "commercial_safe": true,
+      "languages": [
+        "en",
+        "id"
+      ],
+      "modality": "Image + OCR JSON (30 semantic classes)",
+      "merux_role": "Future Qwen-VL receipt & invoice OCR parsing (subtotals, items, prices, totals)",
+      "recommended_sample": 0,
+      "hf_load_id": "naver-clova-ix/cord-v2",
+      "priority": "Tier 3 (Vision OCR)"
+    },
+    {
+      "id": "gabriellecharlton/coffee-shop-financial-dataset-synthetic-2022-2023",
+      "platform": "Kaggle",
+      "url": "https://www.kaggle.com/datasets/gabriellecharlton/coffee-shop-financial-dataset-synthetic-2022-2023",
+      "rows": "5 multi-account CSVs (2 years)",
+      "license": "MIT",
+      "commercial_safe": true,
+      "languages": [
+        "en"
+      ],
+      "modality": "Multi-account CSV (Checking, Credit Card, Payroll)",
+      "merux_role": "Testing financePreprocess.mjs on bank reconciliation, payroll, and multi-account P&L",
+      "recommended_sample": 0,
+      "hf_load_id": null,
+      "priority": "Tier 2 (Preprocessor Eval)"
+    },
+    {
+      "id": "UCI Online Retail II (ID 502)",
+      "platform": "UCI / Kaggle",
+      "url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+      "rows": "1,067,371 real POS transactions",
+      "license": "CC-BY-4.0",
+      "commercial_safe": true,
+      "languages": [
+        "en"
+      ],
+      "modality": "Raw Retail POS CSV/Parquet",
+      "merux_role": "Stress-testing financePreprocess.mjs on real dirty retail data (34,335 duplicates, 'C' returns, fees, missing SKUs)",
+      "recommended_sample": 0,
+      "hf_load_id": null,
+      "priority": "Tier 2 (Preprocessor Eval)"
+    },
+    {
+      "id": "Bureau of National Statistics RK / data.egov.kz",
+      "platform": "Open Data KZ",
+      "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-org/publications/348822/",
+      "rows": "Official SME macro stats (2025-2026) + API v4",
+      "license": "Open Government Data RK",
+      "commercial_safe": true,
+      "languages": [
+        "kk",
+        "ru"
+      ],
+      "modality": "Macro SME Tables & REST API",
+      "merux_role": "Grounding KZ SME industry benchmarks (turnover, active IP/TOO counts by sector & region)",
+      "recommended_sample": 0,
+      "hf_load_id": null,
+      "priority": "Tier 3 (KZ Benchmarks)"
+    },
+    {
+      "id": "MBZUAI/KazMMLU (EXCLUDED FROM COMMERCIAL WEIGHTS)",
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/datasets/MBZUAI/KazMMLU",
+      "rows": "Multilingual KZ/RU exams incl. Accounting & Auditing",
+      "license": "CC-BY-NC-4.0 (NON-COMMERCIAL!)",
+      "commercial_safe": false,
+      "languages": [
+        "kk",
+        "ru"
+      ],
+      "modality": "Text (Accounting & Auditing MCQs)",
+      "merux_role": "DO NOT train commercial Merux weights on this! Internal non-commercial eval reference only.",
+      "recommended_sample": 0,
+      "hf_load_id": null,
+      "priority": "EXCLUDED (NC License)"
+    }
+  ]
+}
