@@ -20,8 +20,12 @@ import { createClient } from "@supabase/supabase-js";
 import {
   preprocessFinanceTable,
   extractPromptFinanceParams,
-  validateMathConsistency
+  validateMathConsistency,
+  parseCsvSmart,
+  extractStructuredTable,
+  parseCisNumber
 } from "./lib/financePreprocess.mjs";
+import { sendOpsAlert } from "./lib/alerts.mjs";
 import {
   normalizeBusinessProfile,
   enrichProfileFromUpload,
@@ -176,7 +180,17 @@ function inspectXlsxZip(buf) {
   return entries > 0 && hasWorkbookXml;
 }
 
-function validateUploadedFile(filename, buf, maxFileBytes = MAX_UPLOAD_FILE_BYTES) {
+const LEGACY_XLS_MSG = {
+  RU: "Формат .xls (Excel 97–2003) не поддерживается. Откройте файл в Excel и выберите «Сохранить как» → .xlsx или .csv.",
+  KZ: ".xls (Excel 97–2003) форматы қолдау көрсетілмейді. Файлды Excel бағдарламасында ашып, «Басқаша сақтау» → .xlsx немесе .csv таңдаңыз.",
+  EN: 'Legacy .xls (Excel 97–2003) format is not supported. Open the file in Excel and choose "Save As" → .xlsx or .csv.'
+};
+
+function isOle2LegacyXls(buf) {
+  return Boolean(buf && buf.length >= 4 && buf[0] === 0xd0 && buf[1] === 0xcf && buf[2] === 0x11 && buf[3] === 0xe0);
+}
+
+function validateUploadedFile(filename, buf, maxFileBytes = MAX_UPLOAD_FILE_BYTES, lang = "RU") {
   if (!buf || !buf.length) {
     throw new HttpError(400, "Uploaded file is empty.");
   }
@@ -184,6 +198,10 @@ function validateUploadedFile(filename, buf, maxFileBytes = MAX_UPLOAD_FILE_BYTE
     throw new HttpError(413, `File exceeds ${Math.round(maxFileBytes / (1024 * 1024))} MB maximum size limit.`);
   }
   const ext = path.extname(filename || "").toLowerCase();
+  const safeLang = ["RU", "KZ", "EN"].includes(String(lang || "").toUpperCase()) ? String(lang).toUpperCase() : "RU";
+  if (ext === ".xls" || isOle2LegacyXls(buf)) {
+    throw new HttpError(415, LEGACY_XLS_MSG[safeLang] || LEGACY_XLS_MSG.RU);
+  }
   if (!ALLOWED_UPLOAD_EXTS.has(ext)) {
     throw new HttpError(415, "Unsupported file type. Allowed: .csv, .xlsx, .pdf, .png, .jpg, .jpeg.");
   }
@@ -1080,45 +1098,8 @@ async function buildLiveWorkbookBuffer(lang, data, metrics) {
 }
 
 // ==================== UPGRADE 3: MULTIMODAL & TABULAR UPLOAD ====================
-function parseCsvText(csvText) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let inQuotes = false;
-  const text = csvText.replace(/^\uFEFF/, "");
-
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    const next = text[i + 1];
-    if (inQuotes) {
-      if (ch === '"' && next === '"') {
-        field += '"';
-        i++;
-      } else if (ch === '"') {
-        inQuotes = false;
-      } else {
-        field += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === "," || ch === ";") {
-      row.push(field.trim());
-      field = "";
-    } else if (ch === "\n" || ch === "\r") {
-      if (ch === "\r" && next === "\n") i++;
-      row.push(field.trim());
-      rows.push(row);
-      row = [];
-      field = "";
-    } else {
-      field += ch;
-    }
-  }
-  if (field.length || row.length) {
-    row.push(field.trim());
-    rows.push(row);
-  }
-  return rows;
+function parseCsvText(csvInput) {
+  return parseCsvSmart(csvInput).rows;
 }
 
 function verifyXlsxWithYauzl(buf) {
@@ -1243,13 +1224,14 @@ async function parseXlsxBuffer(buf) {
 }
 
 function cleanTabularRows(rawRows) {
-  // Drop completely empty rows
-  const nonEmpty = rawRows.filter((r) => r.some((cell) => String(cell || "").trim() !== ""));
-  if (!nonEmpty.length) {
-    return { headers: [], cleanRows: [], stats: { rawRows: 0, emptyRemoved: 0, duplicatesRemoved: 0, cleanRows: 0, numericSums: {} } };
+  const { headers, dataRows, skippedTopRows, summaryRowsRemoved } = extractStructuredTable(rawRows);
+  if (!headers.length) {
+    return {
+      headers: [],
+      cleanRows: [],
+      stats: { rawRows: 0, emptyRemoved: 0, skippedTopRows: 0, summaryRowsRemoved: 0, duplicatesRemoved: 0, cleanRows: 0, numericSums: {} }
+    };
   }
-  const headers = nonEmpty[0].map((h, i) => String(h || `Col_${i + 1}`).trim());
-  const dataRows = nonEmpty.slice(1);
   const seen = new Set();
   const cleanRows = [];
   let duplicatesRemoved = 0;
@@ -1265,15 +1247,19 @@ function cleanTabularRows(rawRows) {
     cleanRows.push(norm);
   }
 
-  // Deterministic numeric column sums
+  // Deterministic numeric column sums (CIS number format aware)
   const numericSums = {};
   headers.forEach((h, idx) => {
     let sum = 0;
     let numCount = 0;
     for (const r of cleanRows) {
-      const cleaned = r[idx].replace(/[₸$,\s]/g, "");
-      if (cleaned !== "" && !Number.isNaN(Number(cleaned))) {
-        sum += Number(cleaned);
+      const rawCell = r[idx];
+      if (!rawCell || !/\d/.test(rawCell)) continue;
+      // Skip pure dates like 2026-12-01 or 01.12.2026
+      if (/^\d{2,4}[./-]\d{2}[./-]\d{2,4}$/.test(rawCell)) continue;
+      const num = parseCisNumber(rawCell);
+      if (Number.isFinite(num)) {
+        sum += num;
         numCount++;
       }
     }
@@ -1282,12 +1268,15 @@ function cleanTabularRows(rawRows) {
     }
   });
 
+  const nonEmptyTotal = rawRows.filter((r) => Array.isArray(r) && r.some((cell) => String(cell || "").trim() !== "")).length;
   return {
     headers,
     cleanRows,
     stats: {
-      rawRows: rawRows.length - 1,
-      emptyRemoved: Math.max(0, rawRows.length - nonEmpty.length),
+      rawRows: Math.max(0, rawRows.length - skippedTopRows - 1),
+      emptyRemoved: Math.max(0, rawRows.length - nonEmptyTotal),
+      skippedTopRows,
+      summaryRowsRemoved,
       duplicatesRemoved,
       cleanRows: cleanRows.length,
       numericSums
@@ -1810,6 +1799,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { ok: true, workspace: row || null });
       } catch (err) {
         console.error("GET /api/workspace error:", err.message);
+        void sendOpsAlert({ code: "api_500_error", route: "/api/workspace", status: "500", reason: err?.name || "workspace_get_error" });
         return sendJson(res, 500, { error: "Could not load cloud workspace." });
       }
     }
@@ -1827,6 +1817,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { ok: true, deleted: true });
       } catch (err) {
         console.error("DELETE /api/workspace error:", err.message);
+        void sendOpsAlert({ code: "api_500_error", route: "/api/workspace", status: "500", reason: err?.name || "workspace_delete_error" });
         return sendJson(res, 500, { error: "Could not delete cloud workspace." });
       }
     }
@@ -1907,6 +1898,7 @@ const server = http.createServer(async (req, res) => {
       } catch (err) {
         if (err instanceof HttpError) return sendJson(res, err.status, { error: err.message });
         console.error("PUT /api/workspace error:", err.message);
+        void sendOpsAlert({ code: "api_500_error", route: "/api/workspace", status: "500", reason: err?.name || "workspace_put_error" });
         return sendJson(res, 500, { error: "Could not save cloud workspace." });
       }
     }
@@ -2119,6 +2111,7 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       if (err instanceof HttpError) return sendJson(res, err.status, { error: err.message });
       console.error("/api/export error:", err.message);
+      void sendOpsAlert({ code: "api_500_error", route: "/api/export", status: "500", reason: err?.name || "export_error" });
       return sendJson(res, 500, { error: "Could not generate workbook export." });
     }
   }
@@ -2186,7 +2179,7 @@ const server = http.createServer(async (req, res) => {
       }
 
       // Unified validation for both multipart and JSON upload paths
-      const ext = validateUploadedFile(filename, fileBuf, maxFileBytes);
+      const ext = validateUploadedFile(filename, fileBuf, maxFileBytes, lang);
 
       if (!user?.id && isTurnstileEnabled()) {
         const tsCheck = await verifyTurnstileForGuest(req, bodyTurnstileToken);
@@ -2216,15 +2209,28 @@ const server = http.createServer(async (req, res) => {
 
       // 1. Tabular files (.csv, .xlsx) -> deterministic Node cleaning + financial preprocessor + AI classification
       if (ext === ".csv" || ext === ".xlsx") {
-        const rawRows = ext === ".xlsx"
-          ? await parseXlsxBuffer(fileBuf)
-          : parseCsvText(fileBuf.toString("utf8"));
+        let rawRows;
+        try {
+          rawRows = ext === ".xlsx"
+            ? await parseXlsxBuffer(fileBuf)
+            : parseCsvText(fileBuf);
+        } catch (parseErr) {
+          if (parseErr instanceof HttpError) throw parseErr;
+          void sendOpsAlert({
+            code: "upload_parse_error",
+            route: "/api/upload",
+            ext,
+            status: "422",
+            reason: parseErr?.name || "parse_failed"
+          });
+          throw parseErr;
+        }
 
         const { headers, cleanRows, stats } = cleanTabularRows(rawRows);
-        const nonEmptyAll = rawRows.filter((r) => r.some((cell) => String(cell || "").trim() !== ""));
+        const structured = extractStructuredTable(rawRows);
         const existingProfile = normalizeBusinessProfile(data?.business_profile);
         const verifiedMetrics = headers.length
-          ? preprocessFinanceTable(headers, nonEmptyAll.slice(1), { promptText: uploadPrompt, businessProfile: existingProfile })
+          ? preprocessFinanceTable(headers, structured.dataRows, { promptText: uploadPrompt, businessProfile: existingProfile })
           : null;
         const updatedProfile = enrichProfileFromUpload(existingProfile, { headers, verifiedMetrics, promptText: uploadPrompt });
         const sample = cleanRows.slice(0, 40).map((r) => {
@@ -2318,6 +2324,13 @@ const server = http.createServer(async (req, res) => {
       if (clientAbort.signal.aborted) return;
       if (err instanceof HttpError) return sendJson(res, err.status, { error: err.message });
       console.error("/api/upload error:", err.message);
+      void sendOpsAlert({
+        code: "api_500_error",
+        route: "/api/upload",
+        ext: path.extname(filename || "").toLowerCase(),
+        status: "500",
+        reason: err?.name || "unhandled_upload_error"
+      });
       return sendJson(res, 500, { error: "Could not process uploaded file. Please try again." });
     }
   }

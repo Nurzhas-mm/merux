@@ -2114,6 +2114,20 @@ body {
   padding: 0.85rem 1.4rem 1.15rem;
 }
 
+.upload-pii-hint {
+  max-width: 880px;
+  margin: 0.5rem auto 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--ink-muted, #64748b);
+  text-align: center;
+}
+
+.upload-pii-hint--hero {
+  max-width: 680px;
+  margin: 0.6rem auto 0;
+}
+
 .composer-suggestions,
 .composer {
   max-width: 880px;
