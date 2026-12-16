@@ -806,27 +806,13 @@
     RU: {
       kicker: "Тарифы Merux",
       title: "Понятные лимиты для старта и масштабирования",
-      sub: "Проверьте работу Merux без регистрации, перейдите на Standart после входа или подключите Pro для глубокого анализа больших выгрузок.",
+      sub: "Создайте аккаунт Standart для ежедневного контроля прибыли или подключите Pro для максимальных объёмов и глубокой аналитики.",
       trust: [
         "RLS-изоляция данных в Supabase",
         "Данные клиентов не обучают внешние модели",
         "Удаление облачного кабинета в 1 клик"
       ],
       cards: [
-        {
-          id: "guest",
-          name: "Гость",
-          tag: "Без входа",
-          sub: "Быстрый тест на вашем первом вопросе или выписке.",
-          features: [
-            "5 сообщений в ИИ-чате в сутки",
-            "2 загрузки файлов (CSV, Excel, PDF, фото чеков)",
-            "Детерминированный расчёт прибыли, комиссий и аномалий",
-            "Мгновенный старт без создания аккаунта"
-          ],
-          cta: "Попробовать сейчас",
-          action: "guest"
-        },
         {
           id: "standart",
           name: "Standart",
@@ -862,27 +848,13 @@
     KZ: {
       kicker: "Merux тарифтері",
       title: "Бастау мен өсуге арналған түсінікті лимиттер",
-      sub: "Тіркелмей-ақ сынап көріңіз, аккаунт ашып Standart тарифін пайдаланыңыз немесе үлкен көлемге Pro қосыңыз.",
+      sub: "Күнделікті пайда бақылауы үшін Standart аккаунтын ашыңыз немесе үлкен көлем мен терең талдау үшін Pro қосыңыз.",
       trust: [
         "Supabase RLS деректер оқшаулауы",
         "Клиент деректері сыртқы модельдерді оқытпайды",
         "Бұлтты деректерді 1 батырмамен жою"
       ],
       cards: [
-        {
-          id: "guest",
-          name: "Қонақ",
-          tag: "Тіркеусіз",
-          sub: "Алғашқы сұрақ немесе файлмен жылдам тексеру.",
-          features: [
-            "Күніне 5 хабарлама",
-            "Күніне 2 файл жүктеу (CSV, Excel, PDF, чек)",
-            "Пайда, комиссия және қателерді нақты есептеу",
-            "Аккаунтсыз бірден бастау"
-          ],
-          cta: "Қазір сынап көру",
-          action: "guest"
-        },
         {
           id: "standart",
           name: "Standart",
@@ -918,27 +890,13 @@
     EN: {
       kicker: "Merux Plans",
       title: "Clear daily limits built for small business owners",
-      sub: "Try Merux without signing up, unlock full cloud persistence on Standart, or step up to Pro for high-volume analytics.",
+      sub: "Create a Standart account for everyday profit tracking or step up to Pro for high-volume financial analytics.",
       trust: [
         "Supabase RLS row-level isolation",
         "Customer data never trains external models",
         "One-click cloud workspace deletion"
       ],
       cards: [
-        {
-          id: "guest",
-          name: "Guest",
-          tag: "No account",
-          sub: "Instant trial on your first question or uploaded sheet.",
-          features: [
-            "5 chat messages per day",
-            "2 file uploads per day (CSV, Excel, PDF, receipts)",
-            "Deterministic profit, fee & anomaly checks",
-            "Zero signup friction to get started"
-          ],
-          cta: "Try right now",
-          action: "guest"
-        },
         {
           id: "standart",
           name: "Standart",
@@ -992,7 +950,7 @@
         html: `
           <div class="legal-note-banner">Пилотная редакция. Используя Merux, вы соглашаетесь с правилами сервиса и дневными лимитами выбранного тарифа.</div>
           <h3>1. Доступ и тарифы</h3>
-          <p>Гостевой режим предоставляет до 5 сообщений и 2 загрузок файлов в сутки. После регистрации на тарифе Standart доступны расширенные дневные квоты и облачная синхронизация; тариф Pro активируется по согласованию с командой Merux.</p>
+          <p>Для работы с ИИ-чатом и загрузки файлов требуется регистрация. После входа на тарифе Standart доступны дневные лимиты (50 сообщений и 10 файлов в сутки) и облачная синхронизация; тариф Pro (300 сообщений и 50 файлов в сутки) активируется по согласованию с командой Merux.</p>
           <h3>2. Ограничения и безопасность</h3>
           <p>Запрещены попытки обхода лимитов, автоматизированный парсинг, загрузка вредоносных архивов или файлов, нарушающих законодательство. Сервис применяет rate limiting и проверки целостности файлов.</p>
           <h3>3. Доступность сервиса</h3>
@@ -1029,7 +987,7 @@
         html: `
           <div class="legal-note-banner">Пилоттық нұсқа. Merux қызметін пайдалану арқылы тариф лимиттері мен қауіпсіздік ережелеріне келісесіз.</div>
           <h3>1. Тарифтер мен лимиттер</h3>
-          <p>Қонақ режимінде күніне 5 хабарлама және 2 файл қолжетімді. Standart аккаунтында кеңейтілген күндік лимиттер мен бұлтты сақтау ашылады; Pro тарифі сұраныс бойынша қосылады.</p>
+          <p>ЖИ-чатпен жұмыс істеу және файл жүктеу үшін аккаунтқа кіру қажет. Standart аккаунтында күніне 50 хабарлама және 10 файл, сондай-ақ бұлтты сақтау ашылады; Pro тарифі (300 хабарлама және 50 файл) сұраныс бойынша қосылады.</p>
           <h3>2. Қауіпсіздік талаптары</h3>
           <p>Лимиттерді айналып өту, автоматты парсинг және зиянды файлдарды жүктеуге тыйым салынады.</p>
         `
@@ -1062,7 +1020,7 @@
         html: `
           <div class="legal-note-banner">Pilot edition. By using Merux you agree to fair usage limits and security policies.</div>
           <h3>1. Access &amp; Daily Quotas</h3>
-          <p>Guests receive 5 chat messages and 2 file uploads per day. Standart accounts unlock higher daily quotas and cloud sync; Pro access is enabled upon request.</p>
+          <p>An account is required to send AI queries and upload files. Standart accounts include 50 chat messages and 10 file uploads per day with cloud sync; Pro (300 messages and 50 files per day) is enabled upon request.</p>
           <h3>2. Acceptable Use</h3>
           <p>Automated scraping, quota evasion, and malicious archive/file uploads are prohibited and enforced via rate limiting and strict file validation.</p>
         `
@@ -1221,17 +1179,12 @@
   function renderPlanQuota() {
     const box = document.getElementById("plan-quota-box");
     if (!box) return;
-    if (!planQuota || (!planQuota.remainingPct && !planQuota.usagePct)) {
+    if (!planQuota || !planQuota.signedIn || (!planQuota.remainingPct && !planQuota.usagePct)) {
       box.hidden = true;
       return;
     }
     const isPro = planQuota.tier === "pro";
-    const isGuest = !planQuota.signedIn || planQuota.tier === "guest";
-    const planLabel = isPro
-      ? "Pro"
-      : isGuest
-      ? (lang === "KZ" ? "Қонақ" : lang === "EN" ? "Guest" : "Гость")
-      : "Standart";
+    const planLabel = isPro ? "Pro" : "Standart";
     const titleTxt = lang === "KZ" ? "Тариф · Usage" : lang === "EN" ? "Plan · Usage" : "Тариф · Usage";
     const chatLbl = lang === "KZ" ? "Хабарламалар" : lang === "EN" ? "Messages" : "Сообщения";
     const uploadLbl = lang === "KZ" ? "Файлдар" : lang === "EN" ? "Files" : "Файлы";
@@ -1259,7 +1212,7 @@
       `;
     };
 
-    const badgeCls = isPro ? " pro" : isGuest ? " guest" : "";
+    const badgeCls = isPro ? " pro" : "";
     box.hidden = false;
     box.innerHTML = `
       <div class="plan-quota-head">
@@ -1836,6 +1789,7 @@
 
   // ==================== PERSONALIZED AI ENGINE ====================
   function runAnalysis(id) {
+    if (!requireSignedInForAction()) return;
     if (!data.sales.length && !data.expenses.length && !data.inventory.length) {
       const emptyMsg = lang === "KZ"
         ? "Жұмыс кеңістігі әзірге бос. Төмендегі скрепка арқылы Excel/CSV немесе чек жүктеңіз, не алғашқы сатылым/шығыныңызды жазыңыз — мен бірден нақты талдау жасаймын."
@@ -1992,10 +1946,9 @@
   async function handleUserMessage(rawText) {
     const text = rawText.trim();
     if (!text) return;
-    if (isGuestQuotaExhausted("chat")) {
+    if (!requireSignedInForAction()) {
       const chatIn = document.getElementById("chat-input");
       if (chatIn && !chatIn.value) chatIn.value = text;
-      promptGuestAuthForLimit("chat");
       return;
     }
     appendMsg("user", esc(text));
@@ -2394,10 +2347,7 @@
 
   async function handleFileUpload(file) {
     if (!file) return;
-    if (isGuestQuotaExhausted("upload")) {
-      promptGuestAuthForLimit("upload");
-      return;
-    }
+    if (!requireSignedInForAction()) return;
     const c = COPY[lang];
     appendMsg("user", `${esc(file.name)} (${Math.max(1, Math.round(file.size / 1024))} KB)`);
     const lbl = lang === "KZ" ? "Файл өңделуде..." : lang === "EN" ? "Analyzing file..." : "Анализирую файл...";
@@ -2992,10 +2942,7 @@
 
     const triggerUploadFromLanding = () => {
       openChat(null);
-      if (isGuestQuotaExhausted("upload")) {
-        promptGuestAuthForLimit("upload");
-        return;
-      }
+      if (!requireSignedInForAction()) return;
       setTimeout(() => document.getElementById("chat-file-input")?.click(), 80);
     };
     document.getElementById("hero-upload-btn")?.addEventListener("click", triggerUploadFromLanding);
@@ -3003,10 +2950,7 @@
 
     const fileInput = document.getElementById("chat-file-input");
     document.getElementById("btn-upload-file").addEventListener("click", () => {
-      if (isGuestQuotaExhausted("upload")) {
-        promptGuestAuthForLimit("upload");
-        return;
-      }
+      if (!requireSignedInForAction()) return;
       fileInput.click();
     });
     fileInput.addEventListener("change", () => {

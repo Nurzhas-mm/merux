@@ -473,9 +473,8 @@ function recordFunnelEvent(eventName, lang = "RU", tier = "guest") {
     .catch(() => {});
 }
 
-// Daily Guest / Standart / Pro plan quotas (persisted in Supabase Postgres; percentage-only exposure)
+// Daily Standart / Pro plan quotas (account required; persisted in Supabase Postgres; percentage-only exposure)
 const PLAN_LIMITS = {
-  guest:    { label: "Guest",    tier: "guest",    chat: 5,   upload: 2 },
   standart: { label: "Standart", tier: "standart", chat: 50,  upload: 10 },
   pro:      { label: "Pro",      tier: "pro",      chat: 300, upload: 50 }
 };
@@ -501,7 +500,7 @@ function secondsUntilAlmatyMidnight() {
 }
 
 async function resolveUserPlanKey(user) {
-  if (!user?.id) return "guest";
+  if (!user?.id) return null;
   const cached = planCache.get(user.id);
   if (cached && cached.expiresAt > Date.now()) return cached.planKey;
   let planKey = "standart";
@@ -547,14 +546,22 @@ function getDailyUsageBucketMemory(key, day) {
 }
 
 function formatQuotaSnapshot(user, planKey, day, chatCount, uploadCount) {
-  const effectiveKey = planKey || (user?.id ? "standart" : "guest");
-  const cfg = PLAN_LIMITS[effectiveKey] || PLAN_LIMITS.guest;
+  if (!user?.id || !planKey) {
+    return {
+      signedIn: false,
+      plan: null,
+      tier: null,
+      usagePct: null,
+      remainingPct: null
+    };
+  }
+  const cfg = PLAN_LIMITS[planKey] || PLAN_LIMITS.standart;
   const chatPct = Math.min(100, Math.round((Number(chatCount || 0) / cfg.chat) * 100));
   const uploadPct = Math.min(100, Math.round((Number(uploadCount || 0) / cfg.upload) * 100));
   return {
     plan: cfg.label,
     tier: cfg.tier,
-    signedIn: Boolean(user?.id),
+    signedIn: true,
     date: day,
     usagePct: { chat: chatPct, upload: uploadPct },
     remainingPct: {
@@ -565,6 +572,9 @@ function formatQuotaSnapshot(user, planKey, day, chatCount, uploadCount) {
 }
 
 async function getQuotaSnapshotAsync(req, user, planKey) {
+  if (!user?.id || !planKey) {
+    return formatQuotaSnapshot(null, null, todayAlmaty(), 0, 0);
+  }
   const day = todayAlmaty();
   const key = buildUsageKey(req, user, day);
   if (supabaseDb) {
@@ -584,8 +594,8 @@ async function getQuotaSnapshotAsync(req, user, planKey) {
 }
 
 async function consumeDailyQuotaAsync(req, user, planKey, kind) {
-  const effectiveKey = planKey || (user?.id ? "standart" : "guest");
-  const cfg = PLAN_LIMITS[effectiveKey] || PLAN_LIMITS.guest;
+  const effectiveKey = planKey || "standart";
+  const cfg = PLAN_LIMITS[effectiveKey] || PLAN_LIMITS.standart;
   const day = todayAlmaty();
   const key = buildUsageKey(req, user, day);
 
@@ -2537,11 +2547,14 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === "POST" && urlPath === "/api/chat") {
     const user = await verifySupabaseUser(req);
+    if (supabaseAuth && !user) {
+      return sendJson(res, 401, { error: authRequiredMessage("RU"), code: "auth_required" });
+    }
     const rl = checkRateLimit(req, "chat", user);
     if (!rl.allowed) {
       return sendJson(res, 429, { error: "Too many chat requests. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
     }
-    let planKey = (await resolveUserPlanKey(user)) || "guest";
+    let planKey = (await resolveUserPlanKey(user)) || "standart";
     // Allow pinned Owner UUID to specify X-Merux-Eval-Tier ("standart" | "pro") for side-by-side live benchmarking
     const evalTierHeader = String(req.headers["x-merux-eval-tier"] || "").trim().toLowerCase();
     if (isPinnedAdminUser(user) && (evalTierHeader === "standart" || evalTierHeader === "pro")) {
@@ -2780,7 +2793,11 @@ const server = http.createServer(async (req, res) => {
       req.resume();
       return sendJson(res, 429, { error: "Too many file uploads. Please wait before trying again.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
     }
-    const planKey = (await resolveUserPlanKey(user)) || "guest";
+    if (supabaseAuth && !user) {
+      req.resume();
+      return sendJson(res, 401, { error: authRequiredMessage("RU"), code: "auth_required" });
+    }
+    const planKey = (await resolveUserPlanKey(user)) || "standart";
     logUsage("POST /api/upload", user);
 
     const clientAbort = new AbortController();

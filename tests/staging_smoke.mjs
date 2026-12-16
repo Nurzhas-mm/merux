@@ -51,20 +51,34 @@ async function smoke() {
     { name: "config", url: `${BASE}/api/config`, expect: 200 },
     { name: "status", url: `${BASE}/api/status`, expect: 200 },
     {
-      name: "limits_guest_pct_only",
+      name: "limits_unauth_hidden",
       url: `${BASE}/api/limits`,
       expect: 200,
       assertJson: (j) =>
         j.ok === true &&
         j.quota?.signedIn === false &&
-        j.quota?.tier === "guest" &&
-        typeof j.quota?.remainingPct?.chat === "number" &&
-        typeof j.quota?.remainingPct?.upload === "number" &&
+        j.quota?.plan === null &&
         j.quota?.limits === undefined &&
         j.quota?.used === undefined
     },
     { name: "workspace_401", url: `${BASE}/api/workspace`, expect: 401 },
     { name: "workspace_delete_401", url: `${BASE}/api/workspace`, method: "DELETE", expect: 401 },
+    {
+      name: "chat_unauth_401",
+      url: `${BASE}/api/chat`,
+      method: "POST",
+      extraHeaders: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lang: "RU", message: "ping" }),
+      expect: 401
+    },
+    {
+      name: "upload_unauth_401",
+      url: `${BASE}/api/upload`,
+      method: "POST",
+      extraHeaders: { "Content-Type": "application/json" },
+      body: JSON.stringify({ filename: "t.csv", dataBase64: "YQ==" }),
+      expect: 401
+    },
     { name: "robots_txt", url: `${BASE}/robots.txt`, expect: 200 },
     { name: "sitemap_xml", url: `${BASE}/sitemap.xml`, expect: 200 },
     {
@@ -88,78 +102,6 @@ async function smoke() {
       expect: 413
     }
   ];
-
-  const isLocal = BASE.includes("localhost") || BASE.includes("127.0.0.1");
-  if (isLocal) {
-    const guestIp = `198.51.100.${Math.floor(Math.random() * 190) + 20}`;
-    const csvPayload = JSON.stringify({
-      filename: "guest_smoke.csv",
-      mimeType: "text/csv",
-      lang: "RU",
-      dataBase64: Buffer.from("sku,qty,price\nТовар А,2,5000\n").toString("base64")
-    });
-    for (let i = 1; i <= 5; i++) {
-      tests.push({
-        name: `guest_chat_${i}_of_5`,
-        url: `${BASE}/api/chat`,
-        method: "POST",
-        extraHeaders: { "Content-Type": "application/json", "X-Forwarded-For": guestIp },
-        body: JSON.stringify({ lang: "RU", message: `ping ${i}` }),
-        expect: 200,
-        assertJson: (j) =>
-          (j.mode === "live" || j.mode === "local") &&
-          j.quota?.tier === "guest" &&
-          j.quota?.signedIn === false &&
-          j.quota?.remainingPct?.chat === Math.max(0, 100 - i * 20)
-      });
-    }
-    tests.push({
-      name: "guest_chat_6_limit_429",
-      url: `${BASE}/api/chat`,
-      method: "POST",
-      extraHeaders: { "Content-Type": "application/json", "X-Forwarded-For": guestIp },
-      body: JSON.stringify({ lang: "RU", message: "ping 6" }),
-      expect: 429,
-      assertJson: (j) => j.code === "guest_quota_exceeded" && j.requireAuth === true && j.quota?.remainingPct?.chat === 0
-    });
-    for (let i = 1; i <= 2; i++) {
-      tests.push({
-        name: `guest_upload_${i}_of_2`,
-        url: `${BASE}/api/upload`,
-        method: "POST",
-        extraHeaders: { "Content-Type": "application/json", "X-Forwarded-For": guestIp },
-        body: csvPayload,
-        expect: 200,
-        assertJson: (j) =>
-          j.ok === true &&
-          j.quota?.tier === "guest" &&
-          j.quota?.signedIn === false &&
-          j.quota?.remainingPct?.upload === Math.max(0, 100 - i * 50)
-      });
-    }
-    tests.push({
-      name: "guest_upload_3_limit_429",
-      url: `${BASE}/api/upload`,
-      method: "POST",
-      extraHeaders: { "Content-Type": "application/json", "X-Forwarded-For": guestIp },
-      body: csvPayload,
-      expect: 429,
-      assertJson: (j) => j.code === "guest_quota_exceeded" && j.requireAuth === true && j.quota?.remainingPct?.upload === 0
-    });
-  } else {
-    tests.push({
-      name: "guest_chat_allowed",
-      url: `${BASE}/api/chat`,
-      method: "POST",
-      extraHeaders: { "Content-Type": "application/json" },
-      body: JSON.stringify({ lang: "RU", message: "ping" }),
-      expectAny: [200, 429],
-      assertJson: (j, status) =>
-        status === 200
-          ? j.quota?.tier === "guest" && j.quota?.signedIn === false
-          : j.code === "guest_quota_exceeded" && j.requireAuth === true
-    });
-  }
 
   if (bearer) {
     tests.push(
