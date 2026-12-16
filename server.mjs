@@ -918,7 +918,7 @@ function filterMeaningfulHighlights(list) {
 
 function normalizeExtractedJsonObj(obj, fallbackText) {
   if (!obj || typeof obj !== "object") {
-    return { reply: fallbackText || "Done.", actions: [], highlights: [] };
+    return { reply: String(fallbackText || "").trim(), actions: [], highlights: [] };
   }
   // Unwrap accidental double-nested {"reply": {"reply": "..."}} or structured object reply (e.g. schema_mapping)
   let replyVal = obj.reply;
@@ -930,12 +930,12 @@ function normalizeExtractedJsonObj(obj, fallbackText) {
     if (obj.detected_source && obj.column_mapping) {
       replyVal = JSON.stringify(obj, null, 2);
     } else {
-      replyVal = typeof obj.summary === "string" ? obj.summary : (fallbackText || "");
+      replyVal = typeof obj.summary === "string" ? obj.summary : "";
     }
   }
   return {
     ...obj,
-    reply: replyVal,
+    reply: String(replyVal || "").trim(),
     actions: Array.isArray(obj.actions) ? obj.actions : [],
     highlights: filterMeaningfulHighlights(obj.highlights)
   };
@@ -943,6 +943,9 @@ function normalizeExtractedJsonObj(obj, fallbackText) {
 
 function extractJson(text) {
   const withoutThink = String(text || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  if (!withoutThink) {
+    return { reply: "", actions: [], highlights: [] };
+  }
   const fenced = withoutThink.match(/```(?:json)?\s*([\s\S]*?)```/i);
   const candidate = fenced ? fenced[1].trim() : withoutThink;
   try {
@@ -955,7 +958,15 @@ function extractJson(text) {
         return normalizeExtractedJsonObj(JSON.parse(candidate.slice(start, end + 1)), withoutThink);
       } catch (_) {}
     }
-    return { reply: withoutThink || "Done.", actions: [], highlights: [] };
+    // Recover cleanly if JSON was truncated mid-stream so raw JSON braces never leak into chat
+    const recovered = extractPartialReplyFromJson(candidate).trim();
+    if (recovered) {
+      return { reply: recovered, actions: [], highlights: [] };
+    }
+    if (candidate.startsWith("{")) {
+      return { reply: "", actions: [], highlights: [] };
+    }
+    return { reply: withoutThink, actions: [], highlights: [] };
   }
 }
 
@@ -1138,22 +1149,25 @@ async function streamGemini(model, systemInstruction, input, onDelta, clientSign
     const m = chain[idx];
     const isFallback = idx > 0;
     try {
-      const res = await fetch("https://generativelanguage.googleapis.com/v1/interactions?alt=sse", {
-        method: "POST",
-        signal: buildCombinedSignal(clientSignal),
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
-        body: JSON.stringify({
-          model: m,
-          system_instruction: systemInstruction,
-          input,
-          generation_config: { thinking_level: "low" },
-          store: false,
-          stream: true
-        })
-      });
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:streamGenerateContent?alt=sse`,
+        {
+          method: "POST",
+          signal: buildCombinedSignal(clientSignal),
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: "user", parts: [{ text: String(input || "") }] }],
+            generationConfig: {
+              maxOutputTokens: 2048,
+              responseMimeType: "application/json"
+            }
+          })
+        }
+      );
 
       if (!res.ok || !res.body) {
         const errText = await res.text().catch(() => "");
@@ -1189,7 +1203,6 @@ async function streamGemini(model, systemInstruction, input, onDelta, clientSign
       let sseBuf = "";
       let rawFullText = "";
       let emittedLen = 0;
-      let completedPayload = null;
 
       while (true) {
         const { done, value } = await reader.read();
@@ -1204,34 +1217,39 @@ async function streamGemini(model, systemInstruction, input, onDelta, clientSign
           if (!jsonStr || jsonStr === "[DONE]") continue;
           try {
             const evt = JSON.parse(jsonStr);
-            if (evt.event_type === "step.delta" && evt.delta?.type === "text" && typeof evt.delta.text === "string") {
-              rawFullText += evt.delta.text;
+            const parts = evt?.candidates?.[0]?.content?.parts;
+            if (Array.isArray(parts)) {
+              for (const p of parts) {
+                if (p && !p.thought && typeof p.text === "string" && p.text.length > 0) {
+                  rawFullText += p.text;
+                }
+              }
               const partialReply = extractPartialReplyFromJson(rawFullText);
               if (partialReply.length > emittedLen) {
                 const deltaSlice = partialReply.slice(emittedLen);
                 emittedLen = partialReply.length;
                 onDelta(deltaSlice);
               }
-            } else if (evt.event_type === "interaction.completed" && evt.interaction) {
-              completedPayload = evt.interaction;
             }
           } catch (_) {}
         }
       }
 
-      if (!rawFullText && completedPayload) {
-        rawFullText = extractGeminiText(completedPayload);
-      }
       const finalObj = extractJson(rawFullText);
-      if (finalObj.reply && finalObj.reply.length > emittedLen) {
+      if (!finalObj.reply) {
+        throw new Error(`Empty AI stream response from ${m}`);
+      }
+      if (finalObj.reply.length > emittedLen) {
         onDelta(finalObj.reply.slice(emittedLen));
       }
       return finalObj;
     } catch (err) {
       if (clientSignal?.aborted) throw err;
-      const isTimeout = err?.name === "TimeoutError" || /timeout/i.test(String(err?.message || ""));
-      if (isTimeout && idx + 1 < chain.length) {
-        console.warn(`[ai-stream] timeout on ${m}, retrying fallback ${chain[idx + 1]}`);
+      const isRetryable =
+        err?.name === "TimeoutError" ||
+        /timeout|Empty AI stream/i.test(String(err?.message || ""));
+      if (isRetryable && idx + 1 < chain.length) {
+        console.warn(`[ai-stream] ${err.message} on ${m}, retrying fallback ${chain[idx + 1]}`);
         lastErr = err;
         continue;
       }
@@ -1282,7 +1300,11 @@ async function callOpenAICompat(endpointUrl, apiKey, model, systemInstruction, u
 
   const payload = await res.json();
   const text = payload?.choices?.[0]?.message?.content || "";
-  return extractJson(text);
+  const parsed = extractJson(text);
+  if (!parsed.reply && !parsed.summary) {
+    throw new Error(`Empty Qwen Pro response (${model})`);
+  }
+  return parsed;
 }
 
 async function callApinex(model, systemInstruction, userContent, history, clientSignal = null) {
@@ -1366,7 +1388,11 @@ async function callQwenPro(systemInstruction, userContent, history = [], clientS
   const payload = await res.json();
   const text = payload?.choices?.[0]?.message?.content || "";
   console.log(`[ai-pro] served_by=qwen (${model})`);
-  return extractJson(text);
+  const parsed = extractJson(text);
+  if (!parsed.reply && !parsed.summary) {
+    throw new Error(`Empty Qwen Pro response (${model})`);
+  }
+  return parsed;
 }
 
 async function streamQwenPro(systemInstruction, userContent, history = [], onDelta, clientSignal = null) {
@@ -1441,7 +1467,10 @@ async function streamQwenPro(systemInstruction, userContent, history = [], onDel
   }
 
   const finalObj = extractJson(rawFullText);
-  if (finalObj.reply && finalObj.reply.length > emittedLen) {
+  if (!finalObj.reply) {
+    throw new Error(`Empty Qwen Pro stream response (${model})`);
+  }
+  if (finalObj.reply.length > emittedLen) {
     onDelta(finalObj.reply.slice(emittedLen));
   }
   return finalObj;
