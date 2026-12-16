@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "jurisdiction": "KZ",
+  "effective_from": "2026-01-01",
+  "verified_at": "2026-12-16",
+  "source_id": "kz_official_tax_2026",
+  "license": "Public-Domain",
+  "commercial_use_allowed": true,
+  "rules": [
+    {
+      "rule_id": "kz_910_simplified_2026",
+      "title": { "en": "Kazakhstan Simplified Declaration (Form 910.00) — 2026", "ru": "Упрощённая декларация РК (Форма 910.00) с 2026 года", "kk": "ҚР 910.00 жеңілдетілген декларациясы (2026)" },
+      "keywords": ["910", "910.00", "упрощёнка", "упрощенка", "налог", "салық", "маслихат", "астана", "алматы", "дивиденды", "tax", "simplified"],
+      "summary": {
+        "ru": "С 01.01.2026 по СНР на основе упрощённой декларации (форма 910.00) базовая ставка составляет 4% от дохода (без вычета расходов); местные маслихаты вправе корректировать её в пределах ±50% (2%–6%, например в Астане — 3%). Налоговый резерв нужно откладывать с валового дохода, а перед официальной сдачей уточнять региональную ставку и ОКЭД на kgd.gov.kz.",
+        "kk": "01.01.2026 бастап 910.00 жеңілдетілген декларация бойынша базалық мөлшерлеме кірістен 4% (шығындар шегерілмейді); жергілікті мәслихаттар оны ±50% (2%–6%, мысалы Астанада 3%) өзгерте алады. Салық резервін жалпы кірістен бөлек жинап, ресми төлем алдында kgd.gov.kz арқылы нақтылаңыз.",
+        "en": "Effective 2026-01-01, Kazakhstan's simplified declaration (Form 910.00) uses a 4% base rate on gross revenue without expense deductions, subject to ±50% local maslikhat adjustments (2%–6%, e.g., 3% in Astana). Reserve taxes from gross revenue and verify your regional rate and OKED on kgd.gov.kz before filing."
+      },
+      "official_sources": ["https://kgd.gov.kz", "https://adilet.zan.kz"]
+    },
+    {
+      "rule_id": "kz_kaspi_returns_fees",
+      "title": { "en": "Kaspi & Delivery Return Economics (KZ)", "ru": "Возвраты и комиссии Kaspi / Wolt в РК", "kk": "Kaspi / Wolt қайтарымдары мен комиссиялары" },
+      "keywords": ["kaspi", "каспи", "wolt", "возврат", "доставка", "комиссия", "қайтару", "жеткізу", "return", "delivery"],
+      "summary": {
+        "ru": "При возврате заказа на маркетплейсе (Kaspi) выручка, себестоимость возвращённого товара и комиссия площадки обнуляются, но уже оплаченные расходы на доставку и рекламу (Kaspi Marketing) не возвращаются и остаются прямым убытком, снижающим прибыль.",
+        "kk": "Kaspi-де тауар қайтарылғанда түсім, қайтарылған тауардың өзіндік құны және комиссия нөлге түседі, бірақ жеткізу мен жарнама шығындары қайтарылмайды және тікелей шығын болып қалады.",
+        "en": "When a Kaspi marketplace order is returned, revenue, returned-item COGS, and platform commission revert to zero, while delivery fees and ad spend remain non-refundable direct losses."
+      },
+      "official_sources": ["internal://merux-kz-ecommerce-rules"]
+    }
+  ]
+}

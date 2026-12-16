@@ -820,7 +820,7 @@
           sub: "Для ежедневного учёта и контроля маржи малого бизнеса.",
           featured: true,
           features: [
-            "50 сообщений в сутки и 10 файлов в сутки",
+            "50 сообщений и 10 файлов в сутки",
             "Облачный кабинет с RLS-изоляцией и историей",
             "Адаптивная память магазина (SKU, POS, закупочные цены)",
             "Выгрузка чистых отчётов в Excel (.xlsx)"
@@ -831,11 +831,11 @@
         {
           id: "pro",
           name: "Pro",
-          tag: "Максимальный объём",
+          tag: "В 5× больше лимитов",
           sub: "Для активных продавцов и компаний с регулярными выгрузками.",
           pro: true,
           features: [
-            "300 сообщений в сутки и 50 файлов в сутки",
+            "В 5 раз больше использования (250 сообщений и 50 файлов в сутки)",
             "Расширенный Pro-движок и 2-shot финансовый RAG",
             "Глубокий разбор Cash Flow Bridge, дебиторки и 910.00",
             "Приоритетное подключение и сопровождение пилота"
@@ -873,11 +873,11 @@
         {
           id: "pro",
           name: "Pro",
-          tag: "Жоғары көлем",
+          tag: "5× көп мүмкіндік",
           sub: "Тұрақты үлкен есептер мен терең талдауға арналған.",
           pro: true,
           features: [
-            "Күніне 300 хабарлама және 50 файл",
+            "5 есе көп пайдалану лимиті (күніне 250 хабарлама және 50 файл)",
             "Кеңейтілген Pro-движок және 2-shot RAG",
             "Cash Flow Bridge, дебиторка және 910.00 терең талдауы",
             "Басымды қосу және пилоттық қолдау"
@@ -915,11 +915,11 @@
         {
           id: "pro",
           name: "Pro",
-          tag: "High volume",
+          tag: "5× higher limits",
           sub: "For busy merchants running frequent statements and scenarios.",
           pro: true,
           features: [
-            "300 chat messages & 50 file uploads per day",
+            "5× more daily usage (250 chat messages & 50 file uploads per day)",
             "Extended Pro engine + 2-shot financial RAG",
             "Deep Cash Flow Bridge, receivables & 910.00 planning",
             "Priority pilot onboarding & support"
@@ -950,7 +950,7 @@
         html: `
           <div class="legal-note-banner">Пилотная редакция. Используя Merux, вы соглашаетесь с правилами сервиса и дневными лимитами выбранного тарифа.</div>
           <h3>1. Доступ и тарифы</h3>
-          <p>Для работы с ИИ-чатом и загрузки файлов требуется регистрация. После входа на тарифе Standart доступны дневные лимиты (50 сообщений и 10 файлов в сутки) и облачная синхронизация; тариф Pro (300 сообщений и 50 файлов в сутки) активируется по согласованию с командой Merux.</p>
+          <p>Для работы с ИИ-чатом и загрузки файлов требуется регистрация. После входа на тарифе Standart доступны дневные лимиты (50 сообщений и 10 файлов в сутки) и облачная синхронизация; тариф Pro (в 5 раз больше лимитов: 250 сообщений и 50 файлов в сутки) активируется по согласованию с командой Merux.</p>
           <h3>2. Ограничения и безопасность</h3>
           <p>Запрещены попытки обхода лимитов, автоматизированный парсинг, загрузка вредоносных архивов или файлов, нарушающих законодательство. Сервис применяет rate limiting и проверки целостности файлов.</p>
           <h3>3. Доступность сервиса</h3>
@@ -987,7 +987,7 @@
         html: `
           <div class="legal-note-banner">Пилоттық нұсқа. Merux қызметін пайдалану арқылы тариф лимиттері мен қауіпсіздік ережелеріне келісесіз.</div>
           <h3>1. Тарифтер мен лимиттер</h3>
-          <p>ЖИ-чатпен жұмыс істеу және файл жүктеу үшін аккаунтқа кіру қажет. Standart аккаунтында күніне 50 хабарлама және 10 файл, сондай-ақ бұлтты сақтау ашылады; Pro тарифі (300 хабарлама және 50 файл) сұраныс бойынша қосылады.</p>
+          <p>ЖИ-чатпен жұмыс істеу және файл жүктеу үшін аккаунтқа кіру қажет. Standart аккаунтында күніне 50 хабарлама және 10 файл, сондай-ақ бұлтты сақтау ашылады; Pro тарифі (5 есе көп лимит: 250 хабарлама және 50 файл) сұраныс бойынша қосылады.</p>
           <h3>2. Қауіпсіздік талаптары</h3>
           <p>Лимиттерді айналып өту, автоматты парсинг және зиянды файлдарды жүктеуге тыйым салынады.</p>
         `
@@ -1020,7 +1020,7 @@
         html: `
           <div class="legal-note-banner">Pilot edition. By using Merux you agree to fair usage limits and security policies.</div>
           <h3>1. Access &amp; Daily Quotas</h3>
-          <p>An account is required to send AI queries and upload files. Standart accounts include 50 chat messages and 10 file uploads per day with cloud sync; Pro (300 messages and 50 files per day) is enabled upon request.</p>
+          <p>An account is required to send AI queries and upload files. Standart accounts include 50 chat messages and 10 file uploads per day with cloud sync; Pro (5× higher limits: 250 messages and 50 files per day) is enabled upon request.</p>
           <h3>2. Acceptable Use</h3>
           <p>Automated scraping, quota evasion, and malicious archive/file uploads are prohibited and enforced via rate limiting and strict file validation.</p>
         `

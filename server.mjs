@@ -35,6 +35,10 @@ import {
   formatMultitaskFewShotsBlock,
   getTaskRulesBlock
 } from "./lib/taskRouter.mjs";
+import {
+  retrieveKnowledge,
+  formatKnowledgeContextBlock
+} from "./lib/knowledgeRetriever.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = __dirname;
@@ -476,7 +480,7 @@ function recordFunnelEvent(eventName, lang = "RU", tier = "guest") {
 // Daily Standart / Pro plan quotas (account required; persisted in Supabase Postgres; percentage-only exposure)
 const PLAN_LIMITS = {
   standart: { label: "Standart", tier: "standart", chat: 50,  upload: 10 },
-  pro:      { label: "Pro",      tier: "pro",      chat: 300, upload: 50 }
+  pro:      { label: "Pro",      tier: "pro",      chat: 250, upload: 50 }
 };
 const planCache = new Map();
 const dailyUsage = new Map();
@@ -791,6 +795,18 @@ function buildSystemPrompt(
   const profileBlock = formatBusinessProfileBlock(businessProfile || data?.business_profile);
   if (profileBlock) {
     parts.push(``, profileBlock);
+  }
+
+  // Layer 2.5: Verified Financial & KZ 2026 Knowledge Base RAG (approved commercial-safe sources only)
+  const knowledgeEntries = retrieveKnowledge({
+    query: promptText,
+    lang: effectiveLang,
+    taskType,
+    k: isPro && !(/groq\.com/i.test(process.env.QWEN_BASE_URL || "")) ? 2 : 1
+  });
+  const knowledgeBlock = formatKnowledgeContextBlock(knowledgeEntries);
+  if (knowledgeBlock) {
+    parts.push(``, knowledgeBlock);
   }
 
   // Layer 3 Online: Leakage-free Multitask Few-Shot RAG (1 best shot for Standart, 2 compact shots for Pro)

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-16",
+  "license_policy": {
+    "A_commercial_permitted": ["CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "MIT", "Apache-2.0", "Public-Domain", "Merux-Original"],
+    "B_commercial_restricted": ["CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "CC-BY-NC-ND-4.0", "All-Rights-Reserved"],
+    "C_unclear_quarantine": ["Unknown", "Unverified"],
+    "D_explicitly_authorized": ["Written-License"]
+  },
+  "sources": [
+    {
+      "source_id": "merux_core_finance_v1",
+      "title": "Merux Core Small Business Accounting & Managerial Finance Reference",
+      "author": "Merux Financial Engineering",
+      "language": "multilingual",
+      "category": "A",
+      "license": "Merux-Original",
+      "license_url": "internal://merux-original",
+      "source_url": "internal://knowledge/structured/concepts/financial_concepts.json",
+      "copyright_owner": "Merux",
+      "commercial_use_allowed": true,
+      "attribution_required": false,
+      "imported_at": "2026-12-16",
+      "status": "approved"
+    },
+    {
+      "source_id": "kz_official_tax_2026",
+      "title": "Kazakhstan Simplified Declaration (Form 910.00) & SMB Operational Rules 2026",
+      "author": "State Revenue Committee of MF RK / Adilet Legal System (operational summary)",
+      "language": "multilingual",
+      "category": "A",
+      "license": "Public-Domain",
+      "license_url": "https://adilet.zan.kz",
+      "source_url": "https://kgd.gov.kz",
+      "copyright_owner": "Public official legislation summary",
+      "commercial_use_allowed": true,
+      "attribution_required": true,
+      "imported_at": "2026-12-16",
+      "status": "approved"
+    },
+    {
+      "source_id": "mbzuai_kazmmlu_quarantined",
+      "title": "MBZUAI/KazMMLU",
+      "author": "MBZUAI",
+      "language": "kk",
+      "category": "B",
+      "license": "CC-BY-NC-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_url": "https://huggingface.co/datasets/MBZUAI/KazMMLU",
+      "copyright_owner": "MBZUAI",
+      "commercial_use_allowed": false,
+      "attribution_required": true,
+      "imported_at": "2026-12-16",
+      "status": "rejected_non_commercial"
+    }
+  ]
+}

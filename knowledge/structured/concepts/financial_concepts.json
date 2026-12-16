@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "verified_at": "2026-12-16",
+  "concepts": [
+    {
+      "concept_id": "pnl_vs_cashflow",
+      "domain": "accounting",
+      "source_id": "merux_core_finance_v1",
+      "license": "Merux-Original",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Profit (P&L) vs Cash Flow", "ru": "Чистая прибыль (P&L) против Cash Flow", "kk": "Таза пайда (P&L) мен Cash Flow айырмашылығы" },
+      "keywords": ["прибыль", "кассовый разрыв", "cash flow", "p&l", "деньги", "пайда", "кассалық алшақтық", "дивиденды", "вывод", "profit", "cash gap"],
+      "summary": {
+        "ru": "P&L (прибыль по начислению) показывает заработок от проданных товаров после COGS, комиссий, аренды, ФОТ и налогов. Cash Flow отражает реальное движение денег: предоплата за новый товар, покупка оборудования (CapEx), рост дебиторки, погашение тела кредита и личные выводы владельца уменьшают деньги на счёте, но НЕ являются расходами P&L.",
+        "kk": "P&L (таза пайда) сатылған тауарлардан өзіндік құн, комиссия, жалдау, жалақы және салық шегерілгеннен кейінгі нәтижені көрсетеді. Cash Flow шоттағы нақты ақша қозғалысын білдіреді: жаңа партияға алдын ала төлем, жабдық сатып алу (CapEx), дебиторлық қарыз, несиенің негізгі сомасы және иесінің жеке алуы ақшаны азайтады, бірақ P&L шығыны емес.",
+        "en": "Accrual Net Profit (P&L) measures earnings on sold goods after COGS, fees, OpEx, and taxes. Cash Flow tracks actual cash movement: inventory prepayments, CapEx, rising receivables, loan principal repayments, and owner withdrawals reduce cash on hand without reducing P&L profit."
+      },
+      "formula_refs": ["net_profit", "cash_flow_bridge"]
+    },
+    {
+      "concept_id": "revenue_up_profit_down",
+      "domain": "managerial_accounting",
+      "source_id": "merux_core_finance_v1",
+      "license": "Merux-Original",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Revenue Growth with Falling Profit", "ru": "Выручка растёт, а прибыль падает", "kk": "Түсім өсіп, пайда төмендеуі" },
+      "keywords": ["выручка растёт", "прибыль падает", "маржа упала", "себестоимость", "скидки", "ассортимент", "revenue increasing", "profit decreasing", "түсім өсті", "пайда азайды"],
+      "summary": {
+        "ru": "Рост выручки при падении прибыли обычно вызван 5 причинами: рост закупочной себестоимости (COGS) или карго, смещение ассортимента в сторону низкомаржинальных SKU, чрезмерные скидки/акции, рост переменных комиссий и невозвратной логистики при возвратах, либо опережающий рост рекламы и OpEx.",
+        "kk": "Түсім өскенімен пайда төмендесе, негізгі 5 себепті тексеру керек: өзіндік құн (COGS) немесе карго қымбаттауы, төмен маржалы тауарлар үлесінің өсуі, шамадан тыс жеңілдіктер, комиссия мен қайтарым жеткізу шығындары, немесе жарнама мен тұрақты шығындардың жылдам өсуі.",
+        "en": "Growing revenue with shrinking profit typically stems from rising COGS/freight, product-mix shift toward low-margin SKUs, excessive discounting, higher marketplace fees and non-refundable return shipping, or faster growth in ad spend and fixed OpEx."
+      },
+      "formula_refs": ["gross_margin", "contribution_margin"]
+    },
+    {
+      "concept_id": "margin_vs_markup",
+      "domain": "pricing",
+      "source_id": "merux_core_finance_v1",
+      "license": "Merux-Original",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Margin vs Markup & Break-Even Pricing", "ru": "Маржа против наценки и ценообразование", "kk": "Маржа мен үстеме баға және баға қою" },
+      "keywords": ["наценка", "маржа", "цена", "скидка", "точка безубыточности", "юнит-экономика", "markup", "margin", "pricing", "break-even", "үстеме", "баға"],
+      "summary": {
+        "ru": "Наценка считается от себестоимости, а маржа — от цены продажи (наценка 50% даёт маржу лишь 33.3%). При установке цены на маркетплейсах нужно закладывать комиссию площадки, эквайринг, доставку, долю возвратов и налог с оборота, иначе скидка 15–20% легко уводит SKU в минус.",
+        "kk": "Үстеме баға өзіндік құннан, ал маржа сату бағасынан есептеледі (50% үстеме бар болғаны 33.3% маржа береді). Маркетплейс бағасын қойғанда комиссия, жеткізу, қайтарым үлесі және айналым салығын қосу қажет.",
+        "en": "Markup is calculated over unit cost while margin is calculated over selling price (a 50% markup equals only 33.3% margin). Pricing must cover platform fees, delivery, return rates, and revenue-based taxes before applying discounts."
+      },
+      "formula_refs": ["gross_margin", "markup_pct", "break_even_revenue"]
+    },
+    {
+      "concept_id": "working_capital_and_inventory",
+      "domain": "inventory",
+      "source_id": "merux_core_finance_v1",
+      "license": "Merux-Original",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Working Capital, Inventory Turnover & Dead Stock", "ru": "Оборотный капитал, оборачиваемость и неликвид", "kk": "Айналым капиталы, қор айналымдылығы және өтпейтін тауар" },
+      "keywords": ["склад", "остатки", "закуп", "неликвид", "оборачиваемость", "оборотный капитал", "inventory", "dead stock", "reorder", "working capital", "қойма", "қор", "дозакуп"],
+      "summary": {
+        "ru": "Деньги часто «замораживаются» в медленно оборачиваемых остатках (неликвиде) и дебиторке. Точку дозакупа (reorder point) можно точно рассчитать только зная текущий остаток, скорость продаж в день и срок доставки от поставщика (lead time); при нехватке этих данных система обязана предупредить.",
+        "kk": "Ақша көбіне баяу өтетін тауар қорында және дебиторлық қарызда қатып қалады. Қайта сатып алу нүктесін (reorder point) нақты есептеу үшін ағымдағы қалдық, күндік сатылым жылдамдығы және жеткізу мерзімі (lead time) қажет.",
+        "en": "Cash is frequently trapped in slow-moving dead stock and unpaid receivables. Accurate reorder-point planning requires on-hand stock, daily sales velocity, and supplier lead time; if any of these are missing, recommendations must be labeled as demand analysis rather than exact reorder quantities."
+      },
+      "formula_refs": ["inventory_turnover", "working_capital", "cash_conversion_cycle"]
+    },
+    {
+      "concept_id": "loan_interest_vs_principal",
+      "domain": "financial_management",
+      "source_id": "merux_core_finance_v1",
+      "license": "Merux-Original",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Loan Interest vs Principal Repayment", "ru": "Проценты по кредиту против тела долга", "kk": "Несие пайызы мен негізгі қарыз айырмашылығы" },
+      "keywords": ["кредит", "аннуитет", "проценты", "тело кредита", "долг", "loan", "principal", "interest", "несие", "пайыз"],
+      "summary": {
+        "ru": "В ежемесячном платеже по кредиту проценты (interest) — это расход P&L, уменьшающий чистую прибыль, а возврат тела кредита (principal) — это уменьшение обязательств в балансе и отток Cash Flow, который НЕ уменьшает прибыль P&L.",
+        "kk": "Несиенің ай сайынғы төлемінде пайыз (interest) P&L шығынына жатады, ал негізгі қарызды өтеу (principal) тек Cash Flow-ды азайтады және таза пайданы (P&L) төмендетпейді.",
+        "en": "In a loan payment, interest is a P&L expense that lowers net profit, whereas principal repayment reduces balance-sheet debt and Cash Flow without reducing P&L net profit."
+      },
+      "formula_refs": ["net_profit", "cash_flow_bridge"]
+    },
+    {
+      "concept_id": "data_quality_honest_refusal",
+      "domain": "small_business",
+      "source_id": "merux_core_finance_v1",
+      "license": "Merux-Original",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Missing Data & Honest Refusal Discipline", "ru": "Нехватка данных и честный отказ от догадок", "kk": "Дерек жетіспеушілігі және болжам жасамау қағидасы" },
+      "keywords": ["нет себестоимости", "missing cogs", "нет данных", "курс", "карго", "incomplete", "өзіндік құн жоқ"],
+      "summary": {
+        "ru": "Если в выгрузке отсутствует себестоимость (COGS), курс валют для импортного закупа или статусы возвратов, нельзя вычислять «приблизительную» чистую прибыль. Корректная практика: назвать конкретные недостающие поля и показать только те метрики, которые подтверждены файлом (например, валовую выручку).",
+        "kk": "Кестеде өзіндік құн (COGS), валюта бағамы немесе қайтарым статусы болмаса, таза пайданы ойдан шығаруға болмайды. Нақты жетіспейтін өрістерді көрсетіп, тек расталған көрсеткіштерді (мысалы, жалпы түсімді) беру қажет.",
+        "en": "When COGS, import FX/freight rates, or return statuses are missing from an upload, never fabricate estimated net profit. Explicitly list the missing inputs and report only verified metrics present in the source file."
+      },
+      "formula_refs": ["gross_profit", "net_profit"]
+    }
+  ]
+}
