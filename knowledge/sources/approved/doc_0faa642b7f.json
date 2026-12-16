@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "document_id": "doc_0faa642b7f",
+    "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.6 The Statement of Cash Flows)",
+    "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+    "publisher": "OpenStax, Rice University",
+    "publication_year": "2018",
+    "edition": "2nd Edition (osbooks-introduction-business)",
+    "chapter_ref": "Ch. 14 Using Financial Information and Accounting — 14.6 The Statement of Cash Flows",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "source_url": "https://github.com/openstax/osbooks-introduction-business/blob/main/modules/m67764/index.cnxml",
+    "checksum_sha256": "0faa642b7f2fa5417fe9d1edb8ae753584505cfc734de18bc65f716cca90bbd9",
+    "imported_at": "2026-12-16",
+    "category": "A",
+    "commercial_use_allowed": true,
+    "status": "approved"
+  },
+  "chunks": [
+    {
+      "document_id": "doc_0faa642b7f",
+      "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.6 The Statement of Cash Flows)",
+      "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "chapter": "The Statement of Cash Flows",
+      "section": "Overview",
+      "chunk_id": "doc_0faa642b7f_c001",
+      "content": "- Why is the statement of cash flows an important source of information?\n\nNet profit or loss is one measure of a company’s financial performance. However, creditors and investors are also keenly interested in how much cash a business generates and how it is used. The statement of cash flows , a summary of the money flowing into and out of a firm, is the financial statement used to assess the sources and uses of cash during a certain period, typically one year. All publicly traded firms must include a statement of cash flows in their financial reports to shareholders. The statement of cash flows tracks the firm’s cash receipts and cash payments. It gives financial managers and analysts a way to identify cash flow problems and assess the firm’s financial viability.\n\nCoinstar is a cash cow—literally. The company established a niche counting loose change at the exits of supermarkets and other retailers everywhere. For a small fee, Coinstar’s coin-counting machines turn penny jars and piggy banks into cash vouchers, a no-fee eGift card, or a charity donation. What does the statement of cash flows indicate about a company’s financial status? (Credit: Mike Mozart/ Flickr/ Attribution 2.0 Generic (CC BY 2.0)) \nUsing income statement and balance sheet data, the statement of cash flows divides the firm’s cash flows into three groups:\n\n- Cash flow from operating activities: Those related to the production of the firm’s goods or services",
+      "content_type": "educational_explanation"
+    },
+    {
+      "document_id": "doc_0faa642b7f",
+      "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.6 The Statement of Cash Flows)",
+      "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "chapter": "The Statement of Cash Flows",
+      "section": "Overview",
+      "chunk_id": "doc_0faa642b7f_c002",
+      "content": "- Cash flow from investment activities: Those related to the purchase and sale of fixed assets\n\n- Cash flow from financing activities: Those related to debt and equity financing\n\nDelicious Desserts’ statement of cash flows for 20XX is presented in . It shows that the company’s cash and marketable securities have increased over the last year. And during the year the company generated enough cash flow to increase inventory and fixed assets and to reduce accounts payable, accruals, notes payable, and long-term debt.\n\n| Statement of Cash Flows for Delicious Desserts | |\n| --- | --- |\n| Delicious Desserts, Inc. | |\n| Statement of Cash Flows for 20XX | |\n| Cash Flow from Operating Activities | |\n| Net profit after taxes | $32,175 |\n| Depreciation | 1,500 |\n| Decrease in accounts receivable | 3,140 |\n| Increase in inventory | (4,500) |\n| Decrease in accounts payable | (2,065) |\n| Decrease in accruals | (1,035) |\n| Cash provided by operating activities | $29,215 |\n| Cash Flow from Investment Activities | |\n| Increase in gross fixed assets | ($ 5,000) |\n| Cash used in investment activities | ($5,000) |\n| Cash Flow from Financing Activities | |\n| Decrease in notes payable | ($ 3,000) |\n| Decrease in long-term debt | (1,000) |\n| Cash used by financing activities | ($4,000) |\n| Net increase in cash and marketable securities | $20,215 |\n\n- What is the purpose of the statement of cash flows?",
+      "content_type": "educational_explanation"
+    },
+    {
+      "document_id": "doc_0faa642b7f",
+      "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.6 The Statement of Cash Flows)",
+      "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "chapter": "The Statement of Cash Flows",
+      "section": "Overview",
+      "chunk_id": "doc_0faa642b7f_c003",
+      "content": "- Why is cash flow such an important measure of a firm’s financial condition?\n\n- What situations can you cite from the chapter that support your answers?",
+      "content_type": "educational_explanation"
+    },
+    {
+      "document_id": "doc_0faa642b7f",
+      "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.6 The Statement of Cash Flows)",
+      "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "chapter": "The Statement of Cash Flows",
+      "section": "Summary of Learning Outcomes",
+      "chunk_id": "doc_0faa642b7f_c004",
+      "content": "- Why is the statement of cash flows an important source of information?\n\nThe statement of cash flows summarizes the firm’s sources and uses of cash during a financial-reporting period. It breaks the firm’s cash flows into those from operating, investment, and financing activities. It shows the net change during the period in the firm’s cash and marketable securities.",
+      "content_type": "educational_explanation"
+    }
+  ]
+}

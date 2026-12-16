@@ -47,7 +47,7 @@ check("sanitize_preserves_content", cleaned.includes("Gross Margin formula"));
 const idx = loadKnowledgeIndex(true);
 check("index_has_concepts", idx.items.filter((i) => i.kind === "concept").length >= 6);
 check("index_has_kz_rules", idx.items.filter((i) => i.kind === "kz_rule").length >= 2);
-check("index_has_13_formulas", idx.formulasMap.size === 13);
+check("index_has_18_formulas", idx.formulasMap.size >= 18);
 check("index_zero_nc_items", !idx.items.some((i) => /kazmmlu|\bnc\b|by-nc/i.test(i.source_id)));
 
 // 4. Deterministic Financial Formula Suite (42 assertions incl. zero-denominator & negative guards)

@@ -97,6 +97,120 @@
         "en": "When COGS, import FX/freight rates, or return statuses are missing from an upload, never fabricate estimated net profit. Explicitly list the missing inputs and report only verified metrics present in the source file."
       },
       "formula_refs": ["gross_profit", "net_profit"]
+    },
+    {
+      "concept_id": "balance_sheet_and_accounting_equation",
+      "domain": "accounting",
+      "source_id": "doc_ff0c815f3d",
+      "chapter_ref": "OpenStax Introduction to Business 2e, Ch. 14.3–14.4",
+      "original_language": "en",
+      "translation_status": "verified_curated",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Balance Sheet & Accounting Equation", "ru": "Бухгалтерский баланс и основное уравнение", "kk": "Бухгалтерлік баланс және негізгі теңдеу" },
+      "keywords": ["баланс", "активы", "обязательства", "капитал", "уравнение", "balance sheet", "assets", "liabilities", "equity", "accounting equation", "активтер", "міндеттемелер", "меншікті капитал"],
+      "summary": {
+        "ru": "Бухгалтерский баланс фиксирует финансовое состояние на конкретную дату по уравнению Активы = Обязательства + Собственный капитал. Активы делятся на оборотные (деньги, дебиторка, запасы) и внеоборотные (оборудование, недвижимость); обязательства — на краткосрочные (до года) и долгосрочные.",
+        "kk": "Бухгалтерлік баланс нақты күнге арналған қаржылық жағдайды Активтер = Міндеттемелер + Меншікті капитал теңдеуімен көрсетеді. Активтер айналымдағы (ақша, дебиторка, қор) және ұзақ мерзімді (жабдық, ғимарат) болып бөлінеді.",
+        "en": "The balance sheet summarizes financial position at a specific point in time via Assets = Liabilities + Owners' Equity, separating current assets (cash, receivables, inventory) from fixed assets, and current liabilities (due within one year) from long-term debt."
+      },
+      "formula_refs": ["accounting_equation"]
+    },
+    {
+      "concept_id": "three_cash_flow_activities",
+      "domain": "accounting",
+      "source_id": "doc_0faa642b7f",
+      "chapter_ref": "OpenStax Introduction to Business 2e, Ch. 14.6 The Statement of Cash Flows",
+      "original_language": "en",
+      "translation_status": "verified_curated",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Three Sections of the Statement of Cash Flows", "ru": "Три раздела отчёта о движении денежных средств (ОДДС)", "kk": "Ақша қаражаты қозғалысы туралы есептің 3 бөлімі" },
+      "keywords": ["оддс", "операционная деятельность", "инвестиционная деятельность", "финансовая деятельность", "statement of cash flows", "operating activities", "investing activities", "financing activities", "ақша қозғалысы"],
+      "summary": {
+        "ru": "Отчёт о движении денежных средств (ОДДС) делит потоки на 3 вида: операционная деятельность (продажи, закупки, зарплаты, аренда), инвестиционная деятельность (покупка и продажа оборудования/активов) и финансовая деятельность (получение и возврат кредитов, вложения и дивиденды собственников).",
+        "kk": "Ақша қозғалысы туралы есеп үш бөлімнен тұрады: операциялық қызмет (сатылым, жалақы, жалдау), инвестициялық қызмет (жабдық сатып алу/сату) және қаржылық қызмет (несие алу/өтеу, дивидендтер).",
+        "en": "The Statement of Cash Flows classifies cash movements into three categories: operating activities (core sales and expenses), investing activities (buying/selling fixed assets), and financing activities (borrowing, debt repayment, and owner equity/dividends)."
+      },
+      "formula_refs": ["cash_flow_bridge"]
+    },
+    {
+      "concept_id": "liquidity_and_solvency_ratios",
+      "domain": "financial_management",
+      "source_id": "doc_5644f6cb38",
+      "chapter_ref": "OpenStax Introduction to Business 2e, Ch. 14.7 Analyzing Financial Statements",
+      "original_language": "en",
+      "translation_status": "verified_curated",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Liquidity & Debt Ratios (Current, Acid-Test, Debt-to-Equity)", "ru": "Коэффициенты ликвидности и долговой нагрузки", "kk": "Өтімділік және қарыз жүктемесі коэффициенттері" },
+      "keywords": ["ликвидность", "быстрая ликвидность", "acid-test", "quick ratio", "current ratio", "debt-to-equity", "долговая нагрузка", "платёжеспособность", "өтімділік", "қарыз коэффициенті"],
+      "summary": {
+        "ru": "Ликвидность показывает способность погашать краткосрочные долги: Current Ratio = Оборотные активы / Краткосрочные обязательства; Acid-Test (быстрая ликвидность) исключает запасы ((Оборотные активы − Запасы) / Краткосрочные обязательства). Долговую нагрузку измеряет Debt-to-Equity = Все обязательства / Собственный капитал.",
+        "kk": "Өтімділік қысқа мерзімді міндеттемелерді өтеу қабілетін көрсетеді: ағымдағы өтімділік = Айналым активтері / Қысқа мерзімді міндеттемелер; жедел өтімділік (Acid-Test) тауар қорын шегереді. Қарыз жүктемесі Debt-to-Equity арқылы өлшенеді.",
+        "en": "Liquidity ratios measure short-term debt-paying ability: Current Ratio divides current assets by current liabilities, while the stricter Acid-Test (Quick) Ratio excludes inventory. Debt-to-Equity (total liabilities / owners' equity) measures financial leverage."
+      },
+      "formula_refs": ["current_ratio", "acid_test_quick_ratio", "debt_to_equity_ratio"]
+    },
+    {
+      "concept_id": "profitability_ratios_roe_npm",
+      "domain": "financial_management",
+      "source_id": "doc_5644f6cb38",
+      "chapter_ref": "OpenStax Introduction to Business 2e, Ch. 14.7 Analyzing Financial Statements",
+      "original_language": "en",
+      "translation_status": "verified_curated",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Profitability Ratios (Net Profit Margin & ROE)", "ru": "Коэффициенты рентабельности (Net Profit Margin и ROE)", "kk": "Кірістілік коэффициенттері (Net Profit Margin және ROE)" },
+      "keywords": ["рентабельность", "roe", "return on equity", "net profit margin", "доходность капитала", "кірістілік", "капитал табыстылығы"],
+      "summary": {
+        "ru": "Net Profit Margin (Чистая прибыль / Чистая выручка × 100%) показывает, сколько копеек/тиын чистой прибыли приносит каждый тенге продаж. ROE (Чистая прибыль / Собственный капитал × 100%) показывает доходность вложенных средств собственника.",
+        "kk": "Net Profit Margin (Таза пайда / Таза түсім × 100%) әрбір теңге сатылымнан қанша таза пайда қалатынын көрсетеді. ROE (Таза пайда / Меншікті капитал × 100%) иесі салған капиталдың табыстылығын өлшейді.",
+        "en": "Net Profit Margin (Net Profit / Net Sales × 100%) measures how much net profit each unit of sales generates, while Return on Equity (Net Profit / Owners' Equity × 100%) measures the return earned on owners' invested capital."
+      },
+      "formula_refs": ["net_profit_margin", "return_on_equity"]
+    },
+    {
+      "concept_id": "short_term_vs_long_term_funds",
+      "domain": "financial_management",
+      "source_id": "doc_5fcf2fa1d3",
+      "chapter_ref": "OpenStax Introduction to Business 2e, Ch. 16.1–16.2",
+      "original_language": "en",
+      "translation_status": "verified_curated",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Short-Term Cash Management vs Capital Expenditures", "ru": "Краткосрочное управление деньгами против капитальных вложений", "kk": "Қысқа мерзімді ақша басқару және капиталдық шығындар" },
+      "keywords": ["краткосрочное финансирование", "долгосрочный", "дебиторская задолженность", "капитальные затраты", "capex", "credit policy", "accounts receivable", "capital expenditures", "cash management", "дебиторлық қарыз"],
+      "summary": {
+        "ru": "Краткосрочные фонды (до 1 года) идут на управление кассой, дебиторкой и товарными запасами; долгосрочные (CapEx) — на покупку оборудования, помещений и расширение. Важное правило финансового менеджмента: не финансировать долгосрочные активы краткосрочными дорогими долгами и жёстко контролировать сроки возврата дебиторки.",
+        "kk": "Қысқа мерзімді қаражат касса, дебиторлық қарыз және тауар қорына бағытталады; ұзақ мерзімді (CapEx) — жабдық пен кеңейтуге жұмсалады. Ұзақ мерзімді активтерді қысқа мерзімді қымбат қарызбен қаржыландырмау маңызды.",
+        "en": "Short-term funds support day-to-day cash management, accounts receivable, and inventory, whereas long-term capital expenditures (CapEx) fund equipment and facilities. Sound financial management avoids financing long-lived assets with expensive short-term debt and monitors credit collection closely."
+      },
+      "formula_refs": ["working_capital", "cash_flow_bridge"]
+    },
+    {
+      "concept_id": "pricing_strategies_skimming_penetration",
+      "domain": "pricing",
+      "source_id": "doc_113147bfd4",
+      "chapter_ref": "OpenStax Introduction to Business 2e, Ch. 11.8 Pricing Strategies and Future Trends",
+      "original_language": "en",
+      "translation_status": "verified_curated",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "verification_status": "verified",
+      "terms": { "en": "Pricing Strategies (Skimming, Penetration, Bundling, Odd-Even)", "ru": "Стратегии ценообразования (снятие сливок, проникновение, бандлы)", "kk": "Баға қою стратегиялары (қаймақ алу, ену, жинақтар)" },
+      "keywords": ["снятие сливок", "цена проникновения", "бандл", "психологическая цена", "price skimming", "penetration pricing", "leader pricing", "bundling", "odd-even pricing", "prestige pricing", "баға стратегиясы"],
+      "summary": {
+        "ru": "Основные стратегии ценообразования: price skimming (высокая стартовая цена для новинок), penetration pricing (низкая входная цена ради доли рынка), leader pricing (скидка на хит для трафика), bundling (набор товаров дешевле по отдельности) и odd-even pricing (9 990 ₸ вместо 10 000 ₸). Любую скидку нужно проверять по маржинальному вкладу, чтобы не торговать в минус.",
+        "kk": "Негізгі баға стратегиялары: price skimming (жаңа тауарға жоғары бастапқы баға), penetration pricing (нарыққа төмен бағамен кіру), leader pricing (трафик үшін хит тауарға жеңілдік), bundling (жинақ ретінде сату) және odd-even pricing (9 990 ₸). Кез келген жеңілдікті маржа бойынша тексеру шарт.",
+        "en": "Key pricing strategies include price skimming (high initial price for novel products), penetration pricing (low entry price to build share), leader pricing (discounting popular items to drive traffic), bundling (grouping items at a combined discount), and odd-even pricing (e.g., 9,990 vs 10,000). Every discount must still be checked against contribution margin."
+      },
+      "formula_refs": ["gross_margin", "contribution_margin"]
     }
   ]
 }

@@ -39,6 +39,13 @@ import {
   retrieveKnowledge,
   formatKnowledgeContextBlock
 } from "./lib/knowledgeRetriever.mjs";
+import { hasAnyLlmConfigured } from "./lib/modelConfig.mjs";
+import {
+  streamChatByTier,
+  generateChatByTier,
+  getRouterHealth,
+  markRouterDegraded
+} from "./lib/llmRouter.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = __dirname;
@@ -63,9 +70,6 @@ const SECURITY_HEADERS = {
 };
 
 const UPSTREAM_TIMEOUT_MS = 40_000;
-const CIRCUIT_BREAKER_MS = 60_000; // mark /api/status ready:false for 60s after transient 429/5xx outage
-let upstreamDegradedUntil = 0;
-let upstreamConfigFault = false; // sticky fault on 404 (invalid/deprecated model ID)
 
 const UNAVAILABLE_MSG = {
   RU: "ИИ-сервис временно недоступен. Попробуйте ещё раз через минуту.",
@@ -698,33 +702,6 @@ function logUsage(endpoint, user) {
   }
 }
 
-let totalAiCalls = 0;
-let fallbackAiCalls = 0;
-
-function resolveProvider() {
-  const pref = (process.env.AI_PROVIDER || "auto").toLowerCase();
-  const hasApinex = Boolean(process.env.APINEX_API_KEY);
-  const hasGemini = Boolean(process.env.GEMINI_API_KEY);
-  const hasDeepSeek = Boolean(process.env.DEEPSEEK_API_KEY);
-  const primaryGemini = process.env.AI_MODEL_PRIMARY || process.env.GEMINI_MODEL || "gemini-3.5-flash";
-
-  if (pref === "apinex" && hasApinex) {
-    return { provider: "apinex", model: process.env.APINEX_MODEL || "gemini-4-hydrogen" };
-  }
-  if (pref === "gemini" && hasGemini) {
-    return { provider: "gemini", model: primaryGemini };
-  }
-  if (pref === "deepseek" && hasDeepSeek) {
-    return { provider: "deepseek", model: process.env.DEEPSEEK_MODEL || "deepseek-flash" };
-  }
-  if (pref === "auto") {
-    if (hasApinex) return { provider: "apinex", model: process.env.APINEX_MODEL || "gemini-4-hydrogen" };
-    if (hasGemini) return { provider: "gemini", model: primaryGemini };
-    if (hasDeepSeek) return { provider: "deepseek", model: process.env.DEEPSEEK_MODEL || "deepseek-flash" };
-  }
-  return { provider: "local", model: "built-in-engine" };
-}
-
 function langNameOf(lang) {
   return lang === "KZ" ? "Kazakh (Қазақша)" : lang === "EN" ? "English" : "Russian (Русский)";
 }
@@ -780,6 +757,7 @@ function buildSystemPrompt(
     date: s.date, product: s.product, qty: s.qty, price: s.price, discount: s.discount || 0, method: s.method, fee: s.fee || 0
   }));
 
+  // 1) STATIC PREFIX (Prompt Caching friendly: immutable across requests for same lang/task/tier)
   const parts = [
     `You are Merux, a sharp, plain-language AI financial analyst for small and medium business owners in Kazakhstan.`,
     `Always respond strictly in ${langName}. Be concise, practical, and exact with every number.`,
@@ -791,26 +769,40 @@ function buildSystemPrompt(
     parts.push(PRO_DEEP_DIAGNOSTICS_RULES);
   }
 
-  // Layer 2: Adaptive Workspace Business Profile (<= 250 tokens)
-  const profileBlock = formatBusinessProfileBlock(businessProfile || data?.business_profile);
-  if (profileBlock) {
-    parts.push(``, profileBlock);
-  }
+  parts.push(
+    ``,
+    `Return ONLY a valid JSON object matching this exact schema (no markdown fences):`,
+    `{`,
+    taskType === "schema_mapping"
+      ? `  "reply": "Strict JSON string with detected_source, column_mapping, ignored_columns, sku_alias_warning, missing_required_inputs",`
+      : `  "reply": "Clear, structured financial response in ${langName} following the rules above.",`,
+    `  "actions": [`,
+    `    // Include ONLY if the user explicitly asks to log or modify a transaction:`,
+    `    // New sale:        {"type":"sale","product":"Exact catalog name","qty":1,"price":6500,"discount":0,"method":"QR","fee":62}`,
+    `    // Edit last sale:  {"type":"update_last_sale","price":18000,"qty":1,"discount":0}`,
+    `    // New expense:     {"type":"expense","cat":"Marketing","amount":4000}`,
+    `    // Edit last exp:   {"type":"update_last_expense","amount":5000,"cat":"Transport"}`,
+    `    // New return:      {"type":"return","product":"Exact catalog name","qty":1,"amount":2100,"restock":true}`,
+    `  ],`,
+    `  "highlights": [`,
+    `    // Include ONLY real non-zero financial KPIs from this answer (NEVER return ₸0 / 0 / placeholder cards; return [] if there are no calculated amounts):`,
+    `    // {"label":"Net Profit","value":"₸16,190","tone":"pos"} // tone: "pos" | "warn" | "neutral"`,
+    `  ]`,
+    `}`
+  );
 
-  // Layer 2.5: Verified Financial & KZ 2026 Knowledge Base RAG (approved commercial-safe sources only)
+  // 2) KNOWLEDGE RAG & FEW-SHOT EXAMPLES
   const knowledgeEntries = retrieveKnowledge({
     query: promptText,
     lang: effectiveLang,
     taskType,
-    k: isPro && !(/groq\.com/i.test(process.env.QWEN_BASE_URL || "")) ? 2 : 1
+    k: isPro ? 2 : 1
   });
   const knowledgeBlock = formatKnowledgeContextBlock(knowledgeEntries);
   if (knowledgeBlock) {
     parts.push(``, knowledgeBlock);
   }
 
-  // Layer 3 Online: Leakage-free Multitask Few-Shot RAG (1 best shot for Standart, 2 compact shots for Pro)
-  const groqFreeTpm = isPro && /groq\.com/i.test(process.env.QWEN_BASE_URL || "");
   const shouldRetrieveShots = Boolean(verifiedMetrics) || taskType !== "pnl_diagnosis" || /прибыль|cash\s*flow|касс|марж|пайда|убыт|кредит|910|юнит/i.test(promptText);
   if (shouldRetrieveShots) {
     const shots = retrieveMultitaskFewShots({
@@ -818,7 +810,7 @@ function buildSystemPrompt(
       verifiedMetrics,
       promptText,
       k: isPro ? 2 : 1,
-      compact: groqFreeTpm
+      compact: false
     });
     const shotsBlock = formatMultitaskFewShotsBlock(shots);
     if (shotsBlock) {
@@ -826,51 +818,18 @@ function buildSystemPrompt(
     }
   }
 
+  // 3) DYNAMIC BUSINESS CONTEXT (Profile + VERIFIED_METRICS_JSON + Catalog)
+  const profileBlock = formatBusinessProfileBlock(businessProfile || data?.business_profile);
+  if (profileBlock) {
+    parts.push(``, profileBlock);
+  }
+
   parts.push(``, `Business: ${data?.businessName || "My Business"}`);
 
   if (verifiedMetrics) {
-    // Keep VERIFIED_METRICS_JSON compact when Pro runs under tight token-per-minute limits (e.g., Groq 8k TPM)
-    const compactVm = isPro && verifiedMetrics.by_sku && JSON.stringify(verifiedMetrics).length > 2200
-      ? {
-          rev: verifiedMetrics.rev,
-          cogs: verifiedMetrics.cogs,
-          fees: verifiedMetrics.fees,
-          deliv: verifiedMetrics.deliv,
-          return_deliv_loss: verifiedMetrics.return_deliv_loss,
-          ad_kzt: verifiedMetrics.ad_kzt,
-          tax_kzt: verifiedMetrics.tax_kzt,
-          opex_kzt: verifiedMetrics.opex_kzt,
-          waste_kzt: verifiedMetrics.waste_kzt,
-          cash_shortage_kzt: verifiedMetrics.cash_shortage_kzt,
-          loan_interest_kzt: verifiedMetrics.loan_interest_kzt,
-          loan_principal_kzt: verifiedMetrics.loan_principal_kzt,
-          pnl_net_profit: verifiedMetrics.pnl_net_profit,
-          pnl_margin_pct: verifiedMetrics.pnl_margin_pct,
-          stock_prepay_kzt: verifiedMetrics.stock_prepay_kzt,
-          capex_kzt: verifiedMetrics.capex_kzt,
-          receivables_kzt: verifiedMetrics.receivables_kzt,
-          owner_draw_kzt: verifiedMetrics.owner_draw_kzt,
-          cash_flow: verifiedMetrics.cash_flow,
-          data_quality_alert: verifiedMetrics.data_quality_alert,
-          missing_required_inputs: verifiedMetrics.missing_required_inputs,
-          dup_removed_count: verifiedMetrics.dup_removed_count,
-          dup_removed_rev: verifiedMetrics.dup_removed_rev,
-          params_used: verifiedMetrics.params_used,
-          totals: verifiedMetrics.totals,
-          pnl_summary: verifiedMetrics.pnl_summary,
-          top_skus: (verifiedMetrics.by_sku || []).slice(0, 6).map((s) => ({
-            sku: s.sku, rev: s.rev, cogs: s.cogs, fees: s.fees, contribution: s.contribution
-          })),
-          by_channel: (verifiedMetrics.by_channel || []).map((c) => ({
-            channel: c.channel, rev: c.rev, fees: c.fees, contribution: c.contribution
-          })),
-          negative_sku_channels: verifiedMetrics.negative_sku_channels,
-          anomalies: verifiedMetrics.anomalies
-        }
-      : verifiedMetrics;
     parts.push(
       `VERIFIED_METRICS_JSON (deterministic server calculation — TRUST 100%):`,
-      JSON.stringify(compactVm)
+      JSON.stringify(verifiedMetrics)
     );
   } else if (
     (data?.sales?.length || data?.expenses?.length || data?.returns?.length) &&
@@ -902,616 +861,9 @@ function buildSystemPrompt(
   parts.push(
     ``,
     `Product Catalog:`,
-    catalog || "- (empty)",
-    ``,
-    `Return ONLY a valid JSON object matching this exact schema (no markdown fences):`,
-    `{`,
-    taskType === "schema_mapping"
-      ? `  "reply": "Strict JSON string with detected_source, column_mapping, ignored_columns, sku_alias_warning, missing_required_inputs",`
-      : `  "reply": "Clear, structured financial response in ${langName} following the rules above.",`,
-    `  "actions": [`,
-    `    // Include ONLY if the user explicitly asks to log or modify a transaction:`,
-    `    // New sale:        {"type":"sale","product":"Exact catalog name","qty":1,"price":6500,"discount":0,"method":"QR","fee":62}`,
-    `    // Edit last sale:  {"type":"update_last_sale","price":18000,"qty":1,"discount":0}`,
-    `    // New expense:     {"type":"expense","cat":"Marketing","amount":4000}`,
-    `    // Edit last exp:   {"type":"update_last_expense","amount":5000,"cat":"Transport"}`,
-    `    // New return:      {"type":"return","product":"Exact catalog name","qty":1,"amount":2100,"restock":true}`,
-    `  ],`,
-    `  "highlights": [`,
-    `    // Include ONLY real non-zero financial KPIs from this answer (NEVER return ₸0 / 0 / placeholder cards; return [] if there are no calculated amounts):`,
-    `    // {"label":"Net Profit","value":"₸16,190","tone":"pos"} // tone: "pos" | "warn" | "neutral"`,
-    `  ]`,
-    `}`
+    catalog || "- (empty)"
   );
   return parts.join("\n");
-}
-
-function isZeroHighlightValue(val) {
-  const s = String(val ?? "").trim();
-  if (!s || s === "—" || s === "-" || /^n\/?a$/i.test(s)) return true;
-  const stripped = s
-    .replace(/[₸$€£%,+\-−\s\u00a0]/g, "")
-    .replace(/(kzt|usd|eur|rub|тг|тенге|теңге|тиын)/gi, "");
-  if (!stripped) return true;
-  const num = Number(stripped);
-  return Number.isFinite(num) && num === 0;
-}
-
-function filterMeaningfulHighlights(list) {
-  if (!Array.isArray(list)) return [];
-  return list.filter((h) => h && typeof h === "object" && h.label && !isZeroHighlightValue(h.value));
-}
-
-function normalizeExtractedJsonObj(obj, fallbackText) {
-  if (!obj || typeof obj !== "object") {
-    return { reply: String(fallbackText || "").trim(), actions: [], highlights: [] };
-  }
-  // Unwrap accidental double-nested {"reply": {"reply": "..."}} or structured object reply (e.g. schema_mapping)
-  let replyVal = obj.reply;
-  if (replyVal && typeof replyVal === "object" && typeof replyVal.reply === "string") {
-    replyVal = replyVal.reply;
-  } else if (replyVal && typeof replyVal === "object") {
-    replyVal = JSON.stringify(replyVal, null, 2);
-  } else if (typeof replyVal !== "string") {
-    if (obj.detected_source && obj.column_mapping) {
-      replyVal = JSON.stringify(obj, null, 2);
-    } else {
-      replyVal = typeof obj.summary === "string" ? obj.summary : "";
-    }
-  }
-  return {
-    ...obj,
-    reply: String(replyVal || "").trim(),
-    actions: Array.isArray(obj.actions) ? obj.actions : [],
-    highlights: filterMeaningfulHighlights(obj.highlights)
-  };
-}
-
-function extractJson(text) {
-  const withoutThink = String(text || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-  if (!withoutThink) {
-    return { reply: "", actions: [], highlights: [] };
-  }
-  const fenced = withoutThink.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  const candidate = fenced ? fenced[1].trim() : withoutThink;
-  try {
-    return normalizeExtractedJsonObj(JSON.parse(candidate), withoutThink);
-  } catch (_) {
-    const start = candidate.indexOf("{");
-    const end = candidate.lastIndexOf("}");
-    if (start !== -1 && end > start) {
-      try {
-        return normalizeExtractedJsonObj(JSON.parse(candidate.slice(start, end + 1)), withoutThink);
-      } catch (_) {}
-    }
-    // Recover cleanly if JSON was truncated mid-stream so raw JSON braces never leak into chat
-    const recovered = extractPartialReplyFromJson(candidate).trim();
-    if (recovered) {
-      return { reply: recovered, actions: [], highlights: [] };
-    }
-    if (candidate.startsWith("{")) {
-      return { reply: "", actions: [], highlights: [] };
-    }
-    return { reply: withoutThink, actions: [], highlights: [] };
-  }
-}
-
-function extractGeminiText(payload) {
-  let text = payload.output_text || "";
-  if (!text && Array.isArray(payload.steps)) {
-    text = payload.steps
-      .filter((s) => s.type === "model_output" && Array.isArray(s.content))
-      .flatMap((s) => s.content)
-      .filter((p) => p.type === "text" && p.text)
-      .map((p) => p.text)
-      .join("\n");
-  }
-  if (!text && Array.isArray(payload.outputs)) {
-    text = payload.outputs
-      .filter((o) => o.type === "text" && o.text)
-      .map((o) => o.text)
-      .join("\n");
-  }
-  return text;
-}
-
-function formatHistoryForInput(history, currentMessage) {
-  const clean = Array.isArray(history)
-    ? history
-        .slice(-10)
-        .filter((h) => h && (h.role === "user" || h.role === "assistant") && typeof h.content === "string")
-    : [];
-  if (!clean.length) return currentMessage;
-  // Enforce character/token budget from most recent turns backward
-  const kept = [];
-  let usedChars = 0;
-  for (let i = clean.length - 1; i >= 0; i--) {
-    const line = `${clean[i].role === "user" ? "User" : "Merux"}: ${clean[i].content.slice(0, 500)}`;
-    if (usedChars + line.length > MAX_HISTORY_CHARS) break;
-    kept.unshift(line);
-    usedChars += line.length + 1;
-  }
-  if (!kept.length) return currentMessage;
-  return `Recent conversation history:\n${kept.join("\n")}\n\nCurrent user message:\n${currentMessage}`;
-}
-
-function buildCombinedSignal(clientSignal) {
-  const timeoutSig = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
-  return clientSignal ? AbortSignal.any([timeoutSig, clientSignal]) : timeoutSig;
-}
-
-async function callGemini(model, systemInstruction, input, clientSignal = null) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  const primary = model || process.env.AI_MODEL_PRIMARY || "gemini-3.5-flash";
-  const fallback = process.env.AI_MODEL_FALLBACK || "gemini-3.5-flash-lite";
-  const chain = [primary, fallback].filter((v, i, a) => v && a.indexOf(v) === i);
-  let lastErr = null;
-
-  for (let idx = 0; idx < chain.length; idx++) {
-    const m = chain[idx];
-    const isFallback = idx > 0;
-    try {
-      const res = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
-        method: "POST",
-        signal: buildCombinedSignal(clientSignal),
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
-        body: JSON.stringify({
-          model: m,
-          system_instruction: systemInstruction,
-          input,
-          generation_config: { thinking_level: "low" },
-          store: false
-        })
-      });
-
-      if (res.ok) {
-        upstreamDegradedUntil = 0;
-        upstreamConfigFault = false;
-        totalAiCalls++;
-        if (isFallback) fallbackAiCalls++;
-        const ratio = totalAiCalls ? Math.round((fallbackAiCalls / totalAiCalls) * 100) : 0;
-        console.log(`[ai] served_by=${m} fallback=${isFallback} fallback_rate=${ratio}%`);
-        if (totalAiCalls >= 10 && fallbackAiCalls / totalAiCalls > 0.3) {
-          console.warn(`[WARN] Fallback rate ${ratio}% exceeds 30% — consider swapping primary/fallback.`);
-        }
-        const payload = await res.json();
-        return extractJson(extractGeminiText(payload));
-      }
-
-      const errText = await res.text();
-      if (res.status === 404) {
-        upstreamConfigFault = true;
-        console.error(`[CRITICAL] Model config fault (404) for '${m}': ${errText.slice(0, 200)}`);
-        lastErr = new Error(`AI upstream 404 (${m}): ${errText.slice(0, 240)}`);
-        lastErr.upstreamStatus = 404;
-        throw lastErr; // Never blindly fallback on 404 config fault
-      }
-
-      lastErr = new Error(`AI upstream ${res.status} (${m}): ${errText.slice(0, 240)}`);
-      lastErr.upstreamStatus = res.status;
-      // Retry on fallback ONLY for transient 429/503 (brief backoff absorbs 1s upstream spikes)
-      if ((res.status === 503 || res.status === 429) && idx + 1 < chain.length) {
-        console.warn(`[ai] transient ${res.status} on ${m}, retrying fallback ${chain[idx + 1]}`);
-        await new Promise((r) => setTimeout(r, 1200));
-        continue;
-      }
-      if ([429, 500, 502, 503, 504].includes(res.status)) {
-        upstreamDegradedUntil = Date.now() + CIRCUIT_BREAKER_MS;
-      }
-      throw lastErr;
-    } catch (err) {
-      if (clientSignal?.aborted) throw err;
-      const isTimeout = err?.name === "TimeoutError" || /timeout/i.test(String(err?.message || ""));
-      if (isTimeout && idx + 1 < chain.length) {
-        console.warn(`[ai] timeout on ${m}, retrying fallback ${chain[idx + 1]}`);
-        lastErr = err;
-        continue;
-      }
-      throw err;
-    }
-  }
-  throw lastErr;
-}
-
-/**
- * Incrementally extracts the decoded string value of `"reply": "..."` from a partial JSON stream
- * without leaking JSON braces, actions, or incomplete escape sequences.
- */
-function extractPartialReplyFromJson(raw) {
-  const s = String(raw || "").replace(/<think>[\s\S]*?<\/think>/gi, "");
-  // Find the LAST `"reply": "` before string body (handles accidental `{"reply":{"reply":"..."}}`)
-  const matches = [...s.matchAll(/"reply"\s*:\s*"/g)];
-  const m = matches.length ? matches[matches.length - 1] : null;
-  if (!m) {
-    // Fallback if model ever emits plain non-JSON prose (only after enough prefix chars confirm it's not JSON)
-    const trimmed = s.trimStart();
-    if (trimmed.length > 36 && !trimmed.startsWith("{") && !trimmed.startsWith("`") && !trimmed.startsWith("<")) {
-      return trimmed;
-    }
-    return "";
-  }
-  let i = m.index + m[0].length;
-  let out = "";
-  while (i < s.length) {
-    const ch = s[i];
-    if (ch === '"') break; // End of "reply" string value
-    if (ch === "\\") {
-      if (i + 1 >= s.length) break; // Wait for next chunk to complete escape sequence
-      const next = s[i + 1];
-      if (next === "n") { out += "\n"; i += 2; continue; }
-      if (next === "r") { out += "\r"; i += 2; continue; }
-      if (next === "t") { out += "\t"; i += 2; continue; }
-      if (next === '"' || next === "\\" || next === "/") { out += next; i += 2; continue; }
-      if (next === "u") {
-        if (i + 6 > s.length) break; // Wait for all 4 hex digits
-        const hex = s.slice(i + 2, i + 6);
-        if (/^[0-9a-fA-F]{4}$/.test(hex)) {
-          out += String.fromCharCode(parseInt(hex, 16));
-          i += 6;
-          continue;
-        }
-      }
-      out += next;
-      i += 2;
-      continue;
-    }
-    out += ch;
-    i++;
-  }
-  return out;
-}
-
-async function streamGemini(model, systemInstruction, input, onDelta, clientSignal = null) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  const primary = model || process.env.AI_MODEL_PRIMARY || "gemini-3.5-flash";
-  const fallback = process.env.AI_MODEL_FALLBACK || "gemini-3.5-flash-lite";
-  const chain = [primary, fallback].filter((v, i, a) => v && a.indexOf(v) === i);
-  let lastErr = null;
-
-  for (let idx = 0; idx < chain.length; idx++) {
-    const m = chain[idx];
-    const isFallback = idx > 0;
-    try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:streamGenerateContent?alt=sse`,
-        {
-          method: "POST",
-          signal: buildCombinedSignal(clientSignal),
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey
-          },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemInstruction }] },
-            contents: [{ role: "user", parts: [{ text: String(input || "") }] }],
-            generationConfig: {
-              maxOutputTokens: 2048,
-              responseMimeType: "application/json"
-            }
-          })
-        }
-      );
-
-      if (!res.ok || !res.body) {
-        const errText = await res.text().catch(() => "");
-        if (res.status === 404) {
-          upstreamConfigFault = true;
-          console.error(`[CRITICAL] Model config fault (404) for '${m}': ${errText.slice(0, 200)}`);
-          lastErr = new Error(`AI upstream 404 (${m}): ${errText.slice(0, 240)}`);
-          lastErr.upstreamStatus = 404;
-          throw lastErr;
-        }
-        lastErr = new Error(`AI upstream ${res.status} (${m}): ${errText.slice(0, 240)}`);
-        lastErr.upstreamStatus = res.status;
-        if ((res.status === 503 || res.status === 429) && idx + 1 < chain.length) {
-          console.warn(`[ai-stream] transient ${res.status} on ${m}, retrying fallback ${chain[idx + 1]}`);
-          await new Promise((r) => setTimeout(r, 1200));
-          continue;
-        }
-        if ([429, 500, 502, 503, 504].includes(res.status)) {
-          upstreamDegradedUntil = Date.now() + CIRCUIT_BREAKER_MS;
-        }
-        throw lastErr;
-      }
-
-      upstreamDegradedUntil = 0;
-      upstreamConfigFault = false;
-      totalAiCalls++;
-      if (isFallback) fallbackAiCalls++;
-      const ratio = totalAiCalls ? Math.round((fallbackAiCalls / totalAiCalls) * 100) : 0;
-      console.log(`[ai-stream] served_by=${m} fallback=${isFallback} fallback_rate=${ratio}%`);
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let sseBuf = "";
-      let rawFullText = "";
-      let emittedLen = 0;
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        sseBuf += decoder.decode(value, { stream: true });
-        let nlIdx;
-        while ((nlIdx = sseBuf.indexOf("\n")) !== -1) {
-          const line = sseBuf.slice(0, nlIdx).trim();
-          sseBuf = sseBuf.slice(nlIdx + 1);
-          if (!line.startsWith("data:")) continue;
-          const jsonStr = line.slice(5).trim();
-          if (!jsonStr || jsonStr === "[DONE]") continue;
-          try {
-            const evt = JSON.parse(jsonStr);
-            const parts = evt?.candidates?.[0]?.content?.parts;
-            if (Array.isArray(parts)) {
-              for (const p of parts) {
-                if (p && !p.thought && typeof p.text === "string" && p.text.length > 0) {
-                  rawFullText += p.text;
-                }
-              }
-              const partialReply = extractPartialReplyFromJson(rawFullText);
-              if (partialReply.length > emittedLen) {
-                const deltaSlice = partialReply.slice(emittedLen);
-                emittedLen = partialReply.length;
-                onDelta(deltaSlice);
-              }
-            }
-          } catch (_) {}
-        }
-      }
-
-      const finalObj = extractJson(rawFullText);
-      if (!finalObj.reply) {
-        throw new Error(`Empty AI stream response from ${m}`);
-      }
-      if (finalObj.reply.length > emittedLen) {
-        onDelta(finalObj.reply.slice(emittedLen));
-      }
-      return finalObj;
-    } catch (err) {
-      if (clientSignal?.aborted) throw err;
-      const isRetryable =
-        err?.name === "TimeoutError" ||
-        /timeout|Empty AI stream/i.test(String(err?.message || ""));
-      if (isRetryable && idx + 1 < chain.length) {
-        console.warn(`[ai-stream] ${err.message} on ${m}, retrying fallback ${chain[idx + 1]}`);
-        lastErr = err;
-        continue;
-      }
-      throw err;
-    }
-  }
-  throw lastErr;
-}
-
-async function callOpenAICompat(endpointUrl, apiKey, model, systemInstruction, userContent, history, clientSignal = null) {
-  const rawHistory = Array.isArray(history)
-    ? history
-        .slice(-10)
-        .filter((h) => h && (h.role === "user" || h.role === "assistant") && typeof h.content === "string")
-    : [];
-  const cleanHistory = [];
-  let usedChars = 0;
-  for (let i = rawHistory.length - 1; i >= 0; i--) {
-    const content = rawHistory[i].content.slice(0, 500);
-    if (usedChars + content.length > MAX_HISTORY_CHARS) break;
-    cleanHistory.unshift({ role: rawHistory[i].role, content });
-    usedChars += content.length;
-  }
-
-  const res = await fetch(endpointUrl, {
-    method: "POST",
-    signal: buildCombinedSignal(clientSignal),
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${apiKey}`
-    },
-    body: JSON.stringify({
-      model,
-      max_tokens: 1200,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: systemInstruction },
-        ...cleanHistory,
-        { role: "user", content: userContent }
-      ]
-    })
-  });
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`AI upstream ${res.status}: ${errText.slice(0, 240)}`);
-  }
-
-  const payload = await res.json();
-  const text = payload?.choices?.[0]?.message?.content || "";
-  const parsed = extractJson(text);
-  if (!parsed.reply && !parsed.summary) {
-    throw new Error(`Empty Qwen Pro response (${model})`);
-  }
-  return parsed;
-}
-
-async function callApinex(model, systemInstruction, userContent, history, clientSignal = null) {
-  const baseUrl = (process.env.APINEX_BASE_URL || "https://api.apinex.bond/v1").replace(/\/$/, "");
-  return callOpenAICompat(
-    `${baseUrl}/chat/completions`,
-    process.env.APINEX_API_KEY,
-    model,
-    systemInstruction,
-    userContent,
-    history,
-    clientSignal
-  );
-}
-
-// ==================== PRO TIER DEDICATED QWEN ENGINE (DashScope / OpenAI-compatible) ====================
-function hasQwenProConfigured() {
-  return Boolean((process.env.QWEN_API_KEY || "").trim());
-}
-
-function buildQwenMessages(systemInstruction, userContent, history) {
-  const rawHistory = Array.isArray(history)
-    ? history
-        .slice(-10)
-        .filter((h) => h && (h.role === "user" || h.role === "assistant") && typeof h.content === "string")
-    : [];
-  const cleanHistory = [];
-  let usedChars = 0;
-  for (let i = rawHistory.length - 1; i >= 0; i--) {
-    const content = rawHistory[i].content.slice(0, 500);
-    if (usedChars + content.length > MAX_HISTORY_CHARS) break;
-    cleanHistory.unshift({ role: rawHistory[i].role, content });
-    usedChars += content.length;
-  }
-  return [
-    { role: "system", content: systemInstruction },
-    ...cleanHistory,
-    { role: "user", content: userContent }
-  ];
-}
-
-async function callQwenPro(systemInstruction, userContent, history = [], clientSignal = null, isVision = false) {
-  const apiKey = (process.env.QWEN_API_KEY || "").trim();
-  const baseUrl = (process.env.QWEN_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, "");
-  const model = isVision
-    ? (process.env.QWEN_PRO_VISION_MODEL || "qwen/qwen3.8-27b")
-    : (process.env.QWEN_PRO_MODEL || "qwen/qwen3.8-27b");
-
-  const bodyObj = {
-    model,
-    max_tokens: 1800,
-    messages: buildQwenMessages(systemInstruction, userContent, history)
-  };
-  if (/qwen3|groq\.com/i.test(model + baseUrl)) {
-    bodyObj.reasoning_effort = "none";
-  }
-  if (!isVision) {
-    bodyObj.response_format = { type: "json_object" };
-  }
-
-  let res;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    res = await fetch(`${baseUrl}/chat/completions`, {
-      method: "POST",
-      signal: buildCombinedSignal(clientSignal),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
-      },
-      body: JSON.stringify(bodyObj)
-    });
-    if (res.status !== 429 || attempt === 3) break;
-    const retrySec = Math.min(20, Math.max(3, Number(res.headers.get("retry-after") || 6)));
-    await new Promise((r) => setTimeout(r, retrySec * 1000));
-  }
-
-  if (!res.ok) {
-    const errText = await res.text().catch(() => "");
-    throw new Error(`Qwen Pro upstream ${res.status} (${model}): ${errText.slice(0, 220)}`);
-  }
-  const payload = await res.json();
-  const text = payload?.choices?.[0]?.message?.content || "";
-  console.log(`[ai-pro] served_by=qwen (${model})`);
-  const parsed = extractJson(text);
-  if (!parsed.reply && !parsed.summary) {
-    throw new Error(`Empty Qwen Pro response (${model})`);
-  }
-  return parsed;
-}
-
-async function streamQwenPro(systemInstruction, userContent, history = [], onDelta, clientSignal = null) {
-  const apiKey = (process.env.QWEN_API_KEY || "").trim();
-  const baseUrl = (process.env.QWEN_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, "");
-  const model = process.env.QWEN_PRO_MODEL || "qwen/qwen3.8-27b";
-
-  const bodyObj = {
-    model,
-    max_tokens: 1800,
-    stream: true,
-    response_format: { type: "json_object" },
-    messages: buildQwenMessages(systemInstruction, userContent, history)
-  };
-  if (/qwen3|groq\.com/i.test(model + baseUrl)) {
-    bodyObj.reasoning_effort = "none";
-  }
-
-  let res;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    res = await fetch(`${baseUrl}/chat/completions`, {
-      method: "POST",
-      signal: buildCombinedSignal(clientSignal),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
-      },
-      body: JSON.stringify(bodyObj)
-    });
-    if (res.status !== 429 || attempt === 3) break;
-    const retrySec = Math.min(20, Math.max(3, Number(res.headers.get("retry-after") || 6)));
-    await new Promise((r) => setTimeout(r, retrySec * 1000));
-  }
-
-  if (!res.ok || !res.body) {
-    const errText = await res.text().catch(() => "");
-    throw new Error(`Qwen Pro stream upstream ${res.status} (${model}): ${errText.slice(0, 220)}`);
-  }
-
-  console.log(`[ai-pro-stream] served_by=qwen (${model})`);
-  const reader = res.body.getReader();
-  const decoder = new TextDecoder();
-  let sseBuf = "";
-  let rawFullText = "";
-  let emittedLen = 0;
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    sseBuf += decoder.decode(value, { stream: true });
-    let nlIdx;
-    while ((nlIdx = sseBuf.indexOf("\n")) !== -1) {
-      const line = sseBuf.slice(0, nlIdx).trim();
-      sseBuf = sseBuf.slice(nlIdx + 1);
-      if (!line.startsWith("data:")) continue;
-      const jsonStr = line.slice(5).trim();
-      if (!jsonStr || jsonStr === "[DONE]") continue;
-      try {
-        const evt = JSON.parse(jsonStr);
-        const chunkTxt = evt?.choices?.[0]?.delta?.content;
-        if (typeof chunkTxt === "string" && chunkTxt.length > 0) {
-          rawFullText += chunkTxt;
-          const partialReply = extractPartialReplyFromJson(rawFullText);
-          if (partialReply.length > emittedLen) {
-            const deltaSlice = partialReply.slice(emittedLen);
-            emittedLen = partialReply.length;
-            onDelta(deltaSlice);
-          }
-        }
-      } catch (_) {}
-    }
-  }
-
-  const finalObj = extractJson(rawFullText);
-  if (!finalObj.reply) {
-    throw new Error(`Empty Qwen Pro stream response (${model})`);
-  }
-  if (finalObj.reply.length > emittedLen) {
-    onDelta(finalObj.reply.slice(emittedLen));
-  }
-  return finalObj;
-}
-
-async function callDeepSeek(model, systemInstruction, message, history, clientSignal = null) {
-  return callOpenAICompat(
-    "https://api.deepseek.com/chat/completions",
-    process.env.DEEPSEEK_API_KEY,
-    model,
-    systemInstruction,
-    message,
-    history,
-    clientSignal
-  );
 }
 
 // ==================== UPGRADE 2: DYNAMIC LIVE .XLSX EXPORT ====================
@@ -2314,9 +1666,8 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "GET" && urlPath === "/api/status") {
-    const active = resolveProvider();
-    const healthy = active.provider !== "local" && !upstreamConfigFault && Date.now() >= upstreamDegradedUntil;
-    return sendJson(res, 200, { ok: true, ready: healthy });
+    const health = getRouterHealth();
+    return sendJson(res, 200, { ok: true, ready: health.ready });
   }
 
   if (req.method === "GET" && urlPath === "/api/limits") {
@@ -2388,7 +1739,7 @@ const server = http.createServer(async (req, res) => {
             totalUsers: users.length,
             proUsers: proCount,
             standartUsers: users.length - proCount,
-            totalAiCalls,
+            totalAiCalls: getRouterHealth().totalAiCalls,
             uptimeSec: Math.round(process.uptime()),
             funnel
           },
@@ -2578,8 +1929,7 @@ const server = http.createServer(async (req, res) => {
     }
     logUsage("POST /api/chat", user);
 
-    const active = resolveProvider();
-    const useQwenPro = planKey === "pro" && hasQwenProConfigured();
+    const llmReady = hasAnyLlmConfigured();
     const clientAbort = new AbortController();
     res.on("close", () => {
       if (!res.writableEnded) clientAbort.abort();
@@ -2610,7 +1960,7 @@ const server = http.createServer(async (req, res) => {
           { "Retry-After": String(quotaCheck.retryAfterSec) }
         );
       }
-      if (!useQwenPro && active.provider === "local") {
+      if (!llmReady) {
         return sendJson(res, 200, { mode: "local", quota: quotaCheck.quota });
       }
       const existingProfile = normalizeBusinessProfile(body.business_profile || body.data?.business_profile);
@@ -2653,7 +2003,7 @@ const server = http.createServer(async (req, res) => {
       );
       const wantsStream = Boolean(body.stream) || String(req.headers["accept"] || "").includes("text/event-stream");
 
-      if (wantsStream && (useQwenPro || active.provider === "gemini")) {
+      if (wantsStream) {
         res.writeHead(200, {
           ...SECURITY_HEADERS,
           "Content-Type": "text/event-stream; charset=utf-8",
@@ -2671,30 +2021,18 @@ const server = http.createServer(async (req, res) => {
           if (!res.writableEnded && !clientAbort.signal.aborted) res.write(": ping\n\n");
         }, 8000);
         try {
-          let streamed = null;
-          if (useQwenPro) {
-            try {
-              streamed = await streamQwenPro(
-                sysPrompt,
-                body.message || "",
-                body.history,
-                (delta) => sendSse("delta", { delta }),
-                clientAbort.signal
-              );
-            } catch (qErr) {
-              if (clientAbort.signal.aborted) throw qErr;
-              console.warn("[ai-pro-stream] Qwen fallback to primary engine:", qErr.message);
-            }
-          }
-          if (!streamed) {
-            streamed = await streamGemini(
-              active.model,
-              sysPrompt,
-              formatHistoryForInput(body.history, body.message || ""),
-              (delta) => sendSse("delta", { delta }),
-              clientAbort.signal
-            );
-          }
+          const routed = await streamChatByTier({
+            tier: planKey,
+            systemInstruction: sysPrompt,
+            messages: body.history || [],
+            message: body.message || "",
+            attachments: [],
+            taskType: taskInfo.task_type,
+            onDelta: (delta) => sendSse("delta", { delta }),
+            signal: clientAbort.signal,
+            timeoutMs: UPSTREAM_TIMEOUT_MS
+          });
+          const streamed = routed.parsedJson || { reply: routed.text || "", actions: [], highlights: [] };
           clearInterval(keepAlive);
           const checkedStream = taskInfo.task_type === "schema_mapping"
             ? { reply: streamed.reply || "" }
@@ -2712,9 +2050,7 @@ const server = http.createServer(async (req, res) => {
         } catch (streamErr) {
           clearInterval(keepAlive);
           if (clientAbort.signal.aborted) return;
-          if (streamErr.upstreamStatus !== 404) {
-            upstreamDegradedUntil = Date.now() + CIRCUIT_BREAKER_MS;
-          }
+          markRouterDegraded(streamErr.upstreamStatus || 503);
           console.error("/api/chat stream error:", streamErr.message);
           sendSse("error", {
             mode: "unavailable",
@@ -2724,22 +2060,17 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
-      let result = null;
-      if (useQwenPro) {
-        try {
-          result = await callQwenPro(sysPrompt, body.message || "", body.history, clientAbort.signal, false);
-        } catch (qErr) {
-          if (clientAbort.signal.aborted) throw qErr;
-          console.warn("[ai-pro] Qwen fallback to primary engine:", qErr.message);
-        }
-      }
-      if (!result) {
-        result = active.provider === "apinex"
-          ? await callApinex(active.model, sysPrompt, body.message || "", body.history, clientAbort.signal)
-          : active.provider === "gemini"
-          ? await callGemini(active.model, sysPrompt, formatHistoryForInput(body.history, body.message || ""), clientAbort.signal)
-          : await callDeepSeek(active.model, sysPrompt, body.message || "", body.history, clientAbort.signal);
-      }
+      const routed = await generateChatByTier({
+        tier: planKey,
+        systemInstruction: sysPrompt,
+        messages: body.history || [],
+        message: body.message || "",
+        attachments: [],
+        taskType: taskInfo.task_type,
+        signal: clientAbort.signal,
+        timeoutMs: UPSTREAM_TIMEOUT_MS
+      });
+      const result = routed.parsedJson || { reply: routed.text || "", actions: [], highlights: [] };
 
       const checkedJson = taskInfo.task_type === "schema_mapping"
         ? { reply: result.reply || "" }
@@ -2757,9 +2088,7 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       if (clientAbort.signal.aborted) return;
       if (err instanceof HttpError) return sendJson(res, err.status, { error: err.message });
-      if (err.upstreamStatus !== 404) {
-        upstreamDegradedUntil = Date.now() + CIRCUIT_BREAKER_MS;
-      }
+      markRouterDegraded(err.upstreamStatus || 503);
       console.error("/api/chat error:", err.message);
       return sendJson(res, 503, {
         mode: "unavailable",
@@ -2883,8 +2212,7 @@ const server = http.createServer(async (req, res) => {
         );
       }
 
-      const active = resolveProvider();
-      const useQwenPro = planKey === "pro" && hasQwenProConfigured();
+      const llmReady = hasAnyLlmConfigured();
 
       // 1. Tabular files (.csv, .xlsx) -> deterministic Node cleaning + financial preprocessor + AI classification
       if (ext === ".csv" || ext === ".xlsx") {
@@ -2906,7 +2234,7 @@ const server = http.createServer(async (req, res) => {
         });
 
         let aiOut = null;
-        if ((useQwenPro || active.provider !== "local") && cleanRows.length > 0) {
+        if (llmReady && cleanRows.length > 0) {
           const contextText = [
             `Uploaded file: ${filename}`,
             `Deterministic cleaning stats: ${JSON.stringify(stats)}`,
@@ -2917,21 +2245,17 @@ const server = http.createServer(async (req, res) => {
             const promptMsg = uploadPrompt
               ? `Analyze this cleaned spreadsheet (${filename}) using VERIFIED_METRICS_JSON and answer: ${uploadPrompt}`
               : `Analyze this cleaned spreadsheet (${filename}) using VERIFIED_METRICS_JSON and extract structured actions + anomalies.`;
-            if (useQwenPro) {
-              try {
-                aiOut = await callQwenPro(sys, promptMsg, [], clientAbort.signal, false);
-              } catch (qErr) {
-                if (clientAbort.signal.aborted) throw qErr;
-                console.warn("/api/upload Qwen Pro fallback:", qErr.message);
-              }
-            }
-            if (!aiOut) {
-              aiOut = active.provider === "apinex"
-                ? await callApinex(active.model, sys, promptMsg, [], clientAbort.signal)
-                : active.provider === "gemini"
-                ? await callGemini(active.model, sys, promptMsg, clientAbort.signal)
-                : await callDeepSeek(active.model, sys, promptMsg, [], clientAbort.signal);
-            }
+            const routed = await generateChatByTier({
+              tier: planKey,
+              systemInstruction: sys,
+              messages: [],
+              message: promptMsg,
+              attachments: [],
+              taskType: "pnl_diagnosis",
+              signal: clientAbort.signal,
+              timeoutMs: UPSTREAM_TIMEOUT_MS
+            });
+            aiOut = routed.parsedJson;
           } catch (err) {
             if (clientAbort.signal.aborted) return;
             console.error("/api/upload tabular AI fallback:", err.message);
@@ -2961,42 +2285,25 @@ const server = http.createServer(async (req, res) => {
         });
       }
 
-      // 2. Multimodal documents & images (.pdf, .png, .jpg, .jpeg) -> Qwen-VL-Max (Pro images) or Gemini multimodal
+      // 2. Multimodal documents & images (.pdf, .png, .jpg, .jpeg) -> automatically routed to Gemini Vision
+      if (!process.env.GEMINI_API_KEY) {
+        return sendJson(res, 400, { error: "Multimodal PDF/image extraction requires an active AI key." });
+      }
       const isPdf = ext === ".pdf";
       const resolvedMime = isPdf ? "application/pdf" : (ext === ".png" ? "image/png" : "image/jpeg");
       const sys = buildUploadPrompt(lang, data, `Uploaded ${isPdf ? "PDF statement/invoice" : "receipt/invoice image"}: ${filename}`);
       const textPrompt = `Inspect this uploaded ${isPdf ? "PDF document" : "image"} (${filename}) and extract all sales, expenses, returns, payment fees, and anomalies.`;
-      let aiOut = null;
-      if (useQwenPro && !isPdf) {
-        try {
-          const visionParts = [
-            { type: "text", text: textPrompt },
-            { type: "image_url", image_url: { url: `data:${resolvedMime};base64,${fileBuf.toString("base64")}` } }
-          ];
-          aiOut = await callQwenPro(sys, visionParts, [], clientAbort.signal, true);
-        } catch (qErr) {
-          if (clientAbort.signal.aborted) throw qErr;
-          console.warn("/api/upload Qwen-VL Pro fallback:", qErr.message);
-        }
-      }
-      if (!aiOut) {
-        if (active.provider === "apinex") {
-          const userParts = [
-            { type: "text", text: textPrompt },
-            { type: "image_url", image_url: { url: `data:${resolvedMime};base64,${fileBuf.toString("base64")}` } }
-          ];
-          aiOut = await callApinex(active.model, sys, userParts, [], clientAbort.signal);
-        } else if (process.env.GEMINI_API_KEY) {
-          const blockType = isPdf ? "document" : "image";
-          const inputBlocks = [
-            { type: "text", text: textPrompt },
-            { type: blockType, data: fileBuf.toString("base64"), mime_type: resolvedMime }
-          ];
-          aiOut = await callGemini(process.env.AI_MODEL_PRIMARY || process.env.GEMINI_MODEL || "gemini-3.5-flash", sys, inputBlocks, clientAbort.signal);
-        } else {
-          return sendJson(res, 400, { error: "Multimodal PDF/image extraction requires an active AI key." });
-        }
-      }
+      const routedVision = await generateChatByTier({
+        tier: planKey,
+        systemInstruction: sys,
+        messages: [],
+        message: textPrompt,
+        attachments: [{ data: fileBuf.toString("base64"), mimeType: resolvedMime }],
+        taskType: "pnl_diagnosis",
+        signal: clientAbort.signal,
+        timeoutMs: UPSTREAM_TIMEOUT_MS
+      });
+      const aiOut = routedVision.parsedJson || { summary: routedVision.text || "", extracted_actions: [], anomalies: [], highlights: [] };
       return sendJson(res, 200, {
         ok: true,
         filename,
@@ -3019,9 +2326,8 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  const active = resolveProvider();
   console.log(`Merux server running at http://0.0.0.0:${PORT}/site/`);
-  console.log(`Internal AI engine status: ${active.provider !== "local" ? "connected" : "local-fallback"}`);
+  console.log(`Internal AI engine status: ${hasAnyLlmConfigured() ? "connected" : "local-fallback"}`);
 });
 
 function gracefulShutdown(signal) {

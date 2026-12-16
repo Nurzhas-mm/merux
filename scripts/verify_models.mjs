@@ -32,14 +32,10 @@ if (!KEY) {
 }
 
 const CANDIDATES = [
-  "gemini-4-hydrogen",
-  "gemini-4-argon",
-  "gemini-3.8-flash",
-  "gemini-3.5-flash",
-  "gemini-3.5-flash-lite",
-  "gemini-2.5-flash",
-  "gemini-2.0-flash"
-];
+  process.env.STANDART_MODEL || "gemini-3.5-flash-lite",
+  process.env.STANDART_FALLBACK_MODEL || "gemini-3.8-flash",
+  process.env.PRO_GEMINI_MODEL || "gemini-4-hydrogen"
+].filter((v, i, a) => v && a.indexOf(v) === i);
 
 function extractText(payload) {
   if (payload.output_text) return payload.output_text;

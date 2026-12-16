@@ -24,3 +24,5 @@ datasets/dpo_collected_failures.jsonl
 datasets/merux_pro_2500/merux_2500_multitask_sft.jsonl
 datasets/merux_pro_2500/train_2250.jsonl
 datasets/merux_pro_2500/dpo_collected_failures.jsonl
+tests/reports/
+*.zip

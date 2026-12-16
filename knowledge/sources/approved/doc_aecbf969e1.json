@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "document_id": "doc_aecbf969e1",
+    "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.5 The Income Statement)",
+    "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+    "publisher": "OpenStax, Rice University",
+    "publication_year": "2018",
+    "edition": "2nd Edition (osbooks-introduction-business)",
+    "chapter_ref": "Ch. 14 Using Financial Information and Accounting — 14.5 The Income Statement",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "source_url": "https://github.com/openstax/osbooks-introduction-business/blob/main/modules/m67763/index.cnxml",
+    "checksum_sha256": "aecbf969e1b54340d29ea13fd985933294f222560bfbf82c68556670c339c835",
+    "imported_at": "2026-12-16",
+    "category": "A",
+    "commercial_use_allowed": true,
+    "status": "approved"
+  },
+  "chunks": [
+    {
+      "document_id": "doc_aecbf969e1",
+      "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.5 The Income Statement)",
+      "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "chapter": "The Income Statement",
+      "section": "Overview",
+      "chunk_id": "doc_aecbf969e1_c001",
+      "content": "- How does the income statement report a firm’s profitability?\n\nThe balance sheet shows the firm’s financial position at a certain point in time. The income statement summarizes the firm’s revenues and expenses and shows its total profit or loss over a period of time. Most companies prepare monthly income statements for management and quarterly and annual statements for use by investors, creditors, and other outsiders. The primary elements of the income statement are revenues, expenses, and net income (or net loss). The income statement for Delicious Desserts for the year ended December 31, 20XX, is shown in .\n\n| Income Statement for Delicious Desserts | |\n| --- | --- |\n| Delicious Desserts, Inc. | |\n| Income Statement for the Year Ending December 31, 20XX | |\n| Revenues | |\n| Gross sales | $275,000 |\n| Less: Sales discounts | 2,500 |\n| Less: Returns and allowances | 2,000 |\n| Net sales | $270,500 |\n| Cost of Goods Sold | |\n| Beginning inventory, January 1 | $ 18,000 |\n| Cost of goods manufactured | 109,500 |\n| Total cost of goods available for sale | $127,500 |\n| Less: Ending inventory December 31 | 15,000 |\n| Cost of goods sold | 112,500 |\n| Gross profit | $158,000 |\n| Operating Expenses | |\n| Selling expenses | |\n| Sales salaries | $31,000 |\n| Advertising | 16,000 |\n| Other selling expenses | 18,000 |\n| Total selling expenses | $ 65,000 |\n| General and administrative expenses | |\n| Professional and office salaries | $20,500 |\n| Utilities | 5,000 |\n| Office supplies | 1,500 |\n| Interest | 3,600 |\n| Insurance | 2,500 |\n| Rent | 17,000 |\n| Total general and administrative expenses | 50,100 |\n| Total operating expenses | 115,100 |\n| Net profit before taxes | $ 42,900 |\n| Less: Income taxes | 10,725 |\n| Net profit | $ 32,175 |",
+      "content_type": "educational_explanation"
+    },
+    {
+      "document_id": "doc_aecbf969e1",
+      "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.5 The Income Statement)",
+      "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "chapter": "The Income Statement",
+      "section": "Revenues",
+      "chunk_id": "doc_aecbf969e1_c002",
+      "content": "Revenues are the dollar amount of sales plus any other income received from sources such as interest, dividends, and rents. The revenues of Delicious Desserts arise from sales of its bakery products. Revenues are determined starting with gross sales , the total dollar amount of a company’s sales. Delicious Desserts had two deductions from gross sales. Sales discounts are price reductions given to customers that pay their bills early. For example, Delicious Desserts gives sales discounts to restaurants that buy in bulk and pay at delivery. Returns and allowances is the dollar amount of merchandise returned by customers because they didn’t like a product or because it was damaged or defective. Net sales is the amount left after deducting sales discounts and returns and allowances from gross sales. Delicious Desserts’ gross sales were reduced by $4,500, leaving net sales of $270,500.",
+      "content_type": "educational_explanation"
+    },
+    {
+      "document_id": "doc_aecbf969e1",
+      "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.5 The Income Statement)",
+      "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "chapter": "The Income Statement",
+      "section": "Expenses",
+      "chunk_id": "doc_aecbf969e1_c003",
+      "content": "Expenses are the costs of generating revenues. Two types are recorded on the income statement: cost of goods sold and operating expenses.\n\nThe cost of goods sold is the total expense of buying or producing the firm’s goods or services. For manufacturers, cost of goods sold includes all costs directly related to production: purchases of raw materials and parts, labor, and factory overhead (utilities, factory maintenance, machinery repair). For wholesalers and retailers, it is the cost of goods bought for resale. For all sellers, cost of goods sold includes all the expenses of preparing the goods for sale, such as shipping and packaging.\n\nDelicious Desserts’ cost of goods sold is based on the value of inventory on hand at the beginning of the accounting period, $18,000. During the year, the company spent $109,500 to produce its baked goods. This figure includes the cost of raw materials, labor costs for bakery workers, and the cost of operating the bakery area. Adding the cost of goods manufactured to the value of beginning inventory, we get the total cost of goods available for sale, $127,500. To determine the cost of goods sold for the year, we subtract the cost of inventory at the end of the period:\n\n$127,500 − $15,000 = $112,500 \nThe amount a company earns after paying to produce or buy its products but before deducting operating expenses is the gross profit . It is the difference between net sales and cost of goods sold. Because service firms do not produce goods, their gross profit equals net sales. Gross profit is a critical number for a company because it is the source of funds to cover all the firm’s other expenses.",
+      "content_type": "educational_explanation"
+    },
+    {
+      "document_id": "doc_aecbf969e1",
+      "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.5 The Income Statement)",
+      "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "chapter": "The Income Statement",
+      "section": "Expenses",
+      "chunk_id": "doc_aecbf969e1_c004",
+      "content": "The other major expense category is operating expenses . These are the expenses of running the business that are not related directly to producing or buying its products. The two main types of operating expenses are selling expenses and general and administrative expenses. Selling expenses are those related to marketing and distributing the company’s products. They include salaries and commissions paid to salespeople and the costs of advertising, sales supplies, delivery, and other items that can be linked to sales activity, such as insurance, telephone and other utilities, and shipping expenses. General and administrative expenses are the business expenses that cannot be linked to either cost of goods sold or sales. Examples of general and administrative expenses are salaries of top managers and office support staff; utilities; office supplies; interest expense; fees for accounting, consulting, and legal services; insurance; and rent. Delicious Desserts’ operating expenses totaled $115,100.",
+      "content_type": "educational_explanation"
+    },
+    {
+      "document_id": "doc_aecbf969e1",
+      "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.5 The Income Statement)",
+      "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "chapter": "The Income Statement",
+      "section": "Net Profit or Loss",
+      "chunk_id": "doc_aecbf969e1_c005",
+      "content": "The final figure—or bottom line—on an income statement is the net profit (or net income ) or net loss . It is calculated by subtracting all expenses from revenues. If revenues are more than expenses, the result is a net profit. If expenses exceed revenues, a net loss results.\n\nSeveral steps are involved in finding net profit or loss. (These are shown in the right-hand column of .) First, cost of goods sold is deducted from net sales to get the gross profit. Then total operating expenses are subtracted from gross profit to get the net profit before taxes. Finally, income taxes are deducted to get the net profit. As shown in , Delicious Desserts earned a net profit of $32,175 in 20XX.\n\nIt is very important to recognize that profit does not represent cash. The income statement is a summary of the firm’s operating results during some time period. It does not present the firm’s actual cash flows during the period. Those are summarized in the statement of cash flows, which is discussed briefly in the next section.\n\n- What is an income statement? How does it differ from the balance sheet?\n\n- Describe the key parts of the income statement. Distinguish between gross sales and net sales.\n\n- How is net profit or loss calculated?",
+      "content_type": "educational_explanation"
+    },
+    {
+      "document_id": "doc_aecbf969e1",
+      "title": "OpenStax Introduction to Business 2e (Ch. 14 Using Financial Information and Accounting — 14.5 The Income Statement)",
+      "author": "Lawrence J. Gitman, Carl McDaniel, Amit Shah, Monique Reece, Linda Koffel, Bethann Talsma, James C. Hyatt",
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "commercial_use_allowed": true,
+      "chapter": "The Income Statement",
+      "section": "Summary of Learning Outcomes",
+      "chunk_id": "doc_aecbf969e1_c006",
+      "content": "- How does the income statement report a firm’s profitability?\n\nThe income statement is a summary of the firm’s operations over a stated period of time. The main parts of the statement are revenues (gross and net sales), cost of goods sold, operating expenses (selling and general and administrative expenses), taxes, and net profit or loss.",
+      "content_type": "educational_explanation"
+    }
+  ]
+}
