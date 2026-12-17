@@ -1,0 +1,63 @@
+name: Merux CI (Unit, Knowledge & P0 Security)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Syntax, Audit, Unit & P0 Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Production dependency audit (0 vulnerabilities)
+        run: npm audit --omit=dev
+
+      - name: ESM syntax check
+        run: node --check server.mjs lib/*.mjs scripts/verify_models.mjs
+
+      - name: Dirty KZ CSV/XLSX parser & PII-safe Telegram alerts
+        run: node tests/eval_dirty_kz_files.mjs
+
+      - name: LLM router & per-attempt timeout (22s/18s) unit tests
+        run: node tests/eval_llm_router.mjs
+
+      - name: Deterministic finance math (100 cases, 10 verticals)
+        run: node tests/eval_100.mjs --unit
+
+      - name: Knowledge base & commercial license hygiene
+        run: node tests/eval_knowledge.mjs
+
+      - name: Multilingual OpenStax 2e book RAG benchmark
+        run: node tests/eval_book_rag.mjs
+
+      - name: P0 security & anti-bomb smoke suite (eval_smoke)
+        run: |
+          PORT=8080 node server.mjs > /tmp/merux-ci.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -sf http://localhost:8080/api/health > /dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          node tests/eval_smoke.mjs
