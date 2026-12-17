@@ -1040,6 +1040,18 @@
     }
   };
 
+  function collectClientMeta() {
+    try {
+      const sw = window.screen?.width || window.innerWidth || 0;
+      const sh = window.screen?.height || window.innerHeight || 0;
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      const ref = String(document.referrer || "").slice(0, 140);
+      return { screen: sw && sh ? `${sw}×${sh}` : "", tz, ref };
+    } catch (_) {
+      return {};
+    }
+  }
+
   function trackEvent(eventName) {
     try {
       const headers = { "Content-Type": "application/json" };
@@ -1047,7 +1059,7 @@
       fetch("/api/event", {
         method: "POST",
         headers,
-        body: JSON.stringify({ event: eventName, lang }),
+        body: JSON.stringify({ event: eventName, lang, meta: collectClientMeta() }),
         keepalive: true
       }).catch(() => {});
     } catch (_) {}
@@ -2962,7 +2974,7 @@
           const sRes = await fetch("/api/auth/signup", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password, lang })
+            body: JSON.stringify({ email, password, lang, meta: collectClientMeta() })
           });
           const sJson = await sRes.json().catch(() => ({}));
           if (!sRes.ok) {

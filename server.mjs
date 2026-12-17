@@ -1642,23 +1642,114 @@ function serveStatic(req, res, urlPath) {
   });
 }
 
-function detectDeviceLabel(req) {
+const geoCache = new Map();
+
+function parseDeviceDetails(req) {
   const ua = String(req.headers["user-agent"] || "").trim();
   if (!ua || /bot|crawler|spider|curl|wget|node|undici|headless|lighthouse|uptime|monitor|python/i.test(ua)) {
     return null;
   }
-  if (/iPhone/i.test(ua)) return "iPhone";
-  if (/iPad/i.test(ua)) return "iPad";
-  if (/Android/i.test(ua)) return "Android";
-  if (/Macintosh|Mac OS X/i.test(ua)) return "Mac";
-  if (/Windows/i.test(ua)) return "Windows";
-  if (/Linux/i.test(ua)) return "Linux";
-  return "Browser";
+  let device = "Browser";
+  const iosMatch = ua.match(/OS (\d+[_.\d]*) like Mac OS X/i);
+  const andMatch = ua.match(/Android\s+([\d.]+)(?:;\s*([^;)]+))?/i);
+  const macMatch = ua.match(/Mac OS X (\d+[_.\d]*)/i);
+  const winMatch = ua.match(/Windows NT ([\d.]+)/i);
+
+  if (/iPhone/i.test(ua)) {
+    device = `iPhone${iosMatch ? ` (iOS ${iosMatch[1].replace(/_/g, ".")})` : ""}`;
+  } else if (/iPad/i.test(ua)) {
+    device = `iPad${iosMatch ? ` (iPadOS ${iosMatch[1].replace(/_/g, ".")})` : ""}`;
+  } else if (andMatch) {
+    const model = andMatch[2] && !/^K$/i.test(andMatch[2].trim()) ? ` · ${andMatch[2].trim().slice(0, 28)}` : "";
+    device = `Android ${andMatch[1]}${model}`;
+  } else if (/Macintosh|Mac OS X/i.test(ua)) {
+    device = `Mac${macMatch ? ` (macOS ${macMatch[1].replace(/_/g, ".")})` : ""}`;
+  } else if (winMatch) {
+    const winVer = winMatch[1] === "10.0" ? "10/11" : winMatch[1];
+    device = `Windows ${winVer}`;
+  } else if (/Linux/i.test(ua)) {
+    device = "Linux";
+  }
+
+  let browser = "Browser";
+  if (/Instagram/i.test(ua)) browser = "Instagram In-App";
+  else if (/Telegram/i.test(ua)) browser = "Telegram In-App";
+  else if (/WhatsApp/i.test(ua)) browser = "WhatsApp In-App";
+  else if (/FBAN|FBAV/i.test(ua)) browser = "Facebook In-App";
+  else if (/YaBrowser/i.test(ua)) browser = "Yandex Browser";
+  else if (/Edg\//i.test(ua)) browser = "Edge";
+  else if (/OPR\/|Opera/i.test(ua)) browser = "Opera";
+  else if (/Firefox\//i.test(ua)) browser = "Firefox";
+  else if (/CriOS|Chrome\//i.test(ua)) browser = "Chrome";
+  else if (/Safari\//i.test(ua)) browser = "Safari";
+
+  return { label: `${device} · ${browser}`, shortDevice: device.split(" ")[0] };
+}
+
+function formatReferrerSource(ref) {
+  const s = String(ref || "").trim();
+  if (!s) return "Прямой переход";
+  if (/wa\.me|whatsapp/i.test(s)) return "WhatsApp";
+  if (/instagram\.com|l\.instagram/i.test(s)) return "Instagram";
+  if (/t\.me|telegram/i.test(s)) return "Telegram";
+  if (/google\./i.test(s)) return "Google";
+  if (/mail\.google|mail\.ru|yandex/i.test(s)) return "Email";
+  try {
+    return new URL(s).hostname.replace(/^www\./, "");
+  } catch (_) {
+    return s.slice(0, 48);
+  }
+}
+
+async function resolveGeoFromIp(rawIp) {
+  const ip = String(rawIp || "").replace(/^::ffff:/, "").trim();
+  if (!ip || ip === "127.0.0.1" || ip === "::1" || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip)) {
+    return null;
+  }
+  const cached = geoCache.get(ip);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 2000);
+  try {
+    const r = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?fields=success,city,country,connection`, {
+      signal: ctrl.signal
+    });
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (!j?.success) return null;
+    const parts = [j.city, j.country].filter(Boolean).join(", ");
+    const isp = j.connection?.isp ? ` (${String(j.connection.isp).slice(0, 32)})` : "";
+    const value = parts ? `${parts}${isp}` : null;
+    if (geoCache.size > 500) geoCache.clear();
+    geoCache.set(ip, { value, expiresAt: Date.now() + 60 * 60 * 1000 });
+    return value;
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function nowAlmatyFormatted() {
   const d = new Date(Date.now() + ALMATY_OFFSET_MS);
-  return `${d.toISOString().slice(0, 10)} ${d.toISOString().slice(11, 16)} (Алматы)`;
+  return `${d.toISOString().slice(0, 10)} ${d.toISOString().slice(11, 16)} (UTC+5)`;
+}
+
+function buildClientTelemetryLines(req, bodyMeta, langCode, geoStr) {
+  const dev = parseDeviceDetails(req);
+  const meta = bodyMeta && typeof bodyMeta === "object" ? bodyMeta : {};
+  const screen = String(meta.screen || "").replace(/[^\d×x]/g, "").slice(0, 16);
+  const tz = String(meta.tz || "").replace(/[^A-Za-z0-9/_+-]/g, "").slice(0, 40);
+  const src = formatReferrerSource(meta.ref || req.headers["referer"]);
+  return [
+    `Устройство: ${dev ? dev.label : "Web"}`,
+    screen || tz ? `Экран / Пояс: ${[screen, tz].filter(Boolean).join(" · ")}` : "",
+    geoStr ? `Локация: ${geoStr}` : "",
+    `Источник: ${src}`,
+    `Язык: ${langCode}`,
+    `Время: ${nowAlmatyFormatted()}`
+  ].filter(Boolean);
 }
 
 // ==================== SERVER ROUTER ====================
@@ -1700,26 +1791,27 @@ const server = http.createServer(async (req, res) => {
         recordFunnelEvent(evt, body?.lang || "RU", tier);
 
         if (evt === "landing_view" && !isPinnedAdminUser(user)) {
-          const device = detectDeviceLabel(req);
-          if (device) {
+          const dev = parseDeviceDetails(req);
+          if (dev) {
+            const clientIp = getClientIp(req);
             const ipHash = crypto
               .createHash("sha256")
-              .update(`${getClientIp(req)}|visit-salt`)
+              .update(`${clientIp}|visit-salt`)
               .digest("hex")
               .slice(0, 16);
             const visitLang = ["RU", "KZ", "EN"].includes(String(body?.lang || "").toUpperCase())
               ? String(body.lang).toUpperCase()
               : "RU";
-            void sendOwnerNotification({
-              title: "👀 Новый визит на Merux",
-              lines: [
-                `Устройство: ${device}`,
-                `Язык: ${visitLang}`,
-                `Время: ${nowAlmatyFormatted()}`
-              ],
-              throttleKey: `visit:${ipHash}:${device}`,
-              throttleMs: 30 * 60 * 1000
-            });
+            const throttleKey = `visit:${ipHash}:${dev.shortDevice}`;
+            void (async () => {
+              const geo = await resolveGeoFromIp(clientIp);
+              await sendOwnerNotification({
+                title: "👀 Новый визит на Merux",
+                lines: buildClientTelemetryLines(req, body?.meta, visitLang, geo),
+                throttleKey,
+                throttleMs: 30 * 60 * 1000
+              });
+            })();
           }
         }
       }
@@ -1808,17 +1900,18 @@ const server = http.createServer(async (req, res) => {
       }
       recordFunnelEvent("signup_completed", reqLang, "pending");
 
-      const signupDevice = detectDeviceLabel(req) || "Web";
-      void sendOwnerNotification({
-        title: "🆕 Новая регистрация в Merux (ожидает одобрения)",
-        lines: [
-          `Email: ${email}`,
-          `Язык: ${reqLang}`,
-          `Устройство: ${signupDevice}`,
-          `Время: ${nowAlmatyFormatted()}`,
-          `Открой Админ-панель → Запросы для одобрения Standart/Pro.`
-        ]
-      });
+      const signupIp = getClientIp(req);
+      void (async () => {
+        const geo = await resolveGeoFromIp(signupIp);
+        await sendOwnerNotification({
+          title: "🆕 Новая регистрация в Merux (ожидает одобрения)",
+          lines: [
+            `Email: ${email}`,
+            ...buildClientTelemetryLines(req, body?.meta, reqLang, geo),
+            `Открой Админ-панель → Запросы для одобрения Standart/Pro.`
+          ]
+        });
+      })();
 
       const okMsg = reqLang === "KZ"
         ? "Сұраныс жіберілді! Әкімшінің тарифті мақұлдауын күтіңіз — сайттың барлық бөлімдерін қазір қарай аласыз."
