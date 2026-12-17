@@ -2958,21 +2958,41 @@
       const btn = document.getElementById("btn-auth-submit");
       btn.disabled = true;
       try {
-        const fn = authMode === "signup"
-          ? sbClient.auth.signUp({ email, password, options: { data: { language: lang.toLowerCase() } } })
-          : sbClient.auth.signInWithPassword({ email, password });
-        const { data: resData, error } = await fn;
+        if (authMode === "signup") {
+          const sRes = await fetch("/api/auth/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password, lang })
+          });
+          const sJson = await sRes.json().catch(() => ({}));
+          if (!sRes.ok) {
+            errEl.textContent = sJson.error || "Ошибка регистрации.";
+            errEl.className = "auth-error";
+            errEl.hidden = false;
+            return;
+          }
+          // Auto sign-in so the user can browse all tabs immediately while awaiting approval
+          const { data: signInData } = await sbClient.auth.signInWithPassword({ email, password });
+          if (signInData?.session) {
+            authUser = signInData.session.user;
+            accessToken = signInData.session.access_token;
+          }
+          renderAuthBanner();
+          await loadPlanLimits();
+          errEl.textContent = sJson.message || pendingApprovalCopy().body;
+          errEl.className = "auth-error auth-info";
+          errEl.hidden = false;
+          showToast(sJson.message || pendingApprovalCopy().title);
+          setTimeout(() => closeAuthModal(), 2400);
+          return;
+        }
+
+        const { data: resData, error } = await sbClient.auth.signInWithPassword({ email, password });
         if (error) {
           errEl.textContent = error.message;
           errEl.className = "auth-error";
           errEl.hidden = false;
-        } else if (authMode === "signup" && !resData?.session) {
-          trackEvent("signup_completed");
-          errEl.textContent = COPY[lang].authCheckEmail;
-          errEl.className = "auth-error auth-info";
-          errEl.hidden = false;
         } else {
-          if (authMode === "signup") trackEvent("signup_completed");
           if (resData?.session) {
             authUser = resData.session.user;
             accessToken = resData.session.access_token;

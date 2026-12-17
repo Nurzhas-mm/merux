@@ -365,7 +365,8 @@ const RATE_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMITS = {
   chat: 30,
   upload: 10,
-  export: 20
+  export: 20,
+  signup: 5
 };
 
 function getClientIp(req) {
@@ -1688,6 +1689,95 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && urlPath === "/api/status") {
     const health = getRouterHealth();
     return sendJson(res, 200, { ok: true, ready: health.ready });
+  }
+
+  if (req.method === "POST" && urlPath === "/api/auth/signup") {
+    const rl = checkRateLimit(req, "signup", null);
+    if (!rl.allowed) {
+      return sendJson(res, 429, { error: "Too many signup attempts. Please wait a minute.", retryAfterSec: rl.retryAfterSec }, { "Retry-After": String(rl.retryAfterSec) });
+    }
+    if (!supabaseDb) {
+      return sendJson(res, 503, { error: "Authentication service unavailable." });
+    }
+    try {
+      const body = await readJsonBody(req, 16_384);
+      const email = String(body.email || "").trim().toLowerCase();
+      const password = String(body.password || "");
+      const reqLang = ["RU", "KZ", "EN"].includes(String(body.lang || "").toUpperCase())
+        ? String(body.lang).toUpperCase()
+        : "RU";
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) {
+        const badEmail = reqLang === "KZ"
+          ? "Дұрыс email мекенжайын енгізіңіз."
+          : reqLang === "EN"
+          ? "Please enter a valid email address."
+          : "Введите корректный email.";
+        return sendJson(res, 400, { error: badEmail });
+      }
+      if (password.length < 6 || password.length > 128) {
+        const badPass = reqLang === "KZ"
+          ? "Құпия сөз кемінде 6 таңбадан тұруы керек."
+          : reqLang === "EN"
+          ? "Password must be at least 6 characters long."
+          : "Пароль должен содержать минимум 6 символов.";
+        return sendJson(res, 400, { error: badPass });
+      }
+
+      const { data: created, error: cErr } = await supabaseDb.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: { language: reqLang.toLowerCase() }
+      });
+
+      if (cErr) {
+        const msg = String(cErr.message || "");
+        if (/already\s+been\s+registered|already\s+exists|duplicate/i.test(msg)) {
+          const dupMsg = reqLang === "KZ"
+            ? "Бұл email тіркелген. «Кіру» батырмасын басыңыз."
+            : reqLang === "EN"
+            ? "This email is already registered. Please sign in."
+            : "Этот email уже зарегистрирован. Нажмите «Войти».";
+          return sendJson(res, 409, { error: dupMsg, code: "email_exists" });
+        }
+        return sendJson(res, 400, { error: msg || "Could not create account." });
+      }
+
+      const newUid = created?.user?.id;
+      if (newUid) {
+        const nowIso = new Date().toISOString();
+        await supabaseDb
+          .from("workspaces")
+          .upsert(
+            {
+              user_id: newUid,
+              data: {},
+              chat_history: [],
+              lang: reqLang.toLowerCase(),
+              plan: isPinnedAdminUser({ id: newUid }) ? "pro" : "pending",
+              version: 1,
+              updated_at: nowIso
+            },
+            { onConflict: "user_id" }
+          );
+        planCache.delete(newUid);
+      }
+      recordFunnelEvent("signup_completed", reqLang, "pending");
+
+      const okMsg = reqLang === "KZ"
+        ? "Сұраныс жіберілді! Әкімшінің тарифті мақұлдауын күтіңіз — сайттың барлық бөлімдерін қазір қарай аласыз."
+        : reqLang === "EN"
+        ? "Request sent! Please wait for plan approval — you can browse all sections of the site right now."
+        : "Запрос отправлен! Ожидайте одобрения тарифа администратором — просматривать все разделы сайта можно уже сейчас.";
+
+      return sendJson(res, 200, { ok: true, pending: true, message: okMsg });
+    } catch (err) {
+      if (err instanceof HttpError) return sendJson(res, err.status, { error: err.message });
+      console.error("POST /api/auth/signup error:", err.message);
+      void sendOpsAlert({ code: "api_500_error", route: "/api/auth/signup", status: "500", reason: err?.name || "signup_error" });
+      return sendJson(res, 500, { error: "Could not complete registration. Please try again." });
+    }
   }
 
   if (req.method === "GET" && urlPath === "/api/limits") {
