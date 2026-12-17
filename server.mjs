@@ -25,7 +25,7 @@ import {
   extractStructuredTable,
   parseCisNumber
 } from "./lib/financePreprocess.mjs";
-import { sendOpsAlert } from "./lib/alerts.mjs";
+import { sendOpsAlert, sendOwnerNotification } from "./lib/alerts.mjs";
 import {
   normalizeBusinessProfile,
   enrichProfileFromUpload,
@@ -1642,6 +1642,25 @@ function serveStatic(req, res, urlPath) {
   });
 }
 
+function detectDeviceLabel(req) {
+  const ua = String(req.headers["user-agent"] || "").trim();
+  if (!ua || /bot|crawler|spider|curl|wget|node|undici|headless|lighthouse|uptime|monitor|python/i.test(ua)) {
+    return null;
+  }
+  if (/iPhone/i.test(ua)) return "iPhone";
+  if (/iPad/i.test(ua)) return "iPad";
+  if (/Android/i.test(ua)) return "Android";
+  if (/Macintosh|Mac OS X/i.test(ua)) return "Mac";
+  if (/Windows/i.test(ua)) return "Windows";
+  if (/Linux/i.test(ua)) return "Linux";
+  return "Browser";
+}
+
+function nowAlmatyFormatted() {
+  const d = new Date(Date.now() + ALMATY_OFFSET_MS);
+  return `${d.toISOString().slice(0, 10)} ${d.toISOString().slice(11, 16)} (Алматы)`;
+}
+
 // ==================== SERVER ROUTER ====================
 const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || "/").split("?")[0];
@@ -1679,6 +1698,30 @@ const server = http.createServer(async (req, res) => {
         const user = await verifySupabaseUser(req);
         const tier = user?.id ? await resolveUserPlanKey(user) : "guest";
         recordFunnelEvent(evt, body?.lang || "RU", tier);
+
+        if (evt === "landing_view" && !isPinnedAdminUser(user)) {
+          const device = detectDeviceLabel(req);
+          if (device) {
+            const ipHash = crypto
+              .createHash("sha256")
+              .update(`${getClientIp(req)}|visit-salt`)
+              .digest("hex")
+              .slice(0, 16);
+            const visitLang = ["RU", "KZ", "EN"].includes(String(body?.lang || "").toUpperCase())
+              ? String(body.lang).toUpperCase()
+              : "RU";
+            void sendOwnerNotification({
+              title: "👀 Новый визит на Merux",
+              lines: [
+                `Устройство: ${device}`,
+                `Язык: ${visitLang}`,
+                `Время: ${nowAlmatyFormatted()}`
+              ],
+              throttleKey: `visit:${ipHash}:${device}`,
+              throttleMs: 30 * 60 * 1000
+            });
+          }
+        }
       }
       return sendJson(res, 200, { ok: true });
     } catch (_) {
@@ -1764,6 +1807,18 @@ const server = http.createServer(async (req, res) => {
         planCache.delete(newUid);
       }
       recordFunnelEvent("signup_completed", reqLang, "pending");
+
+      const signupDevice = detectDeviceLabel(req) || "Web";
+      void sendOwnerNotification({
+        title: "🆕 Новая регистрация в Merux (ожидает одобрения)",
+        lines: [
+          `Email: ${email}`,
+          `Язык: ${reqLang}`,
+          `Устройство: ${signupDevice}`,
+          `Время: ${nowAlmatyFormatted()}`,
+          `Открой Админ-панель → Запросы для одобрения Standart/Pro.`
+        ]
+      });
 
       const okMsg = reqLang === "KZ"
         ? "Сұраныс жіберілді! Әкімшінің тарифті мақұлдауын күтіңіз — сайттың барлық бөлімдерін қазір қарай аласыз."
