@@ -1179,11 +1179,70 @@
     }
   }
 
+  function isPlanPending() {
+    return Boolean(authUser && accessToken && planQuota && planQuota.tier === "pending" && !isAdminOwner);
+  }
+
+  function pendingApprovalCopy() {
+    if (lang === "KZ") {
+      return {
+        badge: "Тексеруде",
+        title: "Тарифті мақұлдауды күтуде",
+        body: "Сіз сайттың барлық бөлімдерін еркін қарай аласыз. ЖИ-чат пен файлдарды талдау әкімші Standart немесе Pro тарифін белсендірген соң бірден ашылады."
+      };
+    }
+    if (lang === "EN") {
+      return {
+        badge: "Pending",
+        title: "Awaiting plan approval",
+        body: "You can freely browse all sections of the site. AI chat and file analysis will unlock as soon as the administrator approves your Standart or Pro plan."
+      };
+    }
+    return {
+      badge: "Ожидает",
+      title: "Ожидает одобрения тарифа",
+      body: "Вы можете свободно просматривать все вкладки и разделы сайта. ИИ-чат и анализ файлов откроются сразу после одобрения тарифа Standart или Pro администратором."
+    };
+  }
+
+  function syncPendingChatLock() {
+    const pending = isPlanPending();
+    const banner = document.getElementById("pending-approval-banner");
+    const chatInput = document.getElementById("chat-input");
+    const uploadBtn = document.getElementById("btn-upload-file");
+    const sendBtn = document.querySelector("#chat-form .send-btn");
+    if (banner) {
+      if (pending) {
+        const c = pendingApprovalCopy();
+        banner.innerHTML = `<strong>${esc(c.title)}</strong><span>${esc(c.body)}</span>`;
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+      }
+    }
+    if (chatInput) chatInput.disabled = pending;
+    if (uploadBtn) uploadBtn.disabled = pending;
+    if (sendBtn) sendBtn.disabled = pending;
+  }
+
   function renderPlanQuota() {
     const box = document.getElementById("plan-quota-box");
+    syncPendingChatLock();
     if (!box) return;
     if (!planQuota || !planQuota.signedIn || (!planQuota.remainingPct && !planQuota.usagePct)) {
       box.hidden = true;
+      return;
+    }
+    if (planQuota.tier === "pending" && !isAdminOwner) {
+      const c = pendingApprovalCopy();
+      box.hidden = false;
+      box.innerHTML = `
+        <div class="plan-quota-head">
+          <span>${esc(c.title)}</span>
+          <span class="plan-badge pending">${esc(c.badge)}</span>
+        </div>
+        <div class="quota-pending-note">${esc(c.body)}</div>
+      `;
       return;
     }
     const isPro = planQuota.tier === "pro";
@@ -1276,7 +1335,13 @@
   }
 
   function requireSignedInForAction() {
-    if (authUser && accessToken) return true;
+    if (authUser && accessToken) {
+      if (isPlanPending()) {
+        showToast(pendingApprovalCopy().body, true);
+        return false;
+      }
+      return true;
+    }
     const msg = lang === "KZ"
       ? "Сұраныс жіберу үшін аккаунтқа кіріңіз немесе тіркеліңіз"
       : lang === "EN"
@@ -1332,7 +1397,12 @@
     if (res.status === 403) {
       try {
         const j = await res.clone().json();
-        if (j.code === "bot_detected" && j.error) showToast(j.error, true);
+        if (j.code === "plan_pending_approval") {
+          showToast(j.error || pendingApprovalCopy().body, true);
+          loadPlanLimits();
+        } else if (j.code === "bot_detected" && j.error) {
+          showToast(j.error, true);
+        }
       } catch (_) {}
     }
     if (res.status === 429) {
@@ -3066,7 +3136,9 @@
       dash.hidden = false;
       const st = j.stats || {};
       const fn = st.funnel || {};
+      const pendingNum = Number(st.pendingUsers || 0);
       statsEl.innerHTML = `
+        <div class="admin-stat-card${pendingNum > 0 ? " admin-stat-card--pending" : ""}"><span>Запросы</span><strong>${pendingNum}</strong></div>
         <div class="admin-stat-card"><span>Аккаунты</span><strong>${Number(st.totalUsers || 0)}</strong></div>
         <div class="admin-stat-card"><span>Тариф Pro</span><strong>${Number(st.proUsers || 0)}</strong></div>
         <div class="admin-stat-card"><span>Тариф Standart</span><strong>${Number(st.standartUsers || 0)}</strong></div>
@@ -3091,19 +3163,28 @@
       `;
       const users = Array.isArray(j.users) ? j.users : [];
       listEl.innerHTML = users.map((u) => {
+        const isPending = u.tier === "pending";
         const isPro = u.tier === "pro";
-        const nextTier = isPro ? "standart" : "pro";
-        const btnTxt = isPro ? "На Standart" : "Включить Pro";
         const dateStr = u.updatedAt ? String(u.updatedAt).slice(0, 10) : "";
+        const badgeCls = isPro ? " pro" : isPending ? " pending" : "";
+        const actionsHtml = isPending
+          ? `
+              <button type="button" class="btn-plan-toggle btn-approve-standart" data-uid="${esc(u.id)}" data-next-tier="standart">Одобрить Standart</button>
+              <button type="button" class="btn-plan-toggle btn-approve-pro" data-uid="${esc(u.id)}" data-next-tier="pro">Одобрить Pro</button>
+            `
+          : `
+              <button type="button" class="btn-plan-toggle" data-uid="${esc(u.id)}" data-next-tier="${isPro ? "standart" : "pro"}">${isPro ? "На Standart" : "Включить Pro"}</button>
+              ${u.isOwner ? "" : `<button type="button" class="btn-plan-toggle btn-revoke-plan" data-uid="${esc(u.id)}" data-next-tier="pending">Отключить</button>`}
+            `;
         return `
-          <div class="admin-user-row">
+          <div class="admin-user-row${isPending ? " admin-user-row--pending" : ""}">
             <div class="admin-user-meta">
               <div class="admin-user-email">${esc(u.email)}</div>
-              <div class="admin-user-sub">${esc(u.lang || "RU")} · ${esc(dateStr)}</div>
+              <div class="admin-user-sub">${esc(u.lang || "RU")} · ${esc(dateStr)}${isPending ? " · Запрос на активацию" : ""}</div>
             </div>
             <div class="admin-user-actions">
-              <span class="plan-badge${isPro ? " pro" : ""}">${esc(u.plan)}</span>
-              <button type="button" class="btn-plan-toggle" data-uid="${esc(u.id)}" data-next-tier="${nextTier}">${esc(btnTxt)}</button>
+              <span class="plan-badge${badgeCls}">${esc(u.plan)}</span>
+              ${actionsHtml}
             </div>
           </div>
         `;
@@ -3125,7 +3206,8 @@
           if (r.ok) {
             await fetchAdminOverview(adminKey);
             await loadPlanLimits();
-            showToast(`Тариф обновлён: ${tier === "pro" ? "Pro" : "Standart"}`);
+            const lbl = tier === "pro" ? "Pro" : tier === "standart" ? "Standart" : "Ожидает одобрения";
+            showToast(`Статус обновлён: ${lbl}`);
           } else {
             b.disabled = false;
           }

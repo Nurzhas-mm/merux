@@ -499,8 +499,9 @@ function recordFunnelEvent(eventName, lang = "RU", tier = "guest") {
     .catch(() => {});
 }
 
-// Daily Standart / Pro plan quotas (account required; persisted in Supabase Postgres; percentage-only exposure)
+// Daily Pending / Standart / Pro plan quotas (account required; persisted in Supabase Postgres; percentage-only exposure)
 const PLAN_LIMITS = {
+  pending:  { label: "Pending",  tier: "pending",  chat: 0,   upload: 0 },
   standart: { label: "Standart", tier: "standart", chat: 50,  upload: 10 },
   pro:      { label: "Pro",      tier: "pro",      chat: 250, upload: 50 }
 };
@@ -525,11 +526,30 @@ function secondsUntilAlmatyMidnight() {
   return Math.max(60, Math.ceil((nextMidnightShifted - shifted.getTime()) / 1000));
 }
 
+function normalizeStoredPlan(rawPlan, isOwner = false) {
+  const norm = String(rawPlan || "").trim().toLowerCase();
+  if (norm === "pro") return "pro";
+  if (norm === "standart" || norm === "standard") return "standart";
+  if (isOwner) return "standart";
+  return "pending";
+}
+
+function pendingApprovalMessage(lang) {
+  if (lang === "KZ") {
+    return "Аккаунтыңыз тіркелді және әкімшінің тарифті (Standart немесе Pro) мақұлдауын күтуде. Сайттың барлық бөлімдерін қарай аласыз, ал ЖИ-чат тариф белсендірілген соң ашылады.";
+  }
+  if (lang === "EN") {
+    return "Your account is registered and awaiting administrator approval of your Standart or Pro plan. You can browse all sections of the site; AI chat unlocks right after plan activation.";
+  }
+  return "Ваш аккаунт зарегистрирован и ожидает одобрения тарифа (Standart или Pro) администратором. Вы можете просматривать все разделы сайта, а ИИ-чат откроется сразу после активации.";
+}
+
 async function resolveUserPlanKey(user) {
   if (!user?.id) return null;
+  const owner = isPinnedAdminUser(user);
   const cached = planCache.get(user.id);
   if (cached && cached.expiresAt > Date.now()) return cached.planKey;
-  let planKey = "standart";
+  let planKey = owner ? "standart" : "pending";
   if (supabaseDb) {
     try {
       const { data } = await supabaseDb
@@ -537,9 +557,7 @@ async function resolveUserPlanKey(user) {
         .select("plan")
         .eq("user_id", user.id)
         .maybeSingle();
-      if (String(data?.plan || "").trim().toLowerCase() === "pro") {
-        planKey = "pro";
-      }
+      planKey = normalizeStoredPlan(data?.plan, owner);
     } catch (_) {}
   }
   planCache.set(user.id, { planKey, expiresAt: Date.now() + 60_000 });
@@ -575,10 +593,22 @@ function formatQuotaSnapshot(user, planKey, day, chatCount, uploadCount) {
   if (!user?.id || !planKey) {
     return {
       signedIn: false,
+      approved: false,
       plan: null,
       tier: null,
       usagePct: null,
       remainingPct: null
+    };
+  }
+  if (planKey === "pending") {
+    return {
+      plan: "Pending",
+      tier: "pending",
+      signedIn: true,
+      approved: false,
+      date: day,
+      usagePct: { chat: 100, upload: 100 },
+      remainingPct: { chat: 0, upload: 0 }
     };
   }
   const cfg = PLAN_LIMITS[planKey] || PLAN_LIMITS.standart;
@@ -588,6 +618,7 @@ function formatQuotaSnapshot(user, planKey, day, chatCount, uploadCount) {
     plan: cfg.label,
     tier: cfg.tier,
     signedIn: true,
+    approved: true,
     date: day,
     usagePct: { chat: chatPct, upload: uploadPct },
     remainingPct: {
@@ -1709,25 +1740,37 @@ const server = http.createServer(async (req, res) => {
         const wsMap = new Map((wsRows || []).map((w) => [w.user_id, w]));
         const users = (usersPage?.users || []).map((u) => {
           const ws = wsMap.get(u.id);
-          const isPro = String(ws?.plan || "").trim().toLowerCase() === "pro";
+          const ownerRow = isPinnedAdminUser({ id: u.id });
+          const tier = normalizeStoredPlan(ws?.plan, ownerRow);
+          const planLabel = tier === "pro" ? "Pro" : tier === "standart" ? "Standart" : "Ожидает";
           return {
             id: u.id,
             email: u.email || "(no email)",
-            plan: isPro ? "Pro" : "Standart",
-            tier: isPro ? "pro" : "standart",
+            plan: planLabel,
+            tier,
+            isOwner: ownerRow,
             lang: (ws?.lang || "ru").toUpperCase(),
             createdAt: u.created_at,
             updatedAt: ws?.updated_at || u.last_sign_in_at || u.created_at
           };
-        }).sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+        }).sort((a, b) => {
+          // Put pending approval requests at the very top (newest first)
+          const aPend = a.tier === "pending" ? 0 : 1;
+          const bPend = b.tier === "pending" ? 0 : 1;
+          if (aPend !== bPend) return aPend - bPend;
+          return String(b.updatedAt || b.createdAt || "").localeCompare(String(a.updatedAt || a.createdAt || ""));
+        });
 
+        const pendingCount = users.filter((u) => u.tier === "pending").length;
         const proCount = users.filter((u) => u.tier === "pro").length;
+        const standartCount = users.filter((u) => u.tier === "standart").length;
         return sendJson(res, 200, {
           ok: true,
           stats: {
             totalUsers: users.length,
+            pendingUsers: pendingCount,
             proUsers: proCount,
-            standartUsers: users.length - proCount,
+            standartUsers: standartCount,
             totalAiCalls: getRouterHealth().totalAiCalls,
             uptimeSec: Math.round(process.uptime()),
             funnel
@@ -1745,10 +1788,10 @@ const server = http.createServer(async (req, res) => {
         const body = await readJsonBody(req, 16_384);
         const targetId = String(body.userId || "").trim();
         const targetTier = String(body.tier || "").trim().toLowerCase();
-        if (!/^[0-9a-f-]{36}$/i.test(targetId) || !["standart", "pro"].includes(targetTier)) {
+        if (!/^[0-9a-f-]{36}$/i.test(targetId) || !["pending", "standart", "pro"].includes(targetTier)) {
           return sendJson(res, 400, { error: "Invalid userId or tier." });
         }
-        const dbPlan = targetTier === "pro" ? "pro" : "free";
+        const dbPlan = targetTier;
         const nowIso = new Date().toISOString();
         const { data: existing } = await supabaseDb
           .from("workspaces")
@@ -1769,8 +1812,9 @@ const server = http.createServer(async (req, res) => {
           if (insErr) throw insErr;
         }
         planCache.delete(targetId);
+        const outLabel = targetTier === "pro" ? "Pro" : targetTier === "standart" ? "Standart" : "Ожидает";
         console.log(`[ADMIN] Owner updated plan user_id=${targetId} -> ${targetTier}`);
-        return sendJson(res, 200, { ok: true, userId: targetId, plan: targetTier === "pro" ? "Pro" : "Standart" });
+        return sendJson(res, 200, { ok: true, userId: targetId, tier: targetTier, plan: outLabel });
       } catch (err) {
         console.error("POST /api/admin/set-plan error:", err.message);
         return sendJson(res, 500, { error: "Could not update user plan." });
@@ -1887,6 +1931,7 @@ const server = http.createServer(async (req, res) => {
             data: cleanData,
             chat_history: chatHistory,
             lang,
+            plan: isPinnedAdminUser(user) ? "pro" : "pending",
             version: 1,
             updated_at: nowIso
           })
@@ -1918,6 +1963,13 @@ const server = http.createServer(async (req, res) => {
     const evalTierHeader = String(req.headers["x-merux-eval-tier"] || "").trim().toLowerCase();
     if (isPinnedAdminUser(user) && (evalTierHeader === "standart" || evalTierHeader === "pro")) {
       planKey = evalTierHeader;
+    }
+    if (supabaseAuth && user && !isPinnedAdminUser(user) && planKey === "pending") {
+      return sendJson(res, 403, {
+        error: pendingApprovalMessage("RU"),
+        code: "plan_pending_approval",
+        plan: "pending"
+      });
     }
     logUsage("POST /api/chat", user);
 
@@ -2136,6 +2188,14 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 401, { error: authRequiredMessage("RU"), code: "auth_required" });
     }
     const planKey = (await resolveUserPlanKey(user)) || "standart";
+    if (supabaseAuth && user && !isPinnedAdminUser(user) && planKey === "pending") {
+      req.resume();
+      return sendJson(res, 403, {
+        error: pendingApprovalMessage("RU"),
+        code: "plan_pending_approval",
+        plan: "pending"
+      });
+    }
     logUsage("POST /api/upload", user);
 
     const clientAbort = new AbortController();
