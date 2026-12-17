@@ -1846,7 +1846,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // ==================== STEALTH 2FA OWNER ADMIN ENDPOINTS ====================
-  if (urlPath === "/api/admin/overview" || urlPath === "/api/admin/set-plan") {
+  if (urlPath === "/api/admin/overview" || urlPath === "/api/admin/set-plan" || urlPath === "/api/admin/delete-user") {
     const lock = checkAdminBruteForce(req);
     if (lock.locked) {
       return sendJson(res, 429, { error: "Too many failed attempts. Temporarily locked." }, { "Retry-After": String(lock.retryAfterSec) });
@@ -1963,6 +1963,30 @@ const server = http.createServer(async (req, res) => {
       } catch (err) {
         console.error("POST /api/admin/set-plan error:", err.message);
         return sendJson(res, 500, { error: "Could not update user plan." });
+      }
+    }
+
+    if (req.method === "POST" && urlPath === "/api/admin/delete-user") {
+      try {
+        const body = await readJsonBody(req, 16_384);
+        const targetId = String(body.userId || "").trim();
+        if (!/^[0-9a-f-]{36}$/i.test(targetId)) {
+          return sendJson(res, 400, { error: "Invalid userId." });
+        }
+        if (isPinnedAdminUser({ id: targetId })) {
+          return sendJson(res, 400, { error: "Cannot delete owner account." });
+        }
+        // Remove workspace row first (cascade also handles this), then delete from Supabase Auth
+        await supabaseDb.from("workspaces").delete().eq("user_id", targetId);
+        const { error: delErr } = await supabaseDb.auth.admin.deleteUser(targetId);
+        if (delErr) throw delErr;
+        planCache.delete(targetId);
+        console.log(`[ADMIN] Owner deleted user_id=${targetId}`);
+        return sendJson(res, 200, { ok: true, deleted: true, userId: targetId });
+      } catch (err) {
+        console.error("POST /api/admin/delete-user error:", err.message);
+        void sendOpsAlert({ code: "api_500_error", route: "/api/admin/delete-user", status: "500", reason: err?.name || "admin_delete_error" });
+        return sendJson(res, 500, { error: "Could not delete user account." });
       }
     }
   }

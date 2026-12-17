@@ -3187,14 +3187,19 @@
         const isPro = u.tier === "pro";
         const dateStr = u.updatedAt ? String(u.updatedAt).slice(0, 10) : "";
         const badgeCls = isPro ? " pro" : isPending ? " pending" : "";
+        const deleteBtnHtml = u.isOwner
+          ? ""
+          : `<button type="button" class="btn-plan-toggle btn-revoke-plan" data-delete-uid="${esc(u.id)}" data-delete-email="${esc(u.email)}">Удалить</button>`;
         const actionsHtml = isPending
           ? `
               <button type="button" class="btn-plan-toggle btn-approve-standart" data-uid="${esc(u.id)}" data-next-tier="standart">Одобрить Standart</button>
               <button type="button" class="btn-plan-toggle btn-approve-pro" data-uid="${esc(u.id)}" data-next-tier="pro">Одобрить Pro</button>
+              ${deleteBtnHtml}
             `
           : `
               <button type="button" class="btn-plan-toggle" data-uid="${esc(u.id)}" data-next-tier="${isPro ? "standart" : "pro"}">${isPro ? "На Standart" : "Включить Pro"}</button>
-              ${u.isOwner ? "" : `<button type="button" class="btn-plan-toggle btn-revoke-plan" data-uid="${esc(u.id)}" data-next-tier="pending">Отключить</button>`}
+              ${u.isOwner ? "" : `<button type="button" class="btn-plan-toggle" data-uid="${esc(u.id)}" data-next-tier="pending">Отключить</button>`}
+              ${deleteBtnHtml}
             `;
         return `
           <div class="admin-user-row${isPending ? " admin-user-row--pending" : ""}">
@@ -3229,6 +3234,31 @@
             const lbl = tier === "pro" ? "Pro" : tier === "standart" ? "Standart" : "Ожидает одобрения";
             showToast(`Статус обновлён: ${lbl}`);
           } else {
+            b.disabled = false;
+          }
+        });
+      });
+
+      listEl.querySelectorAll("[data-delete-uid]").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const uid = b.getAttribute("data-delete-uid");
+          const email = b.getAttribute("data-delete-email") || uid;
+          if (!window.confirm(`Удалить аккаунт ${email} навсегда из базы данных?`)) return;
+          b.disabled = true;
+          const r = await apiFetch("/api/admin/delete-user", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Merux-Admin-Key": adminKey
+            },
+            body: JSON.stringify({ userId: uid })
+          });
+          if (r.ok) {
+            await fetchAdminOverview(adminKey);
+            showToast(`Аккаунт удалён: ${email}`);
+          } else {
+            const errJ = await r.json().catch(() => ({}));
+            showToast(errJ.error || "Не удалось удалить аккаунт.", true);
             b.disabled = false;
           }
         });
