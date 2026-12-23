@@ -203,7 +203,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--catalog", default="datasets/verified_open_datasets_catalog.json")
     parser.add_argument("--local-sft", default="datasets/merux_2500_multitask_sft.jsonl")
-    parser.add_argument("--local-dpo", default="datasets/merux_50_dpo_pairs.jsonl")
+    parser.add_argument("--local-dpo", default="datasets/merux_pro_2500/merux_50_dpo_pairs.jsonl")
     parser.add_argument("--collected-dpo", default="datasets/dpo_collected_failures.jsonl")
     parser.add_argument("--val-ids", default="datasets/merux_pro_2500/val_250_ids.json", help="Shared holdout val IDs to guarantee zero leakage with Few-Shot RAG")
     parser.add_argument("--output-dir", default="training/built")

@@ -87,6 +87,7 @@
         }
       },
       srcAll: "Все источники",
+      srcAllSub: "418 строк",
       src1cSub: "win-1251 · опт",
       srcKaspiSub: "QR · рассрочка",
       srcUmagSub: "розница · SKU",
@@ -224,6 +225,7 @@
         }
       },
       srcAll: "Барлық дереккөз",
+      srcAllSub: "418 жол",
       src1cSub: "win-1251 · көтерме",
       srcKaspiSub: "QR · бөліп төлеу",
       srcUmagSub: "бөлшек · SKU",
@@ -361,6 +363,7 @@
         }
       },
       srcAll: "All Sources",
+      srcAllSub: "418 rows",
       src1cSub: "win-1251 · B2B",
       srcKaspiSub: "QR · terms",
       srcUmagSub: "retail · SKU",
@@ -906,6 +909,7 @@
     const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
 
     setText("src-lbl-all", c.srcAll);
+    setText("src-sub-all", c.srcAllSub);
     setText("src-sub-1c", c.src1cSub);
     setText("src-sub-kaspi", c.srcKaspiSub);
     setText("src-sub-umag", c.srcUmagSub);

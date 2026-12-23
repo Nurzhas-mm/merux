@@ -3,7 +3,7 @@
  * Merux Programmatic Dataset Audit & Quarantine Script (Block 2)
  * Audits ALL repository datasets across 5 dimensions:
  *   1) Schema & Encoding Integrity (valid JSON, ChatML/DPO structure, empty turns, mojibake, meta leaks)
- *   2) Deterministic Math & KZ 2026 Tax Verification (golden_eval 3 + golden_eval_100 + merux_2500 + merux_100)
+ *   2) Deterministic Math & KZ 2026 Tax Verification (golden_eval 3 + golden_eval_100 + merux_2500)
  *   3) Data Leakage & Deduplication (within-file exact/near dupes + cross-split & golden-set overlaps)
  *   4) Coverage Balance (niches, languages, task types, open blend summary)
  *   5) PII & Secrets Hygiene (IIN/BIN, KZ phones, emails, Luhn-checked cards, API tokens)
@@ -25,16 +25,11 @@ const QUARANTINE_PATH = path.join(ROOT, "datasets", "merux_pro_2500", "audit_qua
 const REPORT_OUT = path.join(REPORT_DIR, "dataset_audit_report.json");
 
 const JSONL_FILES = [
-  "datasets/merux_100_cases_sft.jsonl",
-  "datasets/qwen_train_80.jsonl",
-  "datasets/qwen_val_20.jsonl",
   "datasets/merux_2500_multitask_sft.jsonl",
   "datasets/merux_pro_2500/merux_2500_multitask_sft.jsonl",
   "datasets/merux_pro_2500/train_2250.jsonl",
   "datasets/merux_pro_2500/val_250.jsonl",
-  "datasets/merux_50_dpo_pairs.jsonl",
   "datasets/merux_pro_2500/merux_50_dpo_pairs.jsonl",
-  "datasets/dpo_failures.jsonl",
   "training/blended_sft_train.jsonl",
   "training/blended_dpo_train.jsonl",
   "training/built/blended_sft_train.jsonl",
@@ -363,9 +358,7 @@ const leakage = {
   fewshot_vs_val250_ids: fewshotValLeak,
   train2250_vs_golden100: countOverlap(loadedUsers["datasets/merux_pro_2500/train_2250.jsonl"], g100Prefixes),
   train2250_vs_golden3: countOverlap(loadedUsers["datasets/merux_pro_2500/train_2250.jsonl"], g3Prefixes),
-  blended3969_vs_golden100: countOverlap(loadedUsers["training/built/blended_sft_train.jsonl"], g100Prefixes),
-  legacy_qwenTrain80_vs_golden100: countOverlap(loadedUsers["datasets/qwen_train_80.jsonl"], g100Prefixes),
-  legacy_qwenVal20_vs_golden100: countOverlap(loadedUsers["datasets/qwen_val_20.jsonl"], g100Prefixes)
+  blended3969_vs_golden100: countOverlap(loadedUsers["training/built/blended_sft_train.jsonl"], g100Prefixes)
 };
 
 // Check open blend report if present

@@ -383,11 +383,13 @@ html[data-privacy="masked"] .privacy-btn {
   top: 0;
   left: 0;
   height: 2px;
-  width: 0%;
+  width: 100%;
   background: linear-gradient(90deg, var(--emerald), var(--teal));
   z-index: 80;
   pointer-events: none;
-  transition: width 80ms linear;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
 }
 
 .nav {
