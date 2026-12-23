@@ -4,9 +4,10 @@
 create or replace function public.prevent_client_plan_escalation()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 declare
-  v_role text := coalesce(current_setting('request.jwt.claim.role', true), '');
+  v_role text := coalesce(pg_catalog.current_setting('request.jwt.claim.role', true), '');
 begin
   -- Allow privileged backend / admin SQL sessions (service_role / postgres) to manage plans freely
   if v_role = 'service_role' or current_user in ('postgres', 'supabase_admin', 'service_role') then
@@ -22,6 +23,8 @@ begin
   return new;
 end;
 $$;
+
+alter function public.touch_workspace_updated_at() set search_path = '';
 
 drop trigger if exists trg_prevent_client_plan_escalation on public.workspaces;
 create trigger trg_prevent_client_plan_escalation
