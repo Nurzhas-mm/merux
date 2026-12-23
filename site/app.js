@@ -1607,28 +1607,127 @@
     }
   };
 
-  function collectClientMeta() {
+  let cachedRichClientMeta = null;
+  let clientMetaPromise = null;
+
+  function detectGpuName() {
+    try {
+      const c = document.createElement("canvas");
+      const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+      if (!gl) return "";
+      const ext = gl.getExtension("WEBGL_debug_renderer_info");
+      const renderer = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "") : "";
+      gl.getExtension("WEBGL_lose_context")?.loseContext?.();
+      return renderer
+        .replace(/^ANGLE\s*\((?:[^,]+,\s*)?/i, "")
+        .replace(/,\s*OpenGL.*$|\)\s*$/i, "")
+        .trim()
+        .slice(0, 64);
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function collectBaseClientMeta() {
     try {
       const sw = window.screen?.width || window.innerWidth || 0;
       const sh = window.screen?.height || window.innerHeight || 0;
+      const vw = window.innerWidth || 0;
+      const vh = window.innerHeight || 0;
+      const dpr = Math.round((Number(window.devicePixelRatio) || 1) * 100) / 100;
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      const ref = String(document.referrer || "").slice(0, 140);
-      return { screen: sw && sh ? `${sw}×${sh}` : "", tz, ref };
+      const ref = String(document.referrer || "").slice(0, 180);
+      const qp = new URLSearchParams(window.location.search || "");
+      const utm = ["utm_source", "utm_medium", "utm_campaign"]
+        .map((k) => { const v = qp.get(k); return v ? `${k.replace("utm_", "")}=${v}` : ""; })
+        .filter(Boolean)
+        .join("&")
+        .slice(0, 80);
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const net = conn
+        ? [String(conn.effectiveType || "").toUpperCase(), conn.downlink ? `${conn.downlink} Мбит/с` : ""].filter(Boolean).join(" ")
+        : "";
+      const theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      return {
+        screen: sw && sh ? `${sw}×${sh}` : "",
+        viewport: vw && vh ? `${vw}×${vh}` : "",
+        dpr,
+        tz,
+        ref,
+        utm,
+        sysLang: String(navigator.language || "").slice(0, 16),
+        theme,
+        touch: Number(navigator.maxTouchPoints) || 0,
+        cores: Number(navigator.hardwareConcurrency) || 0,
+        mem: Number(navigator.deviceMemory) || 0,
+        net
+      };
     } catch (_) {
       return {};
     }
   }
 
+  function collectClientMeta() {
+    return cachedRichClientMeta || collectBaseClientMeta();
+  }
+
+  async function collectClientMetaAsync() {
+    if (cachedRichClientMeta) return cachedRichClientMeta;
+    if (clientMetaPromise) return clientMetaPromise;
+    clientMetaPromise = (async () => {
+      const base = collectBaseClientMeta();
+      base.gpu = detectGpuName();
+      try {
+        if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === "function") {
+          const he = await Promise.race([
+            navigator.userAgentData.getHighEntropyValues([
+              "model",
+              "platform",
+              "platformVersion",
+              "architecture",
+              "bitness",
+              "fullVersionList"
+            ]),
+            new Promise((resolve) => setTimeout(() => resolve(null), 350))
+          ]);
+          if (he && typeof he === "object") {
+            if (he.model) base.chModel = String(he.model).slice(0, 48);
+            if (he.platform) base.chPlatform = String(he.platform).slice(0, 24);
+            if (he.platformVersion) base.chPlatformVer = String(he.platformVersion).slice(0, 24);
+            if (he.architecture) base.chArch = String(he.architecture).slice(0, 16);
+            if (Array.isArray(he.fullVersionList)) {
+              const realBrand = he.fullVersionList.find((b) => b?.brand && !/not.?a.?brand|chromium/i.test(b.brand));
+              if (realBrand?.brand) {
+                const shortVer = String(realBrand.version || "").split(".").slice(0, 2).join(".");
+                base.chBrowser = `${realBrand.brand}${shortVer ? " " + shortVer : ""}`.slice(0, 48);
+              }
+            }
+          }
+        }
+      } catch (_) {}
+      cachedRichClientMeta = base;
+      return base;
+    })();
+    return clientMetaPromise;
+  }
+
   function trackEvent(eventName) {
     try {
-      const headers = { "Content-Type": "application/json" };
-      if (accessToken) headers["Authorization"] = `Bearer ${accessToken}`;
-      fetch("/api/event", {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ event: eventName, lang, meta: collectClientMeta() }),
-        keepalive: true
-      }).catch(() => {});
+      const send = (meta) => {
+        const headers = { "Content-Type": "application/json" };
+        if (accessToken) headers["Authorization"] = `Bearer ${accessToken}`;
+        fetch("/api/event", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ event: eventName, lang, meta }),
+          keepalive: true
+        }).catch(() => {});
+      };
+      if (cachedRichClientMeta) {
+        send(cachedRichClientMeta);
+      } else {
+        collectClientMetaAsync().then(send).catch(() => send(collectBaseClientMeta()));
+      }
     } catch (_) {}
   }
 
@@ -2661,45 +2760,48 @@
 
   function applyAiActions(actions) {
     if (!Array.isArray(actions) || !actions.length) return false;
+    const clip = (v, n = 120) => String(v ?? "").replace(/[\r\n\x00-\x1f]+/g, " ").trim().slice(0, n);
+    const fin = (v, fallback = 0) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : fallback; };
     let changed = false;
-    for (const act of actions) {
-      if (act.type === "sale" && (act.qty > 0 || act.price > 0)) {
-        const prod = data.inventory.find((p) => p.name.toLowerCase() === String(act.product || "").toLowerCase()) || data.inventory[0];
-        const qty = Number(act.qty) || 1;
-        const price = Number(act.price) || (prod ? prod.defaultPrice || prod.cost * 2 : 0);
-        const discount = Number(act.discount) || 0;
-        const method = act.method || "QR Payment";
+    for (const act of actions.slice(0, 100)) {
+      if (!act || typeof act !== "object") continue;
+      if (act.type === "sale" && (fin(act.qty) > 0 || fin(act.price) > 0)) {
+        const prod = data.inventory.find((p) => p.name.toLowerCase() === clip(act.product).toLowerCase()) || data.inventory[0];
+        const qty = fin(act.qty, 1) || 1;
+        const price = fin(act.price) || (prod ? fin(prod.defaultPrice || prod.cost * 2) : 0);
+        const discount = fin(act.discount);
+        const method = clip(act.method || "QR Payment", 50);
         const net = qty * price - discount;
-        const fee = act.fee !== undefined ? Number(act.fee) : (String(method).toLowerCase().includes("kaspi") ? Math.round(net * 0.0095) : 0);
+        const fee = act.fee !== undefined ? fin(act.fee) : (method.toLowerCase().includes("kaspi") ? Math.round(Math.max(0, net) * 0.0095) : 0);
         data.sales.push({
-          date: act.date || new Date().toISOString().slice(0, 10),
-          product: prod ? prod.name : String(act.product || "Item"),
+          date: clip(act.date || new Date().toISOString().slice(0, 10), 24),
+          product: prod ? prod.name : clip(act.product || "Item"),
           qty, price, discount, costOverride: null, fee, paid: true, method
         });
         changed = true;
       } else if (act.type === "update_last_sale" && data.sales.length) {
         const last = data.sales[data.sales.length - 1];
-        if (act.price !== undefined) last.price = Number(act.price);
-        if (act.qty !== undefined) last.qty = Number(act.qty);
-        if (act.discount !== undefined) last.discount = Number(act.discount);
-        if (act.fee !== undefined) last.fee = Number(act.fee);
-        if (act.method) last.method = act.method;
+        if (act.price !== undefined) last.price = fin(act.price);
+        if (act.qty !== undefined) last.qty = fin(act.qty, 1) || 1;
+        if (act.discount !== undefined) last.discount = fin(act.discount);
+        if (act.fee !== undefined) last.fee = fin(act.fee);
+        if (act.method) last.method = clip(act.method, 50);
         changed = true;
-      } else if (act.type === "expense" && act.amount > 0) {
-        data.expenses.push({ date: act.date || new Date().toISOString().slice(0, 10), cat: act.cat || "Other", amount: Number(act.amount), paid: true });
+      } else if (act.type === "expense" && fin(act.amount) > 0) {
+        data.expenses.push({ date: clip(act.date || new Date().toISOString().slice(0, 10), 24), cat: clip(act.cat || "Other", 100), amount: fin(act.amount), paid: true });
         changed = true;
       } else if (act.type === "update_last_expense" && data.expenses.length) {
         const last = data.expenses[data.expenses.length - 1];
-        if (act.amount !== undefined) last.amount = Number(act.amount);
-        if (act.cat) last.cat = act.cat;
+        if (act.amount !== undefined) last.amount = fin(act.amount);
+        if (act.cat) last.cat = clip(act.cat, 100);
         changed = true;
-      } else if (act.type === "return" && act.amount >= 0) {
-        const prod = data.inventory.find((p) => p.name.toLowerCase() === String(act.product || "").toLowerCase()) || data.inventory[0];
+      } else if (act.type === "return" && fin(act.amount) >= 0) {
+        const prod = data.inventory.find((p) => p.name.toLowerCase() === clip(act.product).toLowerCase()) || data.inventory[0];
         data.returns.push({
-          date: act.date || new Date().toISOString().slice(0, 10),
-          product: prod ? prod.name : String(act.product || "Item"),
-          qty: Number(act.qty) || 1,
-          amount: Number(act.amount),
+          date: clip(act.date || new Date().toISOString().slice(0, 10), 24),
+          product: prod ? prod.name : clip(act.product || "Item"),
+          qty: fin(act.qty, 1) || 1,
+          amount: fin(act.amount),
           restock: act.restock !== false
         });
         changed = true;
@@ -3319,9 +3421,9 @@
             <button type="button" class="drawer-del" data-d-del="sale" data-idx="${i}" aria-label="Delete">✕</button>
           </div>
           <div class="drawer-row-fields">
-            <label class="drawer-field">Qty <input class="drawer-input" type="number" step="any" min="0.01" value="${s.qty}" data-d-edit="sale-qty" data-idx="${i}" /></label>
-            <label class="drawer-field">Price <input class="drawer-input" type="number" step="any" min="0" value="${s.price}" data-d-edit="sale-price" data-idx="${i}" /></label>
-            <label class="drawer-field">Fee <input class="drawer-input" type="number" step="any" min="0" value="${s.fee || 0}" data-d-edit="sale-fee" data-idx="${i}" /></label>
+            <label class="drawer-field">Qty <input class="drawer-input" type="number" step="any" min="0.01" value="${Number(s.qty) || 0}" data-d-edit="sale-qty" data-idx="${i}" /></label>
+            <label class="drawer-field">Price <input class="drawer-input" type="number" step="any" min="0" value="${Number(s.price) || 0}" data-d-edit="sale-price" data-idx="${i}" /></label>
+            <label class="drawer-field">Fee <input class="drawer-input" type="number" step="any" min="0" value="${Number(s.fee) || 0}" data-d-edit="sale-fee" data-idx="${i}" /></label>
             <label class="drawer-field"><input type="checkbox" ${s.paid ? "checked" : ""} data-d-edit="sale-paid" data-idx="${i}" /> Paid</label>
           </div>
         </div>
@@ -3334,7 +3436,7 @@
             <button type="button" class="drawer-del" data-d-del="exp" data-idx="${i}" aria-label="Delete">✕</button>
           </div>
           <div class="drawer-row-fields">
-            <label class="drawer-field">Amount <input class="drawer-input" type="number" step="any" min="0" value="${e.amount}" data-d-edit="exp-amt" data-idx="${i}" /></label>
+            <label class="drawer-field">Amount <input class="drawer-input" type="number" step="any" min="0" value="${Number(e.amount) || 0}" data-d-edit="exp-amt" data-idx="${i}" /></label>
             <label class="drawer-field"><input type="checkbox" ${e.paid ? "checked" : ""} data-d-edit="exp-paid" data-idx="${i}" /> Paid</label>
           </div>
         </div>
@@ -3343,11 +3445,11 @@
       const retHtml = data.returns.map((r, i) => `
         <div class="drawer-row">
           <div class="drawer-row-top">
-            <span>${esc(r.product)} <span class="hint">· ×${r.qty}</span></span>
+            <span>${esc(r.product)} <span class="hint">· ×${Number(r.qty) || 0}</span></span>
             <button type="button" class="drawer-del" data-d-del="ret" data-idx="${i}" aria-label="Delete">✕</button>
           </div>
           <div class="drawer-row-fields">
-            <label class="drawer-field">Refund <input class="drawer-input" type="number" step="any" min="0" value="${r.amount}" data-d-edit="ret-amt" data-idx="${i}" /></label>
+            <label class="drawer-field">Refund <input class="drawer-input" type="number" step="any" min="0" value="${Number(r.amount) || 0}" data-d-edit="ret-amt" data-idx="${i}" /></label>
             <label class="drawer-field"><input type="checkbox" ${r.restock ? "checked" : ""} data-d-edit="ret-restock" data-idx="${i}" /> Restock</label>
           </div>
         </div>
@@ -3363,13 +3465,13 @@
       const catHtml = m.products.map((p, i) => `
         <div class="drawer-row">
           <div class="drawer-row-top">
-            <span>${esc(p.name)} <span class="hint">(${esc(p.sku)} · On hand: ${p.onHand})</span></span>
+            <span>${esc(p.name)} <span class="hint">(${esc(p.sku)} · On hand: ${Number(p.onHand) || 0})</span></span>
             <button type="button" class="drawer-del" data-d-del="inv" data-idx="${i}" aria-label="Delete">✕</button>
           </div>
           <div class="drawer-row-fields">
-            <label class="drawer-field">Cost <input class="drawer-input" type="number" step="any" min="0" value="${p.cost}" data-d-edit="inv-cost" data-idx="${i}" /></label>
-            <label class="drawer-field">Stock In <input class="drawer-input" type="number" step="any" min="0" value="${p.stockIn}" data-d-edit="inv-in" data-idx="${i}" /></label>
-            <label class="drawer-field">Reorder <input class="drawer-input" type="number" step="any" min="0" value="${p.reorder}" data-d-edit="inv-reord" data-idx="${i}" /></label>
+            <label class="drawer-field">Cost <input class="drawer-input" type="number" step="any" min="0" value="${Number(p.cost) || 0}" data-d-edit="inv-cost" data-idx="${i}" /></label>
+            <label class="drawer-field">Stock In <input class="drawer-input" type="number" step="any" min="0" value="${Number(p.stockIn) || 0}" data-d-edit="inv-in" data-idx="${i}" /></label>
+            <label class="drawer-field">Reorder <input class="drawer-input" type="number" step="any" min="0" value="${Number(p.reorder) || 0}" data-d-edit="inv-reord" data-idx="${i}" /></label>
           </div>
         </div>
       `).join("");
@@ -3793,10 +3895,11 @@
       btn.disabled = true;
       try {
         if (authMode === "signup") {
+          const richMeta = await collectClientMetaAsync().catch(() => collectClientMeta());
           const sRes = await fetch("/api/auth/signup", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password, lang, meta: collectClientMeta() })
+            body: JSON.stringify({ email, password, lang, meta: richMeta })
           });
           const sJson = await sRes.json().catch(() => ({}));
           if (!sRes.ok) {
