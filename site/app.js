@@ -1124,6 +1124,7 @@
       localStorage.removeItem(storageKey(lang));
       data = loadData(lang);
       cloudVersion = null;
+      cloudMigrationPrompted = false;
       renderSidebar();
       resetChatThread();
       const doneMsg =
@@ -1389,6 +1390,18 @@
   }
 
   let cloudVersion = null;
+  let hydratedUserId = null;
+  let cloudMigrationPrompted = false;
+
+  function hasWorkspaceRecords(d) {
+    if (!d || typeof d !== "object") return false;
+    return (
+      (Array.isArray(d.inventory) && d.inventory.length > 0) ||
+      (Array.isArray(d.sales) && d.sales.length > 0) ||
+      (Array.isArray(d.expenses) && d.expenses.length > 0) ||
+      (Array.isArray(d.returns) && d.returns.length > 0)
+    );
+  }
 
   function scheduleCloudSync() {
     if (!accessToken || !authUser) return;
@@ -2573,13 +2586,20 @@
 
   async function hydrateFromCloud() {
     if (!accessToken || !authUser) return;
+    const targetUserId = authUser.id;
     try {
       const res = await apiFetch("/api/workspace");
       if (!res.ok) return;
       const payload = await res.json();
       const ws = payload.workspace;
       cloudVersion = Number.isInteger(ws?.version) ? ws.version : null;
-      if (ws && ws.data && Array.isArray(ws.data.inventory) && ws.data.inventory.length > 0) {
+      const cloudHasRecords = Boolean(
+        ws &&
+        ws.data &&
+        (hasWorkspaceRecords(ws.data) || (Array.isArray(ws.chat_history) && ws.chat_history.length > 0))
+      );
+
+      if (cloudHasRecords) {
         if (ws.lang && ["RU", "KZ", "EN"].includes(ws.lang.toUpperCase())) {
           lang = ws.lang.toUpperCase();
         }
@@ -2589,19 +2609,37 @@
         renderLanding();
         renderSidebar();
         showToast(COPY[lang].cloudSynced);
+        hydratedUserId = targetUserId;
+        cloudMigrationPrompted = true;
+      } else if (ws && Number.isInteger(ws.version) && ws.version >= 1) {
+        // Cloud workspace row already exists (user already initialized or started clean) — never re-prompt
+        hydratedUserId = targetUserId;
+        cloudMigrationPrompted = true;
       } else {
-        // Cloud workspace is empty — offer to migrate current local data or start clean
-        const c = COPY[lang];
-        if (!document.getElementById("view-chat").hidden) {
-          appendMsg("ai", `
-            <span class="ai-tag">Merux · Cloud</span>
-            <div>${esc(c.migratePrompt)}</div>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
-              <button type="button" class="btn-apply-upload" style="margin-top:0;" data-cloud-migrate="yes">${esc(c.migrateYes)}</button>
-              <button type="button" class="btn-subtle" data-cloud-migrate="clean">${esc(c.migrateClean)}</button>
-            </div>
-          `);
+        // Brand-new account with no cloud workspace row yet
+        hydratedUserId = targetUserId;
+        if (hasWorkspaceRecords(data)) {
+          const c = COPY[lang];
+          const chatEl = document.getElementById("view-chat");
+          const alreadyRendered = Boolean(document.querySelector("#chat-messages [data-cloud-migrate]"));
+          if (chatEl && !chatEl.hidden) {
+            if (!cloudMigrationPrompted && !alreadyRendered) {
+              cloudMigrationPrompted = true;
+              appendMsg("ai", `
+                <span class="ai-tag">Merux · Cloud</span>
+                <div>${esc(c.migratePrompt)}</div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+                  <button type="button" class="btn-apply-upload" style="margin-top:0;" data-cloud-migrate="yes">${esc(c.migrateYes)}</button>
+                  <button type="button" class="btn-subtle" data-cloud-migrate="clean">${esc(c.migrateClean)}</button>
+                </div>
+              `);
+            }
+          } else {
+            scheduleCloudSync();
+          }
         } else {
+          // Local workspace is also empty — initialize cloud row silently
+          cloudMigrationPrompted = true;
           scheduleCloudSync();
         }
       }
@@ -2628,18 +2666,26 @@
         await loadPlanLimits();
       }
 
-      sbClient.auth.onAuthStateChange(async (_event, session) => {
+      sbClient.auth.onAuthStateChange(async (event, session) => {
         authUser = session?.user || null;
         accessToken = session?.access_token || null;
-        if (!authUser) {
+        if (!authUser || event === "SIGNED_OUT") {
+          hydratedUserId = null;
+          cloudMigrationPrompted = false;
+          cloudVersion = null;
           sessionStorage.removeItem("merux_admin_k");
           isAdminOwner = false;
           closeAdminModal();
+          renderAuthBanner();
+          await loadPlanLimits();
+          return;
         }
         renderAuthBanner();
-        if (authUser && accessToken) {
-          await hydrateFromCloud();
+        // Skip duplicate hydration on tab-restore SIGNED_IN / background token refresh for the same user
+        if (event === "TOKEN_REFRESHED" || event === "USER_UPDATED" || authUser.id === hydratedUserId) {
+          return;
         }
+        await hydrateFromCloud();
         await loadPlanLimits();
       });
     } catch (_) {}
@@ -2802,6 +2848,8 @@
       const migBtn = e.target.closest("[data-cloud-migrate]");
       if (migBtn) {
         const choice = migBtn.dataset.cloudMigrate;
+        cloudMigrationPrompted = true;
+        if (authUser?.id) hydratedUserId = authUser.id;
         if (choice === "clean") {
           data = { businessName: data.businessName, inventory: [], sales: [], returns: [], expenses: [] };
           chatHistory = [];
