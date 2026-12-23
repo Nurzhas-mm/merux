@@ -13,7 +13,7 @@
   <rect width="32" height="32" rx="8" fill="url(#mf-bg)"/>
   <!-- Top prism antenna -->
   <polygon points="16,2 19.2,4.8 16,7.2 12.8,4.8" fill="#A7F3D0"/>
-  <!-- Bento-Bot emerald terminal chassis -->
+  <!-- Merux Agent emerald terminal chassis -->
   <rect x="4" y="7" width="24" height="20.5" rx="6.5" fill="url(#mf-body)" stroke="#A7F3D0" stroke-width="1.2"/>
   <!-- Deep obsidian screen visor -->
   <rect x="7.5" y="12" width="17" height="10.5" rx="4.2" fill="#022C22"/>

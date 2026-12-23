@@ -7,28 +7,139 @@
     RU: {
       htmlLang: "ru",
       xlsx: "../profit_analytics_microbiz_tracker_v1.1_RU.xlsx",
-      navFeatures: "Возможности",
+      navStage: "Обзор",
+      navFeatures: "Аналитика",
+      navSecurity: "Безопасность",
       navAnalysis: "Аналитика",
       navCompare: "Почему Merux",
       navPricing: "Тарифы",
       navLocal: "Для Казахстана",
+      footerColProduct: "Продукт",
+      footerColCap: "Модули",
+      footerColLegal: "Документы",
       legalPrivacy: "Политика конфиденциальности",
       legalTerms: "Условия использования",
       legalDisclaimer: "Дисклеймер ИИ и налогов",
       deleteCloudData: "Удалить облачные данные",
-      navCta: "Открыть ИИ-чат",
-      heroTitle: "Узнайте, сколько бизнес зарабатывает на самом деле.",
-      heroLead: "Платёжные приложения показывают оборот, а не чистую прибыль. Напишите Merux о продажах или скиньте выписку PDF/Excel — через 30 секунд увидите реальную маржу, комиссии и товары к дозакупу.",
-      heroPrimaryCta: "Проверить прибыль бесплатно",
-      heroSecondaryCta: "Как это работает",
+      navCta: "Открыть Merux",
+      heroH1Main: "РЕАЛЬНАЯ ПРИБЫЛЬ.",
+      heroH1Italic: "А не просто оборот.",
+      bentoTitle: "Модульная архитектура финансов",
+      bentoSub: "Каждый расчёт сначала проходит через строгий серверный код. ИИ объясняет проверенные факты, а не гадает в тексте.",
+      startFreeCta: "Подключить Merux",
+      heroTitle: "РЕАЛЬНАЯ ПРИБЫЛЬ. А не просто оборот.",
+      heroTitleMain: "Считаем ",
+      heroTitleAccent: "чистую прибыль",
+      heroTitleEnd: " из выгрузок 1С, Kaspi и UMAG",
+      heroSecondaryUpload: "Загрузить CSV / XLSX",
+      heroSendCta: "Спросить ИИ",
+      heroTrustLabel: "Поддержка форматов:",
+      heroRowAuditHint: "Нажмите на любую строку, чтобы увидеть формулу проверки",
+      exploreIndex: "01 · Интерактивный разбор",
+      compareIndex: "02 · Почему Merux",
+      pricingIndex: "03 · Прозрачные тарифы",
+      seamCards: [
+        {
+          num: "01",
+          title: "P&L ≠ Cash Flow",
+          desc: "Показываем, почему на бумаге плюс, а на счёте кассовый разрыв из-за авансов и B2B-дебиторки.",
+          action: "Сравнить с чат-ботом",
+          target: "compare-cashflow"
+        },
+        {
+          num: "02",
+          title: "Очистка 1С и Kaspi",
+          desc: "Сами срезаем строки «Итого», дубли накладных и склеиваем RU/KZ названия товаров в один SKU.",
+          action: "Посмотреть ошибки",
+          target: "hero-errors"
+        },
+        {
+          num: "03",
+          title: "Учёт текстом за 30 сек",
+          desc: "Пишите продажи как в WhatsApp — Merux спишет остаток, учтёт комиссию QR и посчитает маржу.",
+          action: "Открыть пример чата",
+          target: "explore-chat"
+        }
+      ],
+      heroLead: "Загрузите CSV, XLSX, PDF или фото чека. Код очищает строки «Итого» и дубликаты, считает P&L, Cash Flow и резерв 910.00, а ИИ объясняет, где теряются деньги.",
+      heroPrimaryCta: "Разобрать файл в чате",
+      heroSecondaryCta: "Почему Merux",
+      heroViews: {
+        pnl: {
+          tabLabel: "P&L",
+          filename: "november_1c_kaspi.csv",
+          meta: "418 строк · windows-1251",
+          metrics: [
+            ["Выручка без дублей", "12 400 000 ₸", ""],
+            ["Чистая прибыль", "+3 068 556 ₸", "pos"],
+            ["Резерв 910.00 (4%)", "496 000 ₸", ""]
+          ],
+          rows: [
+            ["REV-GROSS", "Оплаченные продажи (1С + Kaspi, 412 заказов)", "+12 400 000 ₸", "", false, "Формула: sum(paid_amount) по 412 уникальным заказам. Срезано 4 дубля и 2 строки «Итого»."],
+            ["COGS", "Себестоимость проданных SKU", "−6 820 000 ₸", "", false, "Формула: qty × unit_cogs по каталогу SKU. Авансы за будущие партии сюда не входят."],
+            ["FEE-KASPI", "Комиссия Kaspi Pay и рассрочки", "−1 124 000 ₸", "neg", false, "Формула: фактические удержания из выписки Kaspi (QR ~0.95%, рассрочка 10–14%)."],
+            ["OPEX", "Аренда, ФОТ, связь, упаковка", "−888 244 ₸", "", false, "Формула: регулярные операционные расходы месяца без личных выводов владельца."],
+            ["RET-DELIV", "Невозвратная доставка по возвратам (11 шт.)", "−3 200 ₸", "neg", false, "Формула: выручка по возвратам обнулена, обратная логистика оставлена в прямом убытке."],
+            ["TAX-910", "Резерв по форме 910.00 (4%)", "−496 000 ₸", "", false, "Формула: 12 400 000 ₸ × 4% (ставка зависит от региона: 2–6%, уточняйте по ОКЭД)."],
+            ["PNL-NET", "Чистая прибыль за ноябрь", "+3 068 556 ₸", "pos", true, "Итог P&L: 12 400 000 − 6 820 000 − 1 124 000 − 888 244 − 3 200 − 496 000 = +3 068 556 ₸."]
+          ],
+          agentTag: "418 строк проверено кодом",
+          verdict: "Итоговая прибыль в плюсе, но на счёте −412 000 ₸. Откройте вкладку Cash Flow, чтобы увидеть, куда ушли деньги.",
+          tryLabel: "Открыть в чате",
+          prompt: "Разбери мой P&L за ноябрь и объясни разницу между выручкой и чистой прибылью."
+        },
+        cashflow: {
+          tabLabel: "Cash Flow",
+          filename: "november_1c_kaspi.csv",
+          meta: "418 строк · сверка со счётом",
+          metrics: [
+            ["P&L чистая прибыль", "+3 068 556 ₸", "pos"],
+            ["Свободные деньги", "−412 000 ₸", "neg"],
+            ["Отток вне P&L", "−3 480 556 ₸", "neg"]
+          ],
+          rows: [
+            ["PNL-NET", "Стартовая чистая прибыль (P&L)", "+3 068 556 ₸", "pos", false, "База моста Cash Flow: проверенная операционная прибыль за ноябрь после налога."],
+            ["INV-PREPAY", "Предоплата поставщику за новую партию", "−1 850 000 ₸", "neg", false, "Товар ещё в пути — это актив склада, не убыток P&L, но живые деньги уже списаны."],
+            ["AR-B2B", "Отсрочка оплаты по B2B-накладным", "−930 556 ₸", "neg", false, "Отгрузка признана в выручке, но оплата по счёту придёт через 14–21 день."],
+            ["OWNER-DRAW", "Личный вывод владельца (не расход бизнеса)", "−700 000 ₸", "neg", false, "Дивиденды/перевод себе не уменьшают рентабельность магазина, но снижают остаток кассы."],
+            ["CF-NET", "Фактический Cash Flow на счёте", "−412 000 ₸", "neg", true, "Мост: +3 068 556 − 1 850 000 − 930 556 − 700 000 = −412 000 ₸ кассового разрыва."]
+          ],
+          agentTag: "Кассовый разрыв выявлен",
+          verdict: "Аванс за товар, дебиторка и вывод владельца не уменьшают прибыль, но забирают живые деньги со счёта.",
+          tryLabel: "Открыть в чате",
+          prompt: "Почему при прибыли +3 068 556 ₸ у меня кассовый разрыв −412 000 ₸?"
+        },
+        errors: {
+          tabLabel: "Ошибки 1С/Kaspi",
+          filename: "november_1c_kaspi.csv",
+          meta: "Найдено 6 отклонений",
+          metrics: [
+            ["Дубли строк", "4 шт.", "warn"],
+            ["Возвратная логистика", "−3 200 ₸", "neg"],
+            ["Склеено RU/KZ SKU", "19 пар", ""]
+          ],
+          rows: [
+            ["KSP-4018", "Дубликат заказа Kaspi — исключён из выручки", "−48 500 ₸", "neg", false, "Совпадение order_id + date + amount. Повторная строка автоматически исключена из суммы."],
+            ["TOTAL-ROW", "Удалены 2 служебные строки «Итого» из 1С", "−1 240 000 ₸", "warn", false, "Автофильтр отсёк строки с «Итого», «Всего», «Барлығы» до расчёта оборота."],
+            ["RET-DELIV", "Обратная доставка по отменённому заказу", "−3 200 ₸", "neg", false, "Обычный чат-бот игнорирует логистику возврата; Merux фиксирует прямой расход."],
+            ["SKU-ALIAS", "«Мотор майы 5W-30» = «Моторное масло 5W-30»", "1 SKU", "", false, "Словарь синонимов business_profile объединил RU и KZ карточки в один остаток склада."],
+            ["COGS-SPIKE", "Кофе в зёрнах: закуп 6 200 → 7 080 ₸", "+14.2%", "warn", false, "Сравнение с прошлой закупкой: поставщик поднял цену на 880 ₸ за кг без уведомления."],
+            ["TAX-910", "Проверка резерва по упрощённой декларации (4%)", "496 000 ₸", "", true, "Сверка: налог посчитан строго от очищенной выручки 12 400 000 ₸, без дубля KSP-4018."]
+          ],
+          agentTag: "Автоочистка перед расчётом",
+          verdict: "Дубликат KSP-4018 и строки «Итого» срезаны до суммирования, иначе выручка была бы завышена на 1 288 500 ₸.",
+          tryLabel: "Открыть в чате",
+          prompt: "Какие ошибки, дубликаты и строки «Итого» Merux автоматически убирает из 1С и Kaspi?"
+        }
+      },
       uploadPiiHint: "Перед загрузкой удалите столбцы с ИИН, ФИО и телефонами ваших клиентов — для анализа нужны только товары и суммы.",
       stageTitle: "Merux · Живой пример работы",
       stageStatus: "Готов к работе",
-      exploreTitle: "Всё для ясности в цифрах — в одном окне.",
-      exploreSub: "Переключайте сценарии ниже, чтобы увидеть, как Merux работает с реальными данными магазина.",
+      exploreTitle: "Как Merux разбирает ваши данные",
+      exploreSub: "Переключайте вкладки, чтобы посмотреть формат учёта, проверки и выгрузки в Excel.",
       qTabs: ["Чат-учёт", "Диагностика прибыли", "Файлы и чеки", "Выгрузка в Excel"],
-      heroOmniboxPlaceholder: "Спросите о вашем бизнесе или загрузите файл...",
-      heroUploadLabel: "CSV / PDF / Чек",
+      heroOmniboxPlaceholder: "Спросите о вашем бизнесе или загрузите выгрузку...",
+      heroUploadLabel: "Kaspi / 1С / Excel / PDF",
       s4Title: "Загрузите банковскую выписку, Excel или фото чека.",
       s4Text: "Не хотите вводить сделки вручную? Перетащите файл в чат — Merux очистит дубликаты, распознает суммы и комиссии и покажет превью перед сохранением.",
       s4Bullets: [
@@ -42,12 +153,86 @@
         { dark: false, stat: "30 сек", title: "Удобно с телефона прямо из WhatsApp", text: "Никаких мелких ячеек Excel на экране смартфона. Запишите сделку или загрузите чек за полминуты." }
       ],
       compareSection: {
-        kicker: "Почему не обычный чат-бот",
         title: "Чем Merux отличается от ChatGPT, Claude, Gemini и DeepSeek",
-        sub: "Универсальные нейросети отлично пишут тексты, но считают прибыль «в уме», путают закуп товара с расходом и додумывают цифры, когда в таблице не хватает данных. Мы собрали Merux специально под учёт и реальную торговлю.",
-        colTopic: "Что проверяем",
+        sub: "Универсальные нейросети считают таблицы «в уме», путают закуп партии с убытком и додумывают цифры при нехватке данных. Merux построен на строгой серверной математике и правилах МСБ Казахстана.",
+        colTopic: "Контур проверки",
         colOther: "ChatGPT, Claude, Gemini, DeepSeek",
         colMerux: "Merux",
+        bentoFocal: {
+          formula: "P&L ≠ Cash Flow",
+          title: "Отделяет операционную прибыль от реального кассового разрыва",
+          text: "Когда на бумаге плюс, а в кассе пусто — Merux раскладывает авансы за товар, B2B-дебиторку, покупку оборудования и личные выводы владельца отдельно от чистой прибыли и сразу ловит убыточные SKU.",
+          modeMerux: "Расчёт Merux",
+          modeChatbot: "Обычный чат-бот",
+          pnlLabel: "P&L Чистая прибыль",
+          pnlVal: "+3 068 556 ₸",
+          pnlNote: "После COGS, комиссий, логистики и налога",
+          cfLabel: "Cash Flow (Деньги в кассе)",
+          cfVal: "−412 000 ₸",
+          cfNote: "Кассовый разрыв выявлен до конца месяца",
+          bridgeItems: [
+            ["Предоплата партии", "−1 850 000 ₸"],
+            ["Дебиторка B2B", "−930 556 ₸"],
+            ["Вывод владельца", "−700 000 ₸"]
+          ],
+          skuFlag: "Убыточный SKU · Сет №4 (Wolt 28% + доставка)",
+          skuLoss: "−1 840 ₸ / заказ",
+          chatbot: {
+            pnlLabel: "Выручка «из текста»",
+            pnlVal: "13 688 500 ₸",
+            pnlNote: "Попали строки «Итого» и дубликат KSP-4018",
+            cfLabel: "Итог по мнению бота",
+            cfVal: "+3 068 556 ₸",
+            cfNote: "Кассовый разрыв −412 000 ₸ не обнаружен",
+            bridgeItems: [
+              ["Предоплата партии", "Не учтена"],
+              ["Дебиторка B2B", "Смешана с кассой"],
+              ["Обратная доставка", "Пропущена"]
+            ],
+            skuFlag: "Ошибка двойного счёта в выручке",
+            skuLoss: "+1 288 500 ₸ завышено"
+          }
+        },
+        bentoKz: {
+          metric: "4% / 3%",
+          metricSub: "Форма 910.00 · МСБ РК",
+          title: "Готов к реальным выгрузкам и налогам Казахстана",
+          text: "Читает «грязные» выгрузки в windows-1251, срезает строки «Итого», учитывает невозвратную доставку при возвратах и склеивает русские и казахские названия одного товара.",
+          formats: ["Kaspi", "1С", "UMAG", "Paloma365", "Wolt"],
+          aliasLeft: "Мотор майы 5W-30 (4л)",
+          aliasRight: "Моторное масло 5W-30 4л",
+          aliasTag: "1 SKU · без дублей",
+          posDetails: [
+            { key: "Kaspi", left: "KSP-4018 · Kaspi Gold", right: "Дубль + комиссия 0.95%", tag: "Сверка заказов, возвратов и удержаний" },
+            { key: "1С", left: "windows-1251 · «;»", right: "Без строк «Итого»", tag: "Автопоиск шапки в первых 15 строках" },
+            { key: "UMAG", left: "Мотор майы 5W-30", right: "Моторное масло 5W-30", tag: "Склейка RU/KZ синонимов в 1 SKU" },
+            { key: "Paloma365", left: "Списание со склада", right: "Себестоимость FIFO", tag: "Перерасчёт чистой маржи по чекам" },
+            { key: "Wolt", left: "Комиссия 28% + доставка", right: "Сет №4: −1 840 ₸", tag: "Выявляет убыточные комбо и акции" }
+          ]
+        },
+        bentoBottom: [
+          {
+            metric: "< 0.5%",
+            tone: "pos",
+            title: "Детерминированная математика",
+            text: "Каждую строку, скидку и комиссию сначала просчитывает код на сервере — ИИ объясняет проверенный JSON, а без себестоимости честно останавливает расчёт.",
+            micro: ["CSV / XLSX", "→", "Код (JSON)", "→", "Разбор ИИ"]
+          },
+          {
+            metric: "COGS +14.2%",
+            tone: "warn",
+            title: "Память по вашему магазину",
+            text: "Модуль business_profile помнит ваш налоговый режим, каналы продаж и прошлые цены закупа — и сразу сигналит, если поставщик тихо поднял цену.",
+            micro: ["business_profile", "·", "6 200 ₸ → 7 080 ₸"]
+          },
+          {
+            metric: "0 уязвимостей",
+            tone: "pos",
+            title: "Изоляция данных и RLS-защита",
+            text: "Каждый кабинет изолирован на уровне строк Postgres (RLS), файлы проходят проверку сигнатур и анти-бомб фильтр, а облачные данные удаляются в 1 клик.",
+            micro: ["Supabase RLS", "·", "1-Click Wipe"]
+          }
+        ],
         trainCards: [
           {
             stat: "2 500+ сценариев",
@@ -236,7 +421,7 @@
       migrateYes: "Перенести текущие данные",
       migrateClean: "Начать с чистого листа",
       resetDemo: "Очистить данные",
-      chatHeaderTitle: "Merux Аналитик",
+      chatHeaderTitle: "Merux Agent",
       chatHeaderSub: "Пишите продажи обычным текстом или нажмите кнопку анализа слева",
       newChat: "Новый чат",
       placeholder: "Напишите вопрос, сделку или прикрепите файл...",
@@ -262,28 +447,139 @@
     KZ: {
       htmlLang: "kk",
       xlsx: "../profit_analytics_microbiz_tracker_v1.1_KZ.xlsx",
-      navFeatures: "Мүмкіндіктер",
+      navStage: "Шолу",
+      navFeatures: "Талдау",
+      navSecurity: "Қауіпсіздік",
       navAnalysis: "Талдау",
       navCompare: "Неге Merux",
       navPricing: "Тарифтер",
       navLocal: "Қазақстан үшін",
+      footerColProduct: "Өнім",
+      footerColCap: "Модульдер",
+      footerColLegal: "Құжаттар",
       legalPrivacy: "Құпиялылық саясаты",
       legalTerms: "Пайдалану шарттары",
       legalDisclaimer: "ЖИ және салық ескертуі",
       deleteCloudData: "Бұлтты деректерді жою",
-      navCta: "ИИ-чатты ашу",
-      heroTitle: "Бизнесіңіздің нақты таза пайдасын 30 секундта көріңіз.",
-      heroLead: "Төлем қосымшалары тек айналымды көрсетеді, таза пайданы емес. Merux-қа сатылымды жазыңыз немесе PDF/Excel файлын жүктеңіз — нақты маржаны, комиссияны және таусылып жатқан тауарды 30 секундта көресіз.",
-      heroPrimaryCta: "Пайданы тегін тексеру",
-      heroSecondaryCta: "Қалай жұмыс істейді",
+      navCta: "Merux ашу",
+      heroH1Main: "НАҚТЫ ПАЙДА.",
+      heroH1Italic: "Тек айналым емес.",
+      bentoTitle: "Қаржының модульдік архитектурасы",
+      bentoSub: "Әр есеп алдымен нақты серверлік кодтан өтеді. ЖИ ойдан таппайды — тексерілген фактіні түсіндіреді.",
+      startFreeCta: "Merux-ті қосу",
+      heroTitle: "НАҚТЫ ПАЙДА. Тек айналым емес.",
+      heroTitleMain: "1С, Kaspi және UMAG есептерінен ",
+      heroTitleAccent: "таза пайданы",
+      heroTitleEnd: " есептейміз",
+      heroSecondaryUpload: "CSV / XLSX жүктеу",
+      heroSendCta: "ЖИ-дан сұрау",
+      heroTrustLabel: "Қолдайтын форматтар:",
+      heroRowAuditHint: "Тексеру формуласын көру үшін кез келген жолды басыңыз",
+      exploreIndex: "01 · Интерактивті талдау",
+      compareIndex: "02 · Неге Merux",
+      pricingIndex: "03 · Түсінікті тарифтер",
+      seamCards: [
+        {
+          num: "01",
+          title: "P&L ≠ Cash Flow",
+          desc: "Қағазда пайда бар, бірақ аванс пен B2B дебиторка салдарынан шотта неге ақша жетпейтінін көрсетеміз.",
+          action: "Чат-ботпен салыстыру",
+          target: "compare-cashflow"
+        },
+        {
+          num: "02",
+          title: "1С және Kaspi тазалау",
+          desc: "«Итого» жолдарын, дубликаттарды өзіміз алып тастаймыз және RU/KZ атауларын 1 SKU-ға біріктіреміз.",
+          action: "Қателерді көру",
+          target: "hero-errors"
+        },
+        {
+          num: "03",
+          title: "30 секундта мәтінмен есеп",
+          desc: "WhatsApp-қа жазғандай сатылым енгізіңіз — Merux қалдықты, QR комиссиясын және маржаны есептейді.",
+          action: "Чат үлгісін ашу",
+          target: "explore-chat"
+        }
+      ],
+      heroLead: "CSV, XLSX, PDF немесе чек фотосын жүктеңіз. Код «Итого» жолдары мен дубликаттарды өшіреді, P&L, Cash Flow және 910.00 резервін есептейді, ал ЖИ ақшаның қайда кеткенін түсіндіреді.",
+      heroPrimaryCta: "Файлды чатта талдау",
+      heroSecondaryCta: "Неге Merux",
+      heroViews: {
+        pnl: {
+          tabLabel: "P&L",
+          filename: "november_1c_kaspi.csv",
+          meta: "418 жол · windows-1251",
+          metrics: [
+            ["Дубльсіз түсім", "12 400 000 ₸", ""],
+            ["Таза пайда", "+3 068 556 ₸", "pos"],
+            ["910.00 резерві (4%)", "496 000 ₸", ""]
+          ],
+          rows: [
+            ["REV-GROSS", "Төленген сатылымдар (1С + Kaspi, 412 тапсырыс)", "+12 400 000 ₸", "", false, "Формула: 412 бірегей тапсырыс бойынша sum(paid_amount). 4 дубликат пен 2 «Итого» өшірілді."],
+            ["COGS", "Сатылған тауарлардың өзіндік құны", "−6 820 000 ₸", "", false, "Формула: SKU каталогы бойынша qty × unit_cogs. Келесі партия авансы кірмейді."],
+            ["FEE-KASPI", "Kaspi Pay және бөліп төлеу комиссиясы", "−1 124 000 ₸", "neg", false, "Формула: Kaspi үзіндісіндегі нақты ұстап қалулар (QR ~0.95%, бөліп төлеу 10–14%)."],
+            ["OPEX", "Жалдау, жалақы, байланыс, қаптама", "−888 244 ₸", "", false, "Формула: жеке алуды есептемегенде айлық операциялық шығындар."],
+            ["RET-DELIV", "Қайтарылған тапсырыс жеткізуі (11 дана)", "−3 200 ₸", "neg", false, "Формула: қайтару түсімі нөлденді, кері логистика тікелей шығын ретінде қалды."],
+            ["TAX-910", "910.00 нысаны бойынша резерв (4%)", "−496 000 ₸", "", false, "Формула: 12 400 000 ₸ × 4% (өңірге қарай 2–6%, ЭҚЖЖ бойынша тексеріңіз)."],
+            ["PNL-NET", "Қарашадағы таза пайда", "+3 068 556 ₸", "pos", true, "P&L қорытындысы: 12 400 000 − 6 820 000 − 1 124 000 − 888 244 − 3 200 − 496 000 = +3 068 556 ₸."]
+          ],
+          agentTag: "418 жол кодпен тексерілді",
+          verdict: "Пайда плюсте, бірақ шотта −412 000 ₸. Ақшаның қайда кеткенін Cash Flow қойындысынан қараңыз.",
+          tryLabel: "Чатта ашу",
+          prompt: "Қарашадағы P&L есебімді талдап, түсім мен таза пайда айырмашылығын түсіндір."
+        },
+        cashflow: {
+          tabLabel: "Cash Flow",
+          filename: "november_1c_kaspi.csv",
+          meta: "418 жол · шотпен салыстыру",
+          metrics: [
+            ["P&L таза пайда", "+3 068 556 ₸", "pos"],
+            ["Бос ақша", "−412 000 ₸", "neg"],
+            ["P&L-ден тыс шығын", "−3 480 556 ₸", "neg"]
+          ],
+          rows: [
+            ["PNL-NET", "Бастапқы таза пайда (P&L)", "+3 068 556 ₸", "pos", false, "Cash Flow көпірінің негізі: салықтан кейінгі операциялық пайда."],
+            ["INV-PREPAY", "Жаңа партияға алдын ала төлем", "−1 850 000 ₸", "neg", false, "Тауар жолда — бұл зиян емес, қойма активі, бірақ ақша шоттан кетті."],
+            ["AR-B2B", "B2B төлемін кейінге қалдыру (дебиторка)", "−930 556 ₸", "neg", false, "Жеткізу түсімге кірді, бірақ төлем 14–21 күнде түседі."],
+            ["OWNER-DRAW", "Иесінің жеке алуы (бизнес шығыны емес)", "−700 000 ₸", "neg", false, "Жеке аударым бизнес рентабельдігін азайтпайды, бірақ кассаны азайтады."],
+            ["CF-NET", "Шоттағы нақты Cash Flow", "−412 000 ₸", "neg", true, "Көпір: +3 068 556 − 1 850 000 − 930 556 − 700 000 = −412 000 ₸ кассалық алшақтық."]
+          ],
+          agentTag: "Кассалық алшақтық табылды",
+          verdict: "Тауар авансы, дебиторка және жеке алу пайданы азайтпайды, бірақ шоттағы нақты ақшаны алады.",
+          tryLabel: "Чатта ашу",
+          prompt: "+3 068 556 ₸ пайда болғанда неге −412 000 ₸ кассалық алшақтық шықты?"
+        },
+        errors: {
+          tabLabel: "1С/Kaspi қателері",
+          filename: "november_1c_kaspi.csv",
+          meta: "6 ауытқу табылды",
+          metrics: [
+            ["Қайталанған жол", "4 дана", "warn"],
+            ["Қайтару жеткізуі", "−3 200 ₸", "neg"],
+            ["Біріктірілген SKU", "19 жұп", ""]
+          ],
+          rows: [
+            ["KSP-4018", "Kaspi дубликаты — түсімнен алынды", "−48 500 ₸", "neg", false, "order_id + date + amount сәйкестігі табылып, қайталанған жол алынды."],
+            ["TOTAL-ROW", "1С-тен 2 «Итого» жолы өшірілді", "−1 240 000 ₸", "warn", false, "Автосүзгі «Итого», «Всего», «Барлығы» жолдарын есепке дейін өшірді."],
+            ["RET-DELIV", "Бас тартылған тапсырысты кері жеткізу", "−3 200 ₸", "neg", false, "Қарапайым чат-бот бұны байқамайды; Merux тікелей шығын ретінде есептейді."],
+            ["SKU-ALIAS", "«Мотор майы 5W-30» = «Моторное масло 5W-30»", "1 SKU", "", false, "business_profile RU және KZ атауларын бір қалдыққа біріктірді."],
+            ["COGS-SPIKE", "Кофе дәні: 6 200 → 7 080 ₸", "+14.2%", "warn", false, "Бұрынғы бағамен салыстыру: жеткізуші бағаны келісіз 880 ₸-ге өсірді."],
+            ["TAX-910", "Жеңілдетілген декларация резерві (4%)", "496 000 ₸", "", true, "Тексеру: салық дубликатсыз таза 12 400 000 ₸ түсімнен есептелді."]
+          ],
+          agentTag: "Есепке дейінгі автотазалау",
+          verdict: "KSP-4018 дубликаты мен «Итого» жолдары қосарланбай өшірілді — түсім 1 288 500 ₸-ге артық саналмайды.",
+          tryLabel: "Чатта ашу",
+          prompt: "Merux 1С және Kaspi файлдарынан қандай қателер мен дубликаттарды автоматты түрде өшіреді?"
+        }
+      },
       uploadPiiHint: "Жүктемес бұрын клиенттердің ЖСН, аты-жөні мен телефон нөмірлері бар бағандарды өшіріңіз — талдауға тек тауарлар мен сомалар қажет.",
       stageTitle: "Merux · Тікелей жұмыс үлгісі",
       stageStatus: "Дайын",
-      exploreTitle: "Сандардағы айқындық — бір терезеде.",
-      exploreSub: "Merux дүкеннің нақты деректерімен қалай жұмыс істейтінін көру үшін сценарийді таңдаңыз.",
+      exploreTitle: "Merux деректерді қалай талдайды",
+      exploreSub: "Күнделікті есеп, тексеру және Excel экспорты үлгілерін қойындылардан қараңыз.",
       qTabs: ["Чат-есеп", "Пайда талдауы", "Файлдар мен чектер", "Excel-ге жүктеу"],
-      heroOmniboxPlaceholder: "Бизнесіңіз туралы сұраңыз немесе файл жүктеңіз...",
-      heroUploadLabel: "CSV / PDF / Чек",
+      heroOmniboxPlaceholder: "Бизнесіңіз туралы сұраңыз немесе кесте жүктеңіз...",
+      heroUploadLabel: "Kaspi / 1С / Excel / PDF",
       s4Title: "Банк үзіндісін, Excel немесе чек фотосын жүктеңіз.",
       s4Text: "Қолмен енгізуге уақыт жоқ па? Файлды чатқа салыңыз — Merux қайталанған жолдарды тазалап, сома мен комиссияны өзі шығарады.",
       s4Bullets: [
@@ -297,12 +593,86 @@
         { dark: false, stat: "30 сек", title: "Телефоннан WhatsApp арқылы оңай", text: "Смартфонда ұсақ Excel ұяшықтарын ашудың қажеті жоқ. Сатылымды 30 секундта тіркеңіз." }
       ],
       compareSection: {
-        kicker: "Неге қарапайым чат-бот емес",
         title: "Merux-тың ChatGPT, Claude, Gemini және DeepSeek-тен басты айырмашылығы",
-        sub: "Әмбебап ЖИ мәтінді жақсы жазғанымен, пайданы ойша есептеп шатасады, тауар сатып алуды шығынға қосады және кесте толық болмаса санды ойдан шығарады. Біз Merux-ты сауда мен қызмет саласының нақты есебіне бейімдеп құрдық.",
-        colTopic: "Не тексеріледі",
+        sub: "Әмбебап ЖИ кестені ойша есептеп шатасады, тауар сатып алуды шығынға қосады және дерек жетіспесе санды ойдан шығарады. Merux нақты серверлік математика мен Қазақстан ШОБ ережелеріне негізделген.",
+        colTopic: "Тексеру бағыты",
         colOther: "ChatGPT, Claude, Gemini, DeepSeek",
         colMerux: "Merux",
+        bentoFocal: {
+          formula: "P&L ≠ Cash Flow",
+          title: "Операциялық таза пайданы кассалық алшақтықтан дәл ажыратады",
+          text: "Қағазда пайда бар, ал кассада ақша жетпесе — Merux жаңа тауар авансын, B2B дебиторканы, жабдықты және иесінің жеке алуын бөлек есептеп, зиянды тауарды бірден көрсетеді.",
+          modeMerux: "Merux есебі",
+          modeChatbot: "Қарапайым чат-бот",
+          pnlLabel: "P&L Таза пайда",
+          pnlVal: "+3 068 556 ₸",
+          pnlNote: "Өзіндік құн, комиссия, жеткізу мен салықтан кейін",
+          cfLabel: "Cash Flow (Кассадағы ақша)",
+          cfVal: "−412 000 ₸",
+          cfNote: "Кассалық алшақтық алдын ала анықталды",
+          bridgeItems: [
+            ["Тауарға алдын ала төлем", "−1 850 000 ₸"],
+            ["B2B дебиторка", "−930 556 ₸"],
+            ["Иесінің жеке алуы", "−700 000 ₸"]
+          ],
+          skuFlag: "Шығынды SKU · Сет №4 (Wolt 28% + жеткізу)",
+          skuLoss: "−1 840 ₸ / тапсырыс",
+          chatbot: {
+            pnlLabel: "Мәтіннен саналған түсім",
+            pnlVal: "13 688 500 ₸",
+            pnlNote: "«Итого» жолдары мен KSP-4018 дубликаты кіріп кетті",
+            cfLabel: "Боттың қорытындысы",
+            cfVal: "+3 068 556 ₸",
+            cfNote: "−412 000 ₸ кассалық алшақтық байқалмады",
+            bridgeItems: [
+              ["Тауар авансы", "Ескерілмеді"],
+              ["B2B дебиторка", "Кассамен араласты"],
+              ["Кері жеткізу", "Қалып қойды"]
+            ],
+            skuFlag: "Түсімді қосарлап санау қатесі",
+            skuLoss: "+1 288 500 ₸ артық"
+          }
+        },
+        bentoKz: {
+          metric: "4% / 3%",
+          metricSub: "910.00 нысаны · ҚР ШОБ",
+          title: "Қазақстан бизнесінің нақты кестелері мен салығына дайын",
+          text: "windows-1251 кестелерін оқиды, «Барлығы/Итого» жолдарын алып тастайды, қайтарылған тапсырыс логистикасын ескереді және RU/KZ тауар атауларын біріктіреді.",
+          formats: ["Kaspi", "1С", "UMAG", "Paloma365", "Wolt"],
+          aliasLeft: "Мотор майы 5W-30 (4л)",
+          aliasRight: "Моторное масло 5W-30 4л",
+          aliasTag: "1 SKU · қосарланбайды",
+          posDetails: [
+            { key: "Kaspi", left: "KSP-4018 · Kaspi Gold", right: "Дубликат + 0.95%", tag: "Тапсырыс, қайтару және комиссия салыстыру" },
+            { key: "1С", left: "windows-1251 · «;»", right: "«Итого» жолынсыз", tag: "Алғашқы 15 жолдан шапканы автотабу" },
+            { key: "UMAG", left: "Мотор майы 5W-30", right: "Моторное масло 5W-30", tag: "RU/KZ атауларын 1 SKU-ға біріктіру" },
+            { key: "Paloma365", left: "Қоймадан есептен шығару", right: "FIFO өзіндік құны", tag: "Әр чек бойынша нақты маржа" },
+            { key: "Wolt", left: "Комиссия 28% + жеткізу", right: "Сет №4: −1 840 ₸", tag: "Зиянды комбо мен акцияны анықтау" }
+          ]
+        },
+        bentoBottom: [
+          {
+            metric: "< 0.5%",
+            tone: "pos",
+            title: "Детерминирленген математика",
+            text: "Әр жолды, жеңілдікті және комиссияны алдымен сервер коды есептейді — ЖИ дайын JSON фактісін түсіндіреді, ал дерек жетпесе сан ойлап таппайды.",
+            micro: ["CSV / XLSX", "→", "Код (JSON)", "→", "ЖИ талдауы"]
+          },
+          {
+            metric: "COGS +14.2%",
+            tone: "warn",
+            title: "Дүкен профилі мен баға тарихы",
+            text: "business_profile салық режимін, сату арналарын және бұрынғы сатып алу бағасын есте сақтап, жеткізуші бағаны көтерсе бірден ескертеді.",
+            micro: ["business_profile", "·", "6 200 ₸ → 7 080 ₸"]
+          },
+          {
+            metric: "0 осалдық",
+            tone: "pos",
+            title: "Деректерді RLS оқшаулау",
+            text: "Әр аккаунт Postgres RLS деңгейінде оқшауланған, файлдар анти-бомба сүзгісінен өтеді, ал бұлтты деректер 1 батырмамен толық өшіріледі.",
+            micro: ["Supabase RLS", "·", "1-Click Wipe"]
+          }
+        ],
         trainCards: [
           {
             stat: "2 500+ сценарий",
@@ -490,7 +860,7 @@
       migrateYes: "Деректерді көшіру",
       migrateClean: "Таза күйде бастау",
       resetDemo: "Деректерді тазарту",
-      chatHeaderTitle: "Merux Аналитик",
+      chatHeaderTitle: "Merux Agent",
       chatHeaderSub: "Сатылымды жай мәтінмен жазыңыз немесе сол жақтан талдауды таңдаңыз",
       newChat: "Жаңа чат",
       placeholder: "Сұрақ, мәміле жазыңыз немесе файл тіркеңіз...",
@@ -516,28 +886,139 @@
     EN: {
       htmlLang: "en",
       xlsx: "../profit_analytics_microbiz_tracker_v1.1_EN.xlsx",
-      navFeatures: "Capabilities",
+      navStage: "Overview",
+      navFeatures: "Analytics",
+      navSecurity: "Security",
       navAnalysis: "Analyses",
       navCompare: "Why Merux",
-      navPricing: "Plans",
+      navPricing: "Pricing",
       navLocal: "For Kazakhstan",
+      footerColProduct: "Product",
+      footerColCap: "Modules",
+      footerColLegal: "Legal",
       legalPrivacy: "Privacy Policy",
       legalTerms: "Terms of Use",
       legalDisclaimer: "AI & Tax Disclaimer",
       deleteCloudData: "Delete Cloud Data",
-      navCta: "Open AI Chat",
-      heroTitle: "See what your business actually keeps, not just revenue.",
-      heroLead: "Payment apps show gross turnover, not real profit. Message Merux or drop a CSV/PDF statement to see your exact net margin, fees, and low stock in 30 seconds.",
-      heroPrimaryCta: "Check My Profit",
-      heroSecondaryCta: "How it works",
+      navCta: "Launch Platform",
+      heroH1Main: "REAL PROFIT.",
+      heroH1Italic: "Not just cash flow.",
+      bentoTitle: "Modular Architecture",
+      bentoSub: "Every total is verified by deterministic server code first. AI explains real facts instead of guessing spreadsheets.",
+      startFreeCta: "Connect Merux",
+      heroTitle: "REAL PROFIT. Not just cash flow.",
+      heroTitleMain: "Real ",
+      heroTitleAccent: "net profit",
+      heroTitleEnd: " from 1C, Kaspi, and UMAG exports",
+      heroSecondaryUpload: "Upload CSV / XLSX",
+      heroSendCta: "Ask AI",
+      heroTrustLabel: "Supported formats:",
+      heroRowAuditHint: "Click any statement row to inspect the verification formula",
+      exploreIndex: "01 · Interactive Walkthrough",
+      compareIndex: "02 · Why Merux",
+      pricingIndex: "03 · Transparent Plans",
+      seamCards: [
+        {
+          num: "01",
+          title: "P&L ≠ Cash Flow",
+          desc: "See why paper profit looks positive while bank cash dips from prepayments and B2B receivables.",
+          action: "Compare vs chatbot",
+          target: "compare-cashflow"
+        },
+        {
+          num: "02",
+          title: "1C & Kaspi Cleanup",
+          desc: "Automatically strip Total rows, duplicates, and merge bilingual RU/KZ labels into one SKU.",
+          action: "Inspect caught errors",
+          target: "hero-errors"
+        },
+        {
+          num: "03",
+          title: "Log Sales in 30 Seconds",
+          desc: "Type orders like a chat message — Merux deducts stock, tracks QR fees, and computes margin.",
+          action: "Open chat example",
+          target: "explore-chat"
+        }
+      ],
+      heroLead: "Upload a CSV, XLSX, PDF, or receipt photo. Server code strips Total rows and duplicates, calculates P&L, Cash Flow, and Form 910.00 tax reserve, and AI explains where money leaks.",
+      heroPrimaryCta: "Analyze a file in chat",
+      heroSecondaryCta: "Why Merux",
+      heroViews: {
+        pnl: {
+          tabLabel: "P&L",
+          filename: "november_1c_kaspi.csv",
+          meta: "418 rows · windows-1251",
+          metrics: [
+            ["Clean revenue", "12 400 000 ₸", ""],
+            ["Net profit", "+3 068 556 ₸", "pos"],
+            ["910.00 reserve (4%)", "496 000 ₸", ""]
+          ],
+          rows: [
+            ["REV-GROSS", "Paid orders (1C + Kaspi, 412 orders)", "+12 400 000 ₸", "", false, "Formula: sum(paid_amount) across 412 unique orders. Stripped 4 duplicates and 2 Total rows."],
+            ["COGS", "Cost of goods sold", "−6 820 000 ₸", "", false, "Formula: qty × unit_cogs from SKU catalog. Future stock prepayments are excluded."],
+            ["FEE-KASPI", "Kaspi Pay and installment fees", "−1 124 000 ₸", "neg", false, "Formula: actual statement deductions (QR ~0.95%, installment 10–14%)."],
+            ["OPEX", "Rent, payroll, telecom, packaging", "−888 244 ₸", "", false, "Formula: monthly operating expenses excluding personal owner draws."],
+            ["RET-DELIV", "Non-refundable return shipping (11 orders)", "−3 200 ₸", "neg", false, "Formula: refunded order revenue is zeroed; return shipping stays a direct loss."],
+            ["TAX-910", "Simplified tax reserve (4%)", "−496 000 ₸", "", false, "Formula: 12 400 000 ₸ × 4% (regional rate ranges 2–6%; verify with your accountant)."],
+            ["PNL-NET", "November net profit", "+3 068 556 ₸", "pos", true, "P&L total: 12 400 000 − 6 820 000 − 1 124 000 − 888 244 − 3 200 − 496 000 = +3 068 556 ₸."]
+          ],
+          agentTag: "418 rows verified in code",
+          verdict: "Net profit is positive, while bank cash is −412 000 ₸. Switch to Cash Flow to see the exact outflows.",
+          tryLabel: "Open in chat",
+          prompt: "Break down my November P&L and explain the gap between revenue and net profit."
+        },
+        cashflow: {
+          tabLabel: "Cash Flow",
+          filename: "november_1c_kaspi.csv",
+          meta: "418 rows · bank reconciliation",
+          metrics: [
+            ["P&L net profit", "+3 068 556 ₸", "pos"],
+            ["Account cash flow", "−412 000 ₸", "neg"],
+            ["Non-P&L outflows", "−3 480 556 ₸", "neg"]
+          ],
+          rows: [
+            ["PNL-NET", "Starting net profit (P&L)", "+3 068 556 ₸", "pos", false, "Cash Flow bridge base: verified November operating profit after tax."],
+            ["INV-PREPAY", "Supplier prepayment for next batch", "−1 850 000 ₸", "neg", false, "Goods in transit are an inventory asset, not a P&L loss, yet cash already left."],
+            ["AR-B2B", "B2B invoices awaiting payment", "−930 556 ₸", "neg", false, "Revenue recognized upon shipment; bank settlement arrives in 14–21 days."],
+            ["OWNER-DRAW", "Owner draw (not a business expense)", "−700 000 ₸", "neg", false, "Personal transfers do not reduce business margin, but lower bank cash."],
+            ["CF-NET", "Actual bank cash flow", "−412 000 ₸", "neg", true, "Bridge: +3 068 556 − 1 850 000 − 930 556 − 700 000 = −412 000 ₸ cash gap."]
+          ],
+          agentTag: "Cash gap detected",
+          verdict: "Stock prepayments, receivables, and owner draws do not reduce profit, but they leave the bank account immediately.",
+          tryLabel: "Open in chat",
+          prompt: "Why is my bank cash flow −412 000 ₸ when net profit is +3 068 556 ₸?"
+        },
+        errors: {
+          tabLabel: "1C/Kaspi Errors",
+          filename: "november_1c_kaspi.csv",
+          meta: "6 issues caught",
+          metrics: [
+            ["Duplicate rows", "4 rows", "warn"],
+            ["Return shipping", "−3 200 ₸", "neg"],
+            ["Merged RU/KZ SKUs", "19 pairs", ""]
+          ],
+          rows: [
+            ["KSP-4018", "Duplicate Kaspi order — removed from revenue", "−48 500 ₸", "neg", false, "Matched order_id + date + amount. Duplicate row excluded automatically before summing."],
+            ["TOTAL-ROW", "Removed 2 summary 'Total' rows from 1C", "−1 240 000 ₸", "warn", false, "Auto-filter dropped Total/Grand Total/Subtotal rows before revenue aggregation."],
+            ["RET-DELIV", "Return shipping on cancelled order", "−3 200 ₸", "neg", false, "Generic chatbots miss return logistics; Merux records it as a direct cost."],
+            ["SKU-ALIAS", "'Мотор майы 5W-30' = 'Моторное масло 5W-30'", "1 SKU", "", false, "business_profile merged bilingual RU/KZ labels into one tracked SKU."],
+            ["COGS-SPIKE", "Coffee beans cost: 6 200 → 7 080 ₸", "+14.2%", "warn", false, "Baseline comparison caught a silent 880 ₸/kg vendor cost increase."],
+            ["TAX-910", "Simplified tax reserve check (4%)", "496 000 ₸", "", true, "Verified: tax calculated strictly on clean 12 400 000 ₸ revenue without KSP-4018."]
+          ],
+          agentTag: "Pre-calculation cleanup",
+          verdict: "Duplicate KSP-4018 and summary rows were stripped before summing, preventing 1 288 500 ₸ of double-counted revenue.",
+          tryLabel: "Open in chat",
+          prompt: "What duplicates, Total rows, and fee errors does Merux strip from 1C and Kaspi files?"
+        }
+      },
       uploadPiiHint: "Remove columns with customer IDs, full names, or phone numbers before uploading — only items and amounts are needed.",
       stageTitle: "Merux · Live Workspace Preview",
       stageStatus: "Ready",
-      exploreTitle: "Everything you need for profit clarity, in one window.",
-      exploreSub: "Switch scenarios below to see how Merux handles real shop numbers.",
+      exploreTitle: "How Merux processes your files",
+      exploreSub: "Switch tabs to inspect chat logging, checks, receipt uploads, and Excel export.",
       qTabs: ["Chat Logging", "Profit Diagnosis", "Files & Receipts", "Excel Export"],
-      heroOmniboxPlaceholder: "Ask about your business or upload a file...",
-      heroUploadLabel: "CSV / PDF / Receipt",
+      heroOmniboxPlaceholder: "Ask about your business or drop a statement...",
+      heroUploadLabel: "Kaspi / 1C / Excel / PDF",
       s4Title: "Drop a bank statement, Excel sheet, or receipt photo.",
       s4Text: "Don't want to type orders manually? Drop any file into chat—Merux removes duplicates, extracts amounts and fees, and lets you confirm before saving.",
       s4Bullets: [
@@ -551,12 +1032,86 @@
         { dark: false, stat: "30 sec", title: "Built for phones, right from WhatsApp", text: "No pinching tiny spreadsheet cells on mobile. Log a sale or drop a receipt between customers." }
       ],
       compareSection: {
-        kicker: "Beyond Generic Chatbots",
         title: "Why Merux beats ChatGPT, Claude, Gemini, and DeepSeek on business numbers",
-        sub: "General chatbots write great prose, but they guess spreadsheet math in their head, confuse cash purchases with operating losses, and invent profit when key columns are missing. Merux is built specifically for real SME bookkeeping.",
-        colTopic: "What gets checked",
+        sub: "General chatbots guess spreadsheet math in token prediction, confuse stock purchases with operating losses, and invent profit when columns are missing. Merux runs exact server math tailored to Kazakhstan SMBs.",
+        colTopic: "Audit layer",
         colOther: "ChatGPT, Claude, Gemini, DeepSeek",
         colMerux: "Merux",
+        bentoFocal: {
+          formula: "P&L ≠ Cash Flow",
+          title: "Separates operating P&L profit from real cash-flow gaps",
+          text: "When paper profit looks healthy while register cash runs dry, Merux isolates stock prepayments, B2B receivables, CapEx, and owner draws from net profit — and flags negative-margin SKUs instantly.",
+          modeMerux: "Merux engine",
+          modeChatbot: "Generic chatbot",
+          pnlLabel: "P&L Net Profit",
+          pnlVal: "+3 068 556 ₸",
+          pnlNote: "After COGS, fees, logistics & simplified tax",
+          cfLabel: "Net Cash Flow",
+          cfVal: "−412 000 ₸",
+          cfNote: "Cash gap caught before month-end",
+          bridgeItems: [
+            ["Stock Prepayment", "−1 850 000 ₸"],
+            ["B2B Receivables", "−930 556 ₸"],
+            ["Owner Draw", "−700 000 ₸"]
+          ],
+          skuFlag: "Loss-Making SKU · Combo #4 (Wolt 28% + delivery)",
+          skuLoss: "−1 840 ₸ / order",
+          chatbot: {
+            pnlLabel: "Guessed revenue",
+            pnlVal: "13 688 500 ₸",
+            pnlNote: "Includes Total rows & duplicate KSP-4018",
+            cfLabel: "Chatbot verdict",
+            cfVal: "+3 068 556 ₸",
+            cfNote: "−412 000 ₸ cash gap completely missed",
+            bridgeItems: [
+              ["Stock Prepayment", "Ignored"],
+              ["B2B Receivables", "Mixed w/ cash"],
+              ["Return shipping", "Missed"]
+            ],
+            skuFlag: "Double-counting error in turnover",
+            skuLoss: "+1 288 500 ₸ overstated"
+          }
+        },
+        bentoKz: {
+          metric: "4% / 3%",
+          metricSub: "Form 910.00 · Kazakhstan SMB",
+          title: "Native to Kazakhstan POS exports & tax regimes",
+          text: "Parses legacy windows-1251 exports, strips Total rows automatically, accounts for non-refundable return logistics, and merges bilingual RU/KZ product names into one SKU.",
+          formats: ["Kaspi", "1C", "UMAG", "Paloma365", "Wolt"],
+          aliasLeft: "Мотор майы 5W-30 (4л)",
+          aliasRight: "Моторное масло 5W-30 4л",
+          aliasTag: "1 SKU · zero double-count",
+          posDetails: [
+            { key: "Kaspi", left: "KSP-4018 · Kaspi Gold", right: "Duplicate + 0.95%", tag: "Order, return & fee reconciliation" },
+            { key: "1C", left: "windows-1251 · ';'", right: "Total rows stripped", tag: "Header auto-detected in first 15 rows" },
+            { key: "UMAG", left: "Мотор майы 5W-30", right: "Моторное масло 5W-30", tag: "Bilingual RU/KZ alias merging" },
+            { key: "Paloma365", left: "Stock deduction", right: "FIFO unit COGS", tag: "Per-receipt net margin calculation" },
+            { key: "Wolt", left: "28% fee + delivery", right: "Combo #4: −1 840 ₸", tag: "Flags loss-making promos & bundles" }
+          ]
+        },
+        bentoBottom: [
+          {
+            metric: "< 0.5%",
+            tone: "pos",
+            title: "Deterministic math engine",
+            text: "Every row, discount, and channel fee is computed by server code first — AI explains verified JSON and refuses to guess profit when COGS is missing.",
+            micro: ["CSV / XLSX", "→", "Code (JSON)", "→", "AI Verdict"]
+          },
+          {
+            metric: "COGS +14.2%",
+            tone: "warn",
+            title: "Adaptive business memory",
+            text: "Your business_profile remembers tax rates, POS sources, and baseline supplier costs — alerting you the moment a vendor quietly raises prices.",
+            micro: ["business_profile", "·", "6 200 ₸ → 7 080 ₸"]
+          },
+          {
+            metric: "0 vulnerabilities",
+            tone: "pos",
+            title: "Row-level data isolation",
+            text: "Every workspace is isolated via Supabase Postgres RLS, uploads pass magic-bytes & bomb guards, and cloud data can be wiped in one click.",
+            micro: ["Supabase RLS", "·", "1-Click Wipe"]
+          }
+        ],
         trainCards: [
           {
             stat: "2,500+ cases",
@@ -744,7 +1299,7 @@
       migrateYes: "Migrate local data",
       migrateClean: "Start clean",
       resetDemo: "Clear Data",
-      chatHeaderTitle: "Merux Analyst",
+      chatHeaderTitle: "Merux Agent",
       chatHeaderSub: "Log sales in plain text or pick a 1-click analysis on the left",
       newChat: "New Chat",
       placeholder: "Ask a question, log a deal, or attach a file...",
@@ -808,20 +1363,22 @@
   const PRICING_COPY = {
     RU: {
       kicker: "Тарифы Merux",
-      title: "Понятные лимиты для старта и масштабирования",
-      sub: "Создайте аккаунт Standart для ежедневного контроля прибыли или подключите Pro для максимальных объёмов и глубокой аналитики.",
+      title: "Понятные лимиты на день",
+      sub: "Standart подходит для ежедневного учёта. Pro даёт в 5 раз больше сообщений и файлов для регулярных сверок.",
       trust: [
         "RLS-изоляция данных в Supabase",
         "Данные клиентов не обучают внешние модели",
         "Удаление облачного кабинета в 1 клик"
       ],
-      cards: [
+        cards: [
         {
           id: "standart",
           name: "Standart",
-          tag: "Базовый аккаунт",
-          sub: "Для ежедневного учёта и контроля маржи малого бизнеса.",
-          featured: true,
+          quotaMetric: "50 / 10",
+          quotaUnit: "сообщений и файлов в сутки",
+          tag: "Базовый тариф",
+          sub: "Для ежедневного учёта и контроля реальной маржи малого бизнеса.",
+          featured: false,
           features: [
             "50 сообщений и 10 файлов в сутки",
             "Облачный кабинет с RLS-изоляцией и историей",
@@ -834,8 +1391,10 @@
         {
           id: "pro",
           name: "Pro",
-          tag: "В 5× больше лимитов",
-          sub: "Для активных продавцов и компаний с регулярными выгрузками.",
+          quotaMetric: "5×",
+          quotaUnit: "повышенные лимиты на сообщения и файлы",
+          tag: "Pro-аналитика",
+          sub: "Для активных продавцов и компаний с регулярными выгрузками и сверками.",
           pro: true,
           features: [
             "В 5 раз больше использования (250 сообщений и 50 файлов в сутки)",
@@ -861,9 +1420,11 @@
         {
           id: "standart",
           name: "Standart",
-          tag: "Негізгі аккаунт",
+          quotaMetric: "50 / 10",
+          quotaUnit: "хабарлама мен файл / тәулік",
+          tag: "Негізгі тариф",
           sub: "Күнделікті есеп пен маржаны бақылауға арналған.",
-          featured: true,
+          featured: false,
           features: [
             "Күніне 50 хабарлама және 10 файл",
             "RLS қорғалған бұлтты кабинет және тарих",
@@ -876,7 +1437,9 @@
         {
           id: "pro",
           name: "Pro",
-          tag: "5× көп мүмкіндік",
+          quotaMetric: "5×",
+          quotaUnit: "хабарлама мен файлға жоғарылатылған лимиттер",
+          tag: "Pro-талдау",
           sub: "Тұрақты үлкен есептер мен терең талдауға арналған.",
           pro: true,
           features: [
@@ -892,8 +1455,8 @@
     },
     EN: {
       kicker: "Merux Plans",
-      title: "Clear daily limits built for small business owners",
-      sub: "Create a Standart account for everyday profit tracking or step up to Pro for high-volume financial analytics.",
+      title: "Clear daily capacity built for small business owners",
+      sub: "Create a Standard account for everyday profit tracking or step up to Pro for 5× daily volume and deep cash-flow diagnostics.",
       trust: [
         "Supabase RLS row-level isolation",
         "Customer data never trains external models",
@@ -902,23 +1465,27 @@
       cards: [
         {
           id: "standart",
-          name: "Standart",
-          tag: "Account plan",
+          name: "Standard",
+          quotaMetric: "50 / 10",
+          quotaUnit: "messages & files per day",
+          tag: "Core plan",
           sub: "Built for everyday margin tracking and clean bookkeeping.",
-          featured: true,
+          featured: false,
           features: [
             "50 chat messages & 10 file uploads per day",
             "Cloud workspace with Supabase RLS & chat history",
             "Adaptive shop memory (SKU aliases, POS, COGS baseline)",
             "Clean formula-safe Excel (.xlsx) exports"
           ],
-          cta: "Create Standart Account",
+          cta: "Create Standard Account",
           action: "standart"
         },
         {
           id: "pro",
           name: "Pro",
-          tag: "5× higher limits",
+          quotaMetric: "5×",
+          quotaUnit: "higher daily limits for messages & files",
+          tag: "Pro Analytics",
           sub: "For busy merchants running frequent statements and scenarios.",
           pro: true,
           features: [
@@ -1023,7 +1590,7 @@
         html: `
           <div class="legal-note-banner">Pilot edition. By using Merux you agree to fair usage limits and security policies.</div>
           <h3>1. Access &amp; Daily Quotas</h3>
-          <p>An account is required to send AI queries and upload files. Standart accounts include 50 chat messages and 10 file uploads per day with cloud sync; Pro (5× higher limits: 250 messages and 50 files per day) is enabled upon request.</p>
+          <p>An account is required to send AI queries and upload files. Standard accounts include 50 chat messages and 10 file uploads per day with cloud sync; Pro (5× higher limits: 250 messages and 50 files per day) is enabled upon request.</p>
           <h3>2. Acceptable Use</h3>
           <p>Automated scraping, quota evasion, and malicious archive/file uploads are prohibited and enforced via rate limiting and strict file validation.</p>
         `
@@ -1098,7 +1665,34 @@
     }
   }
 
+  let lastModalTrigger = null;
+
+  function trapModalTabKey(e, container) {
+    if (e.key !== "Tab" || !container || container.hidden) return;
+    const focusables = Array.from(
+      container.querySelectorAll('button:not([disabled]):not([hidden]), [href], input:not([disabled]):not([hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function restoreModalFocus() {
+    if (lastModalTrigger && typeof lastModalTrigger.focus === "function" && document.contains(lastModalTrigger)) {
+      lastModalTrigger.focus();
+    }
+    lastModalTrigger = null;
+  }
+
   function openLegalModal(docKey) {
+    lastModalTrigger = document.activeElement;
     const docs = LEGAL_DOCS[lang] || LEGAL_DOCS.RU;
     const doc = docs[docKey] || docs.privacy;
     const titleEl = document.getElementById("legal-modal-title");
@@ -1110,6 +1704,7 @@
     bodyEl.innerHTML = doc.html;
     backdrop.hidden = false;
     modal.hidden = false;
+    document.getElementById("btn-close-legal")?.focus();
   }
 
   function closeLegalModal() {
@@ -1117,32 +1712,40 @@
     const backdrop = document.getElementById("legal-backdrop");
     if (modal) modal.hidden = true;
     if (backdrop) backdrop.hidden = true;
+    restoreModalFocus();
   }
 
   function renderPricing() {
     const el = document.getElementById("pricing-content");
     if (!el) return;
     const p = PRICING_COPY[lang] || PRICING_COPY.RU;
+    const midCta = COPY[lang]?.startFreeCta || "Connect Merux";
     el.innerHTML = `
-      <div class="pricing-head">
-        <span class="compare-kicker">${esc(p.kicker)}</span>
+      <div class="section-head-centered">
         <h2 id="pricing-title">${esc(p.title)}</h2>
         <p>${esc(p.sub)}</p>
       </div>
       <div class="pricing-grid">
         ${p.cards.map((card) => `
-          <article class="pricing-card${card.featured ? " featured" : ""}${card.pro ? " pro-card" : ""}">
+          <article class="pricing-card${card.pro ? " pro-card" : ""}">
             <div class="pricing-card-head">
               <h3>${esc(card.name)}</h3>
               <span class="pricing-tag">${esc(card.tag)}</span>
+            </div>
+            <div class="pricing-metric-block">
+              <div class="pricing-metric-val">${esc(card.quotaMetric || "")}</div>
+              <div class="pricing-metric-unit">${esc(card.quotaUnit || "")}</div>
             </div>
             <p class="pricing-sub">${esc(card.sub)}</p>
             <ul class="pricing-list">
               ${card.features.map((f) => `<li>${esc(f)}</li>`).join("")}
             </ul>
-            <button type="button" class="btn ${card.pro ? "btn-light" : card.featured ? "btn-primary" : "btn-outline"} pricing-cta" data-pricing-cta="${esc(card.action)}">${esc(card.cta)}</button>
+            <button type="button" class="btn ${card.pro ? "btn-emerald-pill btn-tactile" : "btn-glass"} pricing-cta" data-pricing-cta="${esc(card.action)}">${esc(card.cta)}</button>
           </article>
         `).join("")}
+      </div>
+      <div class="pricing-mid-cta">
+        <button type="button" class="btn btn-lg btn-emerald-pill btn-tactile" data-open-chat>${esc(midCta)}</button>
       </div>
       <div class="pricing-trust-strip">
         ${p.trust.map((item) => `<span>✓ ${esc(item)}</span>`).join("")}
@@ -1207,7 +1810,7 @@
       return {
         badge: "Pending",
         title: "Awaiting plan approval",
-        body: "You can freely browse all sections of the site. AI chat and file analysis will unlock as soon as the administrator approves your Standart or Pro plan."
+        body: "You can freely browse all sections of the site. AI chat and file analysis will unlock as soon as the administrator approves your Standard or Pro plan."
       };
     }
     return {
@@ -1258,7 +1861,7 @@
       return;
     }
     const isPro = planQuota.tier === "pro";
-    const planLabel = isPro ? "Pro" : "Standart";
+    const planLabel = isPro ? "Pro" : (lang === "EN" ? "Standard" : "Standart");
     const titleTxt = lang === "KZ" ? "Тариф · Usage" : lang === "EN" ? "Plan · Usage" : "Тариф · Usage";
     const chatLbl = lang === "KZ" ? "Хабарламалар" : lang === "EN" ? "Messages" : "Сообщения";
     const uploadLbl = lang === "KZ" ? "Файлдар" : lang === "EN" ? "Files" : "Файлы";
@@ -1314,13 +1917,13 @@
       return "Қонақ режимінің барлық лимиттері таусылды. Жалғастыру үшін кіріңіз немесе Standart аккаунтын тіркеңіз.";
     }
     if (lang === "EN") {
-      if (kind === "upload") return "Guest file upload limit reached. Sign in or create a Standart account to continue.";
-      if (kind === "chat") return "Guest message limit reached. Sign in or create a Standart account to continue.";
-      return "All guest limits have been used. Sign in or create a Standart account to continue.";
+      if (kind === "upload") return "Guest file upload limit reached. Sign in or create a Standard account to continue.";
+      if (kind === "chat") return "Guest message limit reached. Sign in or create a Standard account to continue.";
+      return "All guest limits have been used. Sign in or create a Standard account to continue.";
     }
     if (kind === "upload") return "Лимит загрузки файлов без входа исчерпан. Войдите или зарегистрируйте аккаунт Standart, чтобы продолжить.";
     if (kind === "chat") return "Лимит сообщений без входа исчерпан. Войдите или зарегистрируйте аккаунт Standart, чтобы продолжить.";
-    return "Все бесплатные гостевые лимиты исчерпаны. Войдите или создайте аккаунт Standart, чтобы продолжить работу.";
+    return "Доступ без входа ограничен. Войдите или создайте аккаунт, чтобы продолжить работу.";
   }
 
   function promptGuestAuthForLimit(kind, customMsg = "") {
@@ -1469,7 +2072,8 @@
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
   }
 
   function fmtKzt(v) {
@@ -1569,7 +2173,236 @@
     };
   }
 
-  // ==================== LANDING RENDER ====================
+  // ==================== HERO LEDGER WORKBENCH ====================
+  const HERO_SOURCE_ORDER = ["pnl", "cashflow", "errors"];
+  let activeHeroSource = "pnl";
+  let activeLedgerIdx = -1;
+  let activeBentoMode = "merux";
+  let activeKzPosIdx = 0;
+  let heroSwitchTimer = null;
+  let heroMascotTimer = null;
+
+  function renderHeroPreview(viewKey, animate = false) {
+    const c = COPY[lang];
+    const views = c.heroViews;
+    if (!views) return;
+    clearTimeout(heroSwitchTimer);
+    const key = views[viewKey] ? viewKey : "pnl";
+    if (key !== activeHeroSource) activeLedgerIdx = -1;
+    activeHeroSource = key;
+    const v = views[key];
+
+    HERO_SOURCE_ORDER.forEach((k) => {
+      const btn = document.getElementById(`hero-tab-${k}`);
+      if (!btn) return;
+      const selected = k === key;
+      btn.setAttribute("aria-selected", String(selected));
+      btn.tabIndex = selected ? 0 : -1;
+      if (views[k]?.tabLabel) btn.textContent = views[k].tabLabel;
+    });
+
+    const panel = document.getElementById("hero-wb-panel");
+    if (panel) panel.setAttribute("aria-labelledby", `hero-tab-${key}`);
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    const setTone = (el, tone) => {
+      if (!el) return;
+      el.classList.remove("num-pos", "num-neg", "num-warn");
+      if (tone === "pos") el.classList.add("num-pos");
+      else if (tone === "neg") el.classList.add("num-neg");
+      else if (tone === "warn") el.classList.add("num-warn");
+    };
+
+    const applyValues = () => {
+      setText("hero-prev-filename", v.filename);
+      setText("hero-prev-meta", v.meta);
+      setText("hero-prev-tag", v.agentTag);
+      setText("hero-prev-verdict", v.verdict);
+      setText("hero-prev-try-label", v.tryLabel);
+
+      (v.metrics || []).forEach(([lbl, val, tone], idx) => {
+        const n = idx + 1;
+        setText(`hero-prev-m${n}-lbl`, lbl);
+        const valEl = document.getElementById(`hero-prev-m${n}-val`);
+        if (valEl) {
+          valEl.textContent = val;
+          setTone(valEl, tone);
+        }
+      });
+
+      const rowsEl = document.getElementById("hero-prev-rows");
+      if (rowsEl && Array.isArray(v.rows)) {
+        rowsEl.innerHTML = v.rows.map(([code, note, amt, tone, isTotal], idx) => `
+          <button type="button" class="hero-ledger-row${isTotal ? " is-total" : ""}${idx === activeLedgerIdx ? " is-selected" : ""}" data-ledger-idx="${idx}" aria-pressed="${idx === activeLedgerIdx ? "true" : "false"}">
+            <span class="hero-ledger-code">${esc(code)}</span>
+            <span class="hero-ledger-note">${esc(note)}</span>
+            <span class="hero-ledger-amt${tone === "pos" ? " num-pos" : tone === "neg" ? " num-neg" : tone === "warn" ? " num-warn" : ""}">${esc(amt)}</span>
+          </button>
+        `).join("");
+      }
+    };
+
+    if (animate && panel) {
+      clearTimeout(heroSwitchTimer);
+      panel.classList.add("is-switching");
+      heroSwitchTimer = setTimeout(() => {
+        applyValues();
+        panel.classList.remove("is-switching");
+      }, 80);
+
+      const heroMascot = document.querySelector(".meru-mascot-hero");
+      if (heroMascot) {
+        clearTimeout(heroMascotTimer);
+        heroMascot.setAttribute("data-state", "positive");
+        heroMascotTimer = setTimeout(() => {
+          heroMascot.setAttribute("data-state", "idle");
+        }, 650);
+      }
+    } else {
+      applyValues();
+    }
+  }
+
+  function selectHeroLedgerRow(idx) {
+    const v = COPY[lang]?.heroViews?.[activeHeroSource];
+    if (!v || !Array.isArray(v.rows) || !v.rows[idx]) return;
+    activeLedgerIdx = idx;
+    const [code, note, amt, tone, , formula] = v.rows[idx];
+    document.querySelectorAll("#hero-prev-rows .hero-ledger-row").forEach((btn, i) => {
+      const sel = i === idx;
+      btn.classList.toggle("is-selected", sel);
+      btn.setAttribute("aria-pressed", String(sel));
+    });
+    const tagEl = document.getElementById("hero-prev-tag");
+    const verdictEl = document.getElementById("hero-prev-verdict");
+    if (tagEl) tagEl.textContent = `${code} · ${amt}`;
+    if (verdictEl) verdictEl.textContent = formula || note;
+
+    const heroMascot = document.querySelector(".meru-mascot-hero");
+    if (heroMascot) {
+      clearTimeout(heroMascotTimer);
+      heroMascot.setAttribute("data-state", tone === "neg" || tone === "warn" ? "alert" : "positive");
+      heroMascotTimer = setTimeout(() => heroMascot.setAttribute("data-state", "idle"), 850);
+    }
+  }
+
+  function updateBentoFocalMode() {
+    const bf = COPY[lang]?.compareSection?.bentoFocal;
+    const box = document.getElementById("bento-focal-ledger");
+    if (!bf || !box) return;
+    const isBot = activeBentoMode === "chatbot" && bf.chatbot;
+    const d = isBot ? bf.chatbot : bf;
+
+    document.querySelectorAll("[data-bento-mode]").forEach((btn) => {
+      const active = btn.dataset.bentoMode === activeBentoMode;
+      btn.setAttribute("aria-pressed", String(active));
+      btn.classList.toggle("is-active", active);
+    });
+
+    box.innerHTML = `
+      <div class="bento-kpi-pair">
+        <div class="bento-kpi-box ${isBot ? "bento-kpi-box--warn" : "bento-kpi-box--pos"}">
+          <span class="bento-kpi-lbl">${esc(d.pnlLabel)}</span>
+          <strong class="bento-kpi-val ${isBot ? "num-warn" : "num-pos"}" data-sensitive-amount>${esc(d.pnlVal)}</strong>
+          <span class="bento-kpi-sub">${esc(d.pnlNote)}</span>
+        </div>
+        <div class="bento-kpi-box ${isBot ? "bento-kpi-box--warn" : "bento-kpi-box--neg"}">
+          <span class="bento-kpi-lbl">${esc(d.cfLabel)}</span>
+          <strong class="bento-kpi-val ${isBot ? "num-warn" : "num-neg"}" data-sensitive-amount>${esc(d.cfVal)}</strong>
+          <span class="bento-kpi-sub">${esc(d.cfNote)}</span>
+        </div>
+      </div>
+      <div class="bento-bridge-strip">
+        ${d.bridgeItems.map(([lbl, val]) => `<div class="bento-bridge-item"><span>${esc(lbl)}</span><strong class="num-mono" data-sensitive-amount>${esc(val)}</strong></div>`).join("")}
+      </div>
+      <div class="bento-sku-alert">
+        <span class="bento-sku-name">${esc(d.skuFlag)}</span>
+        <strong class="bento-sku-val num-neg" data-sensitive-amount>${esc(d.skuLoss)}</strong>
+      </div>
+    `;
+  }
+
+  function updateBentoKzPos() {
+    const bk = COPY[lang]?.compareSection?.bentoKz;
+    const aliasEl = document.getElementById("bento-kz-alias");
+    if (!bk || !aliasEl) return;
+    const list = bk.posDetails || [];
+    if (activeKzPosIdx >= list.length) activeKzPosIdx = 0;
+    const item = list[activeKzPosIdx] || { left: bk.aliasLeft, right: bk.aliasRight, tag: bk.aliasTag };
+
+    document.querySelectorAll("[data-kz-pos]").forEach((btn, idx) => {
+      btn.setAttribute("aria-pressed", String(idx === activeKzPosIdx));
+    });
+
+    aliasEl.innerHTML = `
+      <div class="bento-alias-pair">
+        <code>${esc(item.left)}</code>
+        <span class="bento-alias-arrow" aria-hidden="true">⇄</span>
+        <code>${esc(item.right)}</code>
+      </div>
+      <span class="bento-alias-tag">${esc(item.tag)}</span>
+    `;
+  }
+
+  function renderCompare() {
+    const el = document.getElementById("compare-content");
+    const cmp = COPY[lang]?.compareSection;
+    if (!el || !cmp) return;
+    const bf = cmp.bentoFocal;
+    const crossSvg = `<svg class="cmp-icon cmp-icon--other" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+    const checkSvg = `<svg class="cmp-icon cmp-icon--merux" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+    el.innerHTML = `
+      <div class="section-head-centered">
+        <h2 id="compare-title">${esc(cmp.title)}</h2>
+        <p class="section-sub">${esc(cmp.sub)}</p>
+      </div>
+      ${Array.isArray(cmp.trainCards) && cmp.trainCards.length ? `
+      <div class="compare-pillars">
+        ${cmp.trainCards.map((tc) => `
+          <article class="compare-pillar">
+            <div class="compare-pillar-stat">${esc(tc.stat)}</div>
+            <h3>${esc(tc.title)}</h3>
+            <p>${esc(tc.text)}</p>
+          </article>
+        `).join("")}
+      </div>` : ""}
+      ${bf ? `
+      <article class="compare-live-card">
+        <div class="compare-live-head">
+          <div class="compare-live-copy">
+            <h3>${esc(bf.title)}</h3>
+            <p>${esc(bf.text)}</p>
+          </div>
+          <div class="segmented-switch" role="group" aria-label="${esc(bf.formula)}">
+            <button type="button" class="seg-btn${activeBentoMode !== "chatbot" ? " is-active" : ""}" data-bento-mode="merux" aria-pressed="${activeBentoMode !== "chatbot"}">${esc(bf.modeMerux)}</button>
+            <button type="button" class="seg-btn${activeBentoMode === "chatbot" ? " is-active" : ""}" data-bento-mode="chatbot" aria-pressed="${activeBentoMode === "chatbot"}">${esc(bf.modeChatbot)}</button>
+          </div>
+        </div>
+        <div id="bento-focal-ledger"></div>
+      </article>` : ""}
+      <div class="compare-table-wrap">
+        <div class="compare-table-head">
+          <span>${esc(cmp.colTopic)}</span>
+          <span>${esc(cmp.colOther)}</span>
+          <span>${esc(cmp.colMerux)}</span>
+        </div>
+        ${(cmp.rows || []).map((row) => `
+          <div class="compare-row">
+            <div class="compare-cell compare-cell-topic">${esc(row.topic)}</div>
+            <div class="compare-cell compare-cell-other" data-label="${esc(cmp.colOther)}">${crossSvg}<span>${esc(row.other)}</span></div>
+            <div class="compare-cell compare-cell-merux" data-label="${esc(cmp.colMerux)}">${checkSvg}<span>${esc(row.merux)}</span></div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    updateBentoFocalMode();
+  }
+
+  // ==================== LANDING RENDER (REBUILT 6-BAND ARCHITECTURE) ====================
   function renderLanding() {
     const c = COPY[lang];
     document.documentElement.lang = c.htmlLang;
@@ -1578,163 +2411,16 @@
       const k = el.dataset.i18n;
       if (c[k]) el.textContent = c[k];
     });
-    document.getElementById("nav-cta").textContent = c.navCta;
+
+    const navCta = document.getElementById("nav-cta");
+    if (navCta && c.navCta) navCta.textContent = c.navCta;
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
 
-    // Qwen Hero Omnibox & Quick Pills
-    const omniInput = document.getElementById("hero-omnibox-input");
-    if (omniInput) omniInput.placeholder = c.heroOmniboxPlaceholder;
-    const upLbl = document.getElementById("hero-upload-label");
-    if (upLbl) upLbl.textContent = c.heroUploadLabel;
-
-    const quickPillsEl = document.getElementById("hero-quick-pills");
-    if (quickPillsEl) {
-      quickPillsEl.innerHTML = c.heroDemos.map((d) => `
-        <button type="button" class="hero-pill" data-hero-prompt="${esc(d.q)}">${esc(d.chip)}</button>
-      `).join("");
-    }
-
-    // Qwen Tabbed Showcase headers & tabs
-    const expTitle = document.getElementById("explore-title");
-    if (expTitle) expTitle.textContent = c.exploreTitle;
-    const expSub = document.getElementById("explore-sub");
-    if (expSub) expSub.textContent = c.exploreSub;
-    c.qTabs.forEach((lbl, idx) => {
-      const t = document.getElementById(`qtab-${idx}`);
-      if (t) t.textContent = lbl;
-    });
-
-    // Panel 2: Upload Demo Card
-    const s4Title = document.getElementById("s4-title");
-    if (s4Title) s4Title.textContent = c.s4Title;
-    const s4Text = document.getElementById("s4-text");
-    if (s4Text) s4Text.textContent = c.s4Text;
-    const s4Cta = document.getElementById("s4-cta");
-    if (s4Cta) s4Cta.textContent = c.s4Cta;
-    const s4List = document.getElementById("s4-list");
-    if (s4List) s4List.innerHTML = c.s4Bullets.map((b) => `<li>${CHECK_SVG}<span>${esc(b)}</span></li>`).join("");
-    const s4Demo = document.getElementById("s4-demo");
-    if (s4Demo) {
-      const fTitle = lang === "KZ" ? "Қолдау көрсетілетін форматтар мен қорғаныс" : lang === "EN" ? "Supported Formats & Data Safety" : "Поддерживаемые форматы и защита";
-      const fBadge = lang === "KZ" ? "10 МБ дейін" : lang === "EN" ? "Up to 10 MB" : "До 10 МБ";
-      const fNote = lang === "KZ"
-        ? "Алдымен алдын ала қарау көрсетіледі — деректер тек сіз растағаннан кейін қосылады. Әр аккаунт RLS арқылы оқшауланған."
-        : lang === "EN"
-        ? "Preview before apply — nothing is saved until you confirm. Every workspace is strictly isolated via Row Level Security."
-        : "Сначала показываем предпросмотр — данные сохраняются только после вашего подтверждения. Каждый аккаунт изолирован через RLS.";
-      s4Demo.innerHTML = `
-        <div class="upload-demo-file"><span>${esc(fTitle)}</span><span class="stage-status">${esc(fBadge)}</span></div>
-        <div class="ai-card-metrics" style="margin:0;">
-          <div class="ai-metric"><span>${esc(lang === "KZ" ? "Кестелер" : lang === "EN" ? "Spreadsheets" : "Таблицы")}</span><strong class="pos">.CSV · .XLSX</strong></div>
-          <div class="ai-metric"><span>${esc(lang === "KZ" ? "Құжаттар" : lang === "EN" ? "Documents" : "Документы")}</span><strong class="pos">.PDF</strong></div>
-          <div class="ai-metric"><span>${esc(lang === "KZ" ? "Чек фотосы" : lang === "EN" ? "Receipts" : "Фото чеков")}</span><strong class="pos">.PNG · .JPG</strong></div>
-        </div>
-        <div class="upload-anomaly">${esc(fNote)}</div>
-      `;
-    }
-
-    // Bento Highlights
-    const bentoEl = document.getElementById("bento-grid");
-    if (bentoEl) {
-      bentoEl.innerHTML = c.bento.map((b) => `
-        <article class="bento-card${b.dark ? " bento-dark" : ""}">
-          <div class="bento-stat">${esc(b.stat)}</div>
-          <div>
-            <h3>${esc(b.title)}</h3>
-            <p>${esc(b.text)}</p>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    // Competitive Advantage & Model Training Comparison
-    const compareEl = document.getElementById("compare-content");
-    if (compareEl && c.compareSection) {
-      const cmp = c.compareSection;
-      compareEl.innerHTML = `
-        <div class="compare-head">
-          <span class="compare-kicker">${esc(cmp.kicker)}</span>
-          <h2 id="compare-title">${esc(cmp.title)}</h2>
-          <p>${esc(cmp.sub)}</p>
-        </div>
-        <div class="compare-grid">
-          ${cmp.trainCards.map((tc) => `
-            <article class="compare-train-card">
-              <div class="compare-train-num">${esc(tc.stat)}</div>
-              <h3>${esc(tc.title)}</h3>
-              <p>${esc(tc.text)}</p>
-            </article>
-          `).join("")}
-        </div>
-        <div class="compare-table-wrap">
-          <div class="compare-table-head">
-            <span>${esc(cmp.colTopic)}</span>
-            <span>${esc(cmp.colOther)}</span>
-            <span>${esc(cmp.colMerux)}</span>
-          </div>
-          ${cmp.rows.map((row) => `
-            <div class="compare-row">
-              <div class="compare-row-topic">${esc(row.topic)}</div>
-              <div class="compare-row-other" data-other-label="${esc(cmp.colOther)}">${esc(row.other)}</div>
-              <div class="compare-row-merux" data-merux-label="${esc(cmp.colMerux)}">${esc(row.merux)}</div>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    // Pulse strip
-    document.getElementById("pulse-strip").innerHTML = c.pulse.map(([k, v]) => `
-      <div class="pulse-item"><strong>${esc(k)}</strong><span>${esc(v)}</span></div>
-    `).join("");
-
-    // Showcase 1
-    document.getElementById("s1-list").innerHTML = c.s1Bullets.map((b) => `<li>${CHECK_SVG}<span>${esc(b)}</span></li>`).join("");
-    document.getElementById("s1-mock").innerHTML = `
-      <div class="mock-bubble-u">${esc(c.s1MockUser)}</div>
-      <div class="mock-bubble-a">
-        <strong>${esc(c.s1MockAi)}</strong>
-        <div class="mock-kv-grid">
-          ${c.s1MockKvs.map(([k, v]) => `<div class="mock-kv"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("")}
-        </div>
-      </div>
-    `;
-
-    // Showcase 2
-    document.getElementById("s2-chips").innerHTML = c.s2Chips.map((ch) => `<span class="analysis-pill">${esc(ch)}</span>`).join("");
-    document.getElementById("s2-diagnostic").innerHTML = `
-      <h3>${esc(c.s2DiagTitle)}</h3>
-      ${c.s2DiagRows.map(([k, v]) => `<div class="diag-row"><span>${esc(k)}</span><span class="diag-num">${esc(v)}</span></div>`).join("")}
-      <div class="diag-callout">${esc(c.s2DiagCallout)}</div>
-    `;
-    renderDiagExplorer();
+    renderCompare();
     renderPricing();
-
-    // Showcase 3
-    document.getElementById("s3-points").innerHTML = c.s3Points.map(([t, d]) => `
-      <div class="local-point"><strong>${esc(t)}</strong><span>${esc(d)}</span></div>
-    `).join("");
-    document.getElementById("s3-export").innerHTML = `
-      <h3>${esc(c.s3ExportTitle)}</h3>
-      <p>${esc(c.s3ExportDesc)}</p>
-      <div class="export-list">
-        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_RU.xlsx" download="Merux_Template_v1.1_RU.xlsx">
-          <span>Merux Шаблон v1.1 · Русский</span><span class="export-tag">KZT .xlsx</span>
-        </a>
-        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_KZ.xlsx" download="Merux_Template_v1.1_KZ.xlsx">
-          <span>Merux Үлгі v1.1 · Қазақша</span><span class="export-tag">KZT .xlsx</span>
-        </a>
-        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_EN.xlsx" download="Merux_Template_v1.1_EN.xlsx">
-          <span>Merux Workbook v1.1 · English</span><span class="export-tag">KZT .xlsx</span>
-        </a>
-        <a class="export-file" href="../profit_analytics_microbiz_tracker_v1.1_US_Etsy.xlsx" download="Merux_Template_v1.1_USD.xlsx">
-          <span>Merux Workbook v1.1 · International</span><span class="export-tag">USD .xlsx</span>
-        </a>
-      </div>
-    `;
   }
 
   // ==================== CHAT WORKSPACE RENDER ====================
@@ -1816,7 +2502,6 @@
       btn.addEventListener("click", () => {
         activeDiagIdx = Number(btn.getAttribute("data-diag-idx")) || 0;
         renderDiagExplorer();
-    renderPricing();
       });
     });
 
@@ -2051,10 +2736,72 @@
     }
   }
 
+  function decorateFinancialNumbers(escapedSegment) {
+    return escapedSegment.replace(
+      /(^|[\s(>«"])(([+−-]\s*)?(?:₸\s*\d[\d\s,\u00a0]*(?:[.,]\d+)?|\d[\d\s,\u00a0]*(?:[.,]\d+)?\s*(?:₸|тг|KZT|%)))(?=($|[\s).,;:!?»"<]))/g,
+      (_m, pre, token) => {
+        const trimmed = token.trim();
+        const isMoney = /₸|тг|KZT/i.test(trimmed);
+        const cls = trimmed.startsWith("+")
+          ? "num-mono num-pos"
+          : (trimmed.startsWith("-") || trimmed.startsWith("−"))
+          ? "num-mono num-neg"
+          : "num-mono";
+        return `${pre}<span class="${cls}"${isMoney ? " data-sensitive-amount" : ""}>${token}</span>`;
+      }
+    );
+  }
+
+  function formatInlineEscaped(escapedLine) {
+    const withBold = escapedLine.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    return decorateFinancialNumbers(withBold);
+  }
+
   function formatAiReplyHtml(raw) {
-    return esc(String(raw || ""))
-      .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\n/g, "<br/>");
+    const safe = esc(String(raw || ""));
+    const lines = safe.split(/\r?\n/);
+    const out = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+      // Detect Markdown pipe table block (at least header + separator or 2 pipe rows)
+      if (trimmed.startsWith("|") && trimmed.endsWith("|") && trimmed.split("|").length >= 4) {
+        const tblLines = [];
+        while (i < lines.length && lines[i].trim().startsWith("|") && lines[i].trim().endsWith("|")) {
+          tblLines.push(lines[i].trim());
+          i++;
+        }
+        if (tblLines.length >= 2) {
+          const rows = tblLines
+            .filter((l) => !/^\|[\s:-]+\|/.test(l.replace(/\|/g, "|")))
+            .filter((l) => !/^[\s|:-]+$/.test(l))
+            .map((l) => l.slice(1, -1).split("|").map((c) => c.trim()));
+          if (rows.length >= 1) {
+            const head = rows[0];
+            const body = rows.slice(1);
+            out.push(
+              `<div class="ai-table-wrap"><table class="ai-fin-table"><thead><tr>${head
+                .map((h) => `<th>${formatInlineEscaped(h)}</th>`)
+                .join("")}</tr></thead>${
+                body.length
+                  ? `<tbody>${body
+                      .map((r) => `<tr>${r.map((cell) => `<td>${formatInlineEscaped(cell)}</td>`).join("")}</tr>`)
+                      .join("")}</tbody>`
+                  : ""
+              }</table></div>`
+            );
+            continue;
+          }
+        }
+        out.push(...tblLines.map((tl) => formatInlineEscaped(tl)));
+        continue;
+      }
+      out.push(formatInlineEscaped(line));
+      i++;
+    }
+    return out.join("<br/>");
   }
 
   function isZeroHighlightValue(val) {
@@ -2073,7 +2820,7 @@
     const meaningful = highlights.filter((h) => h && h.label && !isZeroHighlightValue(h.value));
     if (!meaningful.length) return "";
     return `<div class="ai-card-metrics">${meaningful.slice(0, 4).map((h) => `
-      <div class="ai-metric"><span>${esc(h.label)}</span><strong class="${h.tone === "pos" ? "pos" : h.tone === "warn" ? "warn" : ""}">${esc(h.value)}</strong></div>
+      <div class="ai-metric"><span>${esc(h.label)}</span><strong class="${h.tone === "pos" ? "pos" : h.tone === "warn" ? "warn" : ""}" data-sensitive-amount>${esc(h.value)}</strong></div>
     `).join("")}</div>`;
   }
 
@@ -2385,6 +3132,7 @@
     if (!document.getElementById("view-chat").hidden) {
       resetChatThread();
     }
+    window.dispatchEvent(new CustomEvent("merux:lang", { detail: { lang } }));
   }
 
   // ==================== LIVE EXPORT (.XLSX) ====================
@@ -2539,15 +3287,18 @@
 
   // ==================== TRANSACTIONS & CATALOG DRAWER ====================
   function openDrawer(tab = drawerTab) {
+    lastModalTrigger = document.activeElement;
     drawerTab = tab;
     document.getElementById("drawer-backdrop").hidden = false;
     document.getElementById("data-drawer").hidden = false;
     renderDrawer();
+    document.getElementById("btn-close-drawer")?.focus();
   }
 
   function closeDrawer() {
     document.getElementById("drawer-backdrop").hidden = true;
     document.getElementById("data-drawer").hidden = true;
+    restoreModalFocus();
   }
 
   function renderDrawer() {
@@ -2627,10 +3378,10 @@
         <div>
           <div class="drawer-group-title">+ Add Product</div>
           <form id="drawer-add-prod" class="drawer-add-form">
-            <input id="dp-name" type="text" placeholder="Product name" required />
-            <input id="dp-cost" type="number" step="any" min="0" placeholder="Cost ₸" required />
-            <input id="dp-open" type="number" step="any" min="0" placeholder="Stock" value="10" required />
-            <button type="submit" class="btn-subtle">+</button>
+            <input id="dp-name" type="text" placeholder="Product name" aria-label="Product name" required />
+            <input id="dp-cost" type="number" step="any" min="0" placeholder="Cost ₸" aria-label="Unit cost in KZT" required />
+            <input id="dp-open" type="number" step="any" min="0" placeholder="Stock" aria-label="Opening stock quantity" value="10" required />
+            <button type="submit" class="btn-subtle" aria-label="Add product">+</button>
           </form>
           <div class="drawer-list">${catHtml}</div>
         </div>
@@ -2640,6 +3391,7 @@
 
   // ==================== SUPABASE AUTH & CLOUD WORKSPACE ====================
   function openAuthModal(mode = "signin", customSub = "") {
+    lastModalTrigger = document.activeElement;
     authMode = mode;
     updateAuthModalText(customSub);
     document.getElementById("auth-error").hidden = true;
@@ -2651,6 +3403,7 @@
   function closeAuthModal() {
     document.getElementById("auth-backdrop").hidden = true;
     document.getElementById("auth-modal").hidden = true;
+    restoreModalFocus();
   }
 
   function updateAuthModalText(customSub = "") {
@@ -2661,6 +3414,14 @@
     document.getElementById("btn-auth-submit").textContent = isUp ? c.signUp : c.signIn;
     document.getElementById("auth-switch-prompt").textContent = isUp ? c.authHaveAccount : c.authNoAccount;
     document.getElementById("btn-auth-mode-toggle").textContent = isUp ? c.signIn : c.signUp;
+    const passInput = document.getElementById("auth-password");
+    if (passInput) {
+      passInput.minLength = isUp ? 8 : 6;
+      passInput.autocomplete = isUp ? "new-password" : "current-password";
+      passInput.placeholder = isUp
+        ? (lang === "KZ" ? "Кемінде 8 таңба" : lang === "EN" ? "At least 8 characters" : "Минимум 8 символов")
+        : "••••••••";
+    }
   }
 
   async function hydrateFromCloud() {
@@ -2789,6 +3550,67 @@
         const targetIdx = qTabBtn.dataset.qtab;
         document.querySelectorAll("[data-qtab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.qtab === targetIdx)));
         document.querySelectorAll("[data-qpanel]").forEach((p) => { p.hidden = p.dataset.qpanel !== targetIdx; });
+        return;
+      }
+
+      const heroSrcBtn = e.target.closest("[data-hero-source]");
+      if (heroSrcBtn) {
+        const key = heroSrcBtn.dataset.heroSource;
+        if (key && key !== activeHeroSource) renderHeroPreview(key, true);
+        return;
+      }
+
+      const ledgerRowBtn = e.target.closest("[data-ledger-idx]");
+      if (ledgerRowBtn) {
+        selectHeroLedgerRow(Number(ledgerRowBtn.dataset.ledgerIdx) || 0);
+        return;
+      }
+
+      const seamBtn = e.target.closest("[data-seam-target]");
+      if (seamBtn) {
+        const tgt = seamBtn.dataset.seamTarget;
+        if (tgt === "compare-cashflow") {
+          activeBentoMode = "chatbot";
+          updateBentoFocalMode();
+          document.getElementById("showcase-compare")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (tgt === "hero-errors") {
+          renderHeroPreview("errors", true);
+          document.getElementById("hero-live-preview")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (tgt === "explore-chat") {
+          document.querySelectorAll("[data-qtab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.qtab === "0")));
+          document.querySelectorAll("[data-qpanel]").forEach((p) => { p.hidden = p.dataset.qpanel !== "0"; });
+          document.getElementById("showcase-explore")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      const bentoModeBtn = e.target.closest("[data-bento-mode]");
+      if (bentoModeBtn) {
+        activeBentoMode = bentoModeBtn.dataset.bentoMode === "chatbot" ? "chatbot" : "merux";
+        updateBentoFocalMode();
+        return;
+      }
+
+      const kzPosBtn = e.target.closest("[data-kz-pos]");
+      if (kzPosBtn) {
+        activeKzPosIdx = Number(kzPosBtn.dataset.kzPos) || 0;
+        updateBentoKzPos();
+        return;
+      }
+
+      const s2ChipBtn = e.target.closest("[data-s2-chip]");
+      if (s2ChipBtn) {
+        const maxLen = COPY[lang]?.diagScenarios?.length || 1;
+        activeDiagIdx = (Number(s2ChipBtn.dataset.s2Chip) || 0) % maxLen;
+        renderDiagExplorer();
+        return;
+      }
+
+      const heroTryBtn = e.target.closest("[data-hero-try-source]");
+      if (heroTryBtn) {
+        const src = COPY[lang].heroViews?.[activeHeroSource];
+        openChat(null);
+        if (src?.prompt) handleUserMessage(src.prompt);
         return;
       }
 
@@ -3028,6 +3850,13 @@
         if (!document.getElementById("auth-modal").hidden) closeAuthModal();
         if (!document.getElementById("admin-modal")?.hidden) closeAdminModal();
         if (!document.getElementById("legal-modal")?.hidden) closeLegalModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const activeDialog = ["auth-modal", "admin-modal", "legal-modal", "data-drawer"]
+          .map((id) => document.getElementById(id))
+          .find((el) => el && !el.hidden);
+        if (activeDialog) trapModalTabKey(e, activeDialog);
       }
     });
 
@@ -3051,7 +3880,27 @@
       setTimeout(() => document.getElementById("chat-file-input")?.click(), 80);
     };
     document.getElementById("hero-upload-btn")?.addEventListener("click", triggerUploadFromLanding);
+    document.getElementById("hero-upload-cta")?.addEventListener("click", triggerUploadFromLanding);
+    document.getElementById("finale-upload-btn")?.addEventListener("click", triggerUploadFromLanding);
     document.getElementById("btn-panel-upload")?.addEventListener("click", triggerUploadFromLanding);
+
+    const heroTablist = document.getElementById("hero-source-tablist");
+    if (heroTablist) {
+      heroTablist.addEventListener("keydown", (e) => {
+        const idx = HERO_SOURCE_ORDER.indexOf(activeHeroSource);
+        if (idx === -1) return;
+        let nextIdx = idx;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % HERO_SOURCE_ORDER.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + HERO_SOURCE_ORDER.length) % HERO_SOURCE_ORDER.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = HERO_SOURCE_ORDER.length - 1;
+        else return;
+        e.preventDefault();
+        const nextKey = HERO_SOURCE_ORDER[nextIdx];
+        renderHeroPreview(nextKey, true);
+        document.getElementById(`hero-tab-${nextKey}`)?.focus();
+      });
+    }
 
     const fileInput = document.getElementById("chat-file-input");
     document.getElementById("btn-upload-file").addEventListener("click", () => {
@@ -3122,11 +3971,45 @@
       handleUserMessage(val);
     });
 
+    // Pointer-tracked subtle radial sheen on primary Hero CTA
+    const heroPrimaryCta = document.getElementById("hero-primary-cta");
+    if (heroPrimaryCta && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroPrimaryCta.addEventListener("pointermove", (e) => {
+        const r = heroPrimaryCta.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const x = (((e.clientX - r.left) / r.width) * 100).toFixed(1);
+        const y = (((e.clientY - r.top) / r.height) * 100).toFixed(1);
+        heroPrimaryCta.style.setProperty("--mx", `${x}%`);
+        heroPrimaryCta.style.setProperty("--my", `${y}%`);
+      }, { passive: true });
+    }
+
+    window.__MERUX_BRIDGE = {
+      getLang: () => lang,
+      setLang: (l) => switchLanguage(l),
+      openChat: (act) => openChat(act),
+      openAuth: (mode = "signin") => openAuthModal(mode),
+      openUploadPicker: triggerUploadFromLanding,
+      handleDroppedFile: (file) => {
+        if (!file) return;
+        openChat(null);
+        handleFileUpload(file);
+      },
+      setMascotState: (state, ms = 700) => {
+        document.querySelectorAll(".meru-mascot").forEach((m) => {
+          m.setAttribute("data-state", state);
+          if (ms > 0) setTimeout(() => m.setAttribute("data-state", "idle"), ms);
+        });
+      },
+      getPiiHint: () => COPY[lang]?.uploadPiiHint || ""
+    };
+
     initMascotEyeTracking();
     refreshTabFavicon();
     initAdminModal();
     loadPlanLimits();
     trackEvent("landing_view");
+    window.dispatchEvent(new CustomEvent("merux:lang", { detail: { lang } }));
   }
 
   function closeAdminModal() {

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Merux — понятный учёт продаж, комиссий, расходов и склада для малого бизнеса. Загрузите выписку или напишите в чат — получите чистую прибыль без формул." />
-  <meta name="theme-color" content="#047857" />
+  <meta name="description" content="Merux — понятный учёт продаж, комиссий, расходов и склада для малого бизнеса Казахстана. Загрузите выгрузку Kaspi, 1С, UMAG, PDF или чек — получите чистую прибыль и Cash Flow без формул." />
+  <meta name="theme-color" content="#04090B" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Merux" />
   <meta property="og:title" content="Merux — Чистая прибыль и финансовый AI-аналитик для малого бизнеса" />
@@ -23,326 +23,658 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/merux-bot-180.png?v=7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=rebuild6" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
 
-  <!-- ==================== LANDING VIEW (QWEN-INSPIRED EXPLORE HOME) ==================== -->
+  <!-- ==================== LANDING VIEW (DARK / LIGHT EDITORIAL FINTECH) ==================== -->
   <div id="view-landing" class="view-landing">
-    <header class="nav-shell">
+    <canvas id="wave-bg-canvas" class="wave-bg-canvas" aria-hidden="true"></canvas>
+    <!-- Band 1: Sticky Floating Glass Navbar -->
+    <div class="nav-shell">
       <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
       <nav class="nav" aria-label="Primary navigation">
-        <a href="#top" class="brand" id="nav-home">
-          <span class="brand-glyph" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-              <polygon points="16,2 19,4.8 16,7 13,4.8" fill="#A7F3D0" stroke="#065F46" stroke-width="0.8" stroke-linejoin="round"/>
-              <rect x="4.5" y="7" width="23" height="20" rx="6.2" fill="#10B981" stroke="#A7F3D0" stroke-width="1.3"/>
-              <path d="M5.5 12.5C5.5 9.6 7.8 7.5 10.7 7.5H21.3C24.2 7.5 26.5 9.6 26.5 12.5V13.5H5.5V12.5Z" fill="#A7F3D0" fill-opacity="0.5"/>
-              <rect x="8" y="12.5" width="16" height="9.8" rx="4.2" fill="#022C22"/>
-              <rect x="11.2" y="15.3" width="2.9" height="4.1" rx="1.45" fill="#6EE7B7"/>
-              <rect x="17.9" y="15.3" width="2.9" height="4.1" rx="1.45" fill="#6EE7B7"/>
+        <div class="nav-left">
+          <button type="button" class="nav-icon-pill theme-toggle-btn" id="btn-theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme" title="Toggle Dark / Light theme">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
             </svg>
-          </span>
-          <span class="brand-name">Merux</span>
-        </a>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/><path d="M12 20v2"/>
+              <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+              <path d="M2 12h2"/><path d="M20 12h2"/>
+              <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+          </button>
+          <a href="#top" class="brand" id="nav-home">
+            <span class="brand-glyph" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+                <polygon points="16,2 19,4.8 16,7 13,4.8" fill="#A7F3D0" stroke="#065F46" stroke-width="0.8" stroke-linejoin="round"/>
+                <rect x="4.5" y="7" width="23" height="20" rx="6.2" fill="#10B981" stroke="#A7F3D0" stroke-width="1.3"/>
+                <path d="M5.5 12.5C5.5 9.6 7.8 7.5 10.7 7.5H21.3C24.2 7.5 26.5 9.6 26.5 12.5V13.5H5.5V12.5Z" fill="#A7F3D0" fill-opacity="0.45"/>
+                <rect x="8" y="12.5" width="16" height="9.8" rx="4.2" fill="#022C22"/>
+                <rect x="11.2" y="15.3" width="2.9" height="4.1" rx="1.45" fill="#6EE7B7"/>
+                <rect x="17.9" y="15.3" width="2.9" height="4.1" rx="1.45" fill="#6EE7B7"/>
+              </svg>
+            </span>
+            <span class="brand-name">MERUX</span>
+          </a>
+        </div>
 
-        <div class="nav-links">
-          <a href="#showcase-explore" data-i18n="navFeatures">Capabilities</a>
-          <a href="#showcase-bento" data-i18n="navAnalysis">Why Merux</a>
+        <div class="nav-links" id="nav-links">
+          <a href="#hero-flow-stage" data-i18n="navStage">Обзор</a>
+          <a href="#modular-architecture" data-i18n="navFeatures">Аналитика</a>
+          <a href="#bento-security" data-i18n="navSecurity">Безопасность</a>
           <a href="#showcase-compare" data-i18n="navCompare">Почему Merux</a>
           <a href="#showcase-pricing" data-i18n="navPricing">Тарифы</a>
         </div>
 
         <div class="nav-actions">
+          <button type="button" class="nav-icon-pill cmd-trigger" id="btn-cmd-palette" aria-haspopup="dialog" aria-label="Open command palette (Cmd+K)">
+            <span class="mono-key">⌘K</span>
+          </button>
+
+          <button type="button" class="nav-icon-pill privacy-btn" id="btn-privacy-nav" data-privacy-toggle aria-pressed="false" aria-label="Toggle privacy blur (P)" title="Privacy Blur (P)">
+            <svg class="icon-eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="icon-eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+              <line x1="2" y1="2" x2="22" y2="22"/>
+            </svg>
+            <span class="mono-key hide-sm">P</span>
+          </button>
+
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" class="lang-btn" data-lang="RU" aria-pressed="true">RU</button>
             <button type="button" class="lang-btn" data-lang="KZ" aria-pressed="false">KZ</button>
             <button type="button" class="lang-btn" data-lang="EN" aria-pressed="false">EN</button>
           </div>
-          <button type="button" class="btn btn-outline" id="btn-nav-auth" data-i18n="signIn">Sign In</button>
-          <button type="button" class="btn btn-dark" data-open-chat id="nav-cta">Open AI Chat</button>
+
+          <button type="button" class="btn btn-nav-ghost" id="btn-nav-auth" data-i18n="signIn">Войти</button>
+          <button type="button" class="btn btn-emerald-pill btn-tactile" data-open-chat id="nav-cta">Открыть Merux</button>
+          <button type="button" class="nav-menu-toggle" id="btn-mobile-nav" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Toggle navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
+          </button>
         </div>
       </nav>
-    </header>
+      <div class="mobile-nav-menu" id="mobile-nav-menu" hidden>
+        <a href="#hero-flow-stage" data-i18n="navStage">Обзор</a>
+        <a href="#modular-architecture" data-i18n="navFeatures">Аналитика</a>
+        <a href="#bento-security" data-i18n="navSecurity">Безопасность</a>
+        <a href="#showcase-compare" data-i18n="navCompare">Почему Merux</a>
+        <a href="#showcase-pricing" data-i18n="navPricing">Тарифы</a>
+        <button type="button" class="mobile-nav-auth" id="btn-mobile-auth" data-i18n="signIn">Войти</button>
+      </div>
+    </div>
 
     <main id="top">
-      <!-- QWEN-STYLE CENTERED HERO + LIVE INTERACTIVE OMNIBOX -->
-      <section class="hero">
-        <div class="hero-backdrop" aria-hidden="true">
-          <div class="hero-grid-pattern"></div>
-          <svg class="hero-arc" viewBox="0 0 1200 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M-40 420 C 260 120, 620 460, 1240 90" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.24"/>
-            <path d="M-40 480 C 340 220, 740 480, 1240 180" stroke="currentColor" stroke-width="1" opacity="0.12"/>
-          </svg>
-        </div>
-
+      <!-- Band 2: Centered Editorial Hero + Interactive Hero Flow Stage -->
+      <section class="hero" id="hero">
         <div class="hero-inner">
-          <div class="meru-hero-badge" aria-hidden="true">
-            <svg class="meru-mascot meru-mascot-hero" data-state="idle" width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <div class="hero-header">
+            <h1 class="hero-title" id="hero-title">
+              <span class="hero-h1-main" id="hero-h1-main" data-i18n="heroH1Main">РЕАЛЬНАЯ ПРИБЫЛЬ.</span>
+              <em class="hero-h1-italic" id="hero-h1-italic" data-i18n="heroH1Italic">А не просто оборот.</em>
+            </h1>
+            <p class="hero-lead" data-i18n="heroLead">Загрузите выгрузку 1С, Kaspi или UMAG — код очистит дубли и покажет чистую прибыль, Cash Flow и резерв 910.00.</p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-lg btn-emerald-pill btn-tactile" id="hero-primary-cta" data-open-chat>
+                <span data-i18n="heroPrimaryCta">Разобрать первый отчёт</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-lg btn-glass" id="hero-upload-cta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span id="hero-secondary-upload-label" data-i18n="heroSecondaryUpload">Загрузить CSV / XLSX</span>
+              </button>
+            </div>
+            <p class="upload-pii-hint upload-pii-hint--hero" data-i18n="uploadPiiHint">Перед загрузкой удалите столбцы с ИИН, ФИО и телефонами ваших клиентов — для анализа нужны только товары и суммы.</p>
+          </div>
+
+          <!-- Hero Flow Stage: Sources -> SVG Bezier -> Live Dual-Curve Chart -> Merux Agent -->
+          <div class="hero-flow-stage" id="hero-flow-stage" aria-label="Interactive profit analytics pipeline">
+            <!-- Left Sources Column -->
+            <div class="flow-sources" role="group" aria-label="Data sources">
+              <button type="button" class="flow-source-pill is-active" data-flow-source="all" aria-pressed="true">
+                <span class="source-icon" aria-hidden="true">∑</span>
+                <span class="source-meta">
+                  <strong id="src-lbl-all">Все источники</strong>
+                  <small>418 строк</small>
+                </span>
+              </button>
+              <button type="button" class="flow-source-pill" data-flow-source="1c" aria-pressed="false">
+                <span class="source-icon source-1c" aria-hidden="true">1С</span>
+                <span class="source-meta">
+                  <strong>1С:Предприятие</strong>
+                  <small id="src-sub-1c">win-1251 · опт</small>
+                </span>
+              </button>
+              <button type="button" class="flow-source-pill" data-flow-source="kaspi" aria-pressed="false">
+                <span class="source-icon source-kaspi" aria-hidden="true">K</span>
+                <span class="source-meta">
+                  <strong>Kaspi Pay</strong>
+                  <small id="src-sub-kaspi">QR · рассрочка</small>
+                </span>
+              </button>
+              <button type="button" class="flow-source-pill" data-flow-source="umag" aria-pressed="false">
+                <span class="source-icon source-umag" aria-hidden="true">U</span>
+                <span class="source-meta">
+                  <strong>UMAG POS</strong>
+                  <small id="src-sub-umag">розница · SKU</small>
+                </span>
+              </button>
+            </div>
+
+            <!-- Inline SVG Bezier Input Connectors (hidden <= 768px) -->
+            <svg class="flow-connectors" viewBox="0 0 64 260" fill="none" aria-hidden="true">
+              <path id="conn-1c" class="conn-path is-active" d="M 0 92 C 32 92, 32 130, 64 130"/>
+              <path id="conn-kaspi" class="conn-path is-active" d="M 0 156 C 32 156, 32 130, 64 130"/>
+              <path id="conn-umag" class="conn-path is-active" d="M 0 220 C 32 220, 32 130, 64 130"/>
+              <path id="conn-all" class="conn-path is-active" d="M 0 28 C 32 28, 32 130, 64 130"/>
+              <path class="conn-pulse is-active" data-conn-pulse="all" d="M 0 28 C 32 28, 32 130, 64 130"/>
+              <path class="conn-pulse is-active" data-conn-pulse="1c" d="M 0 92 C 32 92, 32 130, 64 130"/>
+              <path class="conn-pulse is-active" data-conn-pulse="kaspi" d="M 0 156 C 32 156, 32 130, 64 130"/>
+              <path class="conn-pulse is-active" data-conn-pulse="umag" d="M 0 220 C 32 220, 32 130, 64 130"/>
+            </svg>
+
+            <!-- Center Dual-Curve Glass Analytics Panel -->
+            <div class="flow-chart-panel">
+              <div class="flow-chart-head">
+                <div>
+                  <div class="flow-chart-title" id="flow-chart-title">Сводка 1С + Kaspi + UMAG</div>
+                  <div class="flow-chart-sub" id="flow-chart-sub">Чистая прибыль (P&amp;L) против фактического Cash Flow</div>
+                </div>
+                <div class="flow-legend" aria-hidden="true">
+                  <span class="legend-item"><i class="dot-emerald"></i><span id="leg-profit">Чистая прибыль</span></span>
+                  <span class="legend-item"><i class="dot-teal"></i><span id="leg-cf">Cash Flow</span></span>
+                </div>
+              </div>
+
+              <div class="flow-svg-wrap" id="flow-svg-wrap">
+                <svg id="flow-svg" class="flow-svg" viewBox="0 0 540 200" fill="none" role="img" aria-label="Net profit vs cash flow chart">
+                  <defs>
+                    <linearGradient id="grad-profit-area" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+                      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="grad-cf-area" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.18"/>
+                      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Subtle gridlines -->
+                  <line class="chart-gridline" x1="36" y1="30" x2="516" y2="30" stroke-dasharray="3 4"/>
+                  <line class="chart-gridline" x1="36" y1="80" x2="516" y2="80" stroke-dasharray="3 4"/>
+                  <line class="chart-gridline" x1="36" y1="130" x2="516" y2="130" stroke-dasharray="3 4"/>
+                  <line class="chart-baseline" x1="36" y1="170" x2="516" y2="170"/>
+
+                  <!-- Dynamic area fills & curves -->
+                  <path id="flow-profit-area" fill="url(#grad-profit-area)" d="M 56 122 C 146 112, 196 86, 276 74 C 356 62, 426 48, 496 36 L 496 170 L 56 170 Z"/>
+                  <path id="flow-cf-area" fill="url(#grad-cf-area)" d="M 56 142 C 146 138, 196 128, 276 118 C 356 108, 426 122, 496 98 L 496 170 L 56 170 Z"/>
+                  <path id="flow-profit-line" class="chart-line" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" d="M 56 122 C 146 112, 196 86, 276 74 C 356 62, 426 48, 496 36"/>
+                  <path id="flow-cf-line" class="chart-line" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4" d="M 56 142 C 146 138, 196 128, 276 118 C 356 108, 426 122, 496 98"/>
+
+                  <!-- Vertical hover hairline guide -->
+                  <line id="flow-hover-guide" class="flow-hover-guide" x1="276" y1="18" x2="276" y2="170" stroke="rgba(52,211,153,0.45)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
+
+                  <!-- Interactive Month Nodes (Jan / Feb / Mar) -->
+                  <g class="flow-point" tabindex="0" role="button" data-flow-month="0" aria-label="January figures">
+                    <circle class="pt-hit" cx="56" cy="122" r="22" fill="transparent"/>
+                    <circle class="pt-ring" cx="56" cy="122" r="8" fill="rgba(16,185,129,0.22)"/>
+                    <circle class="pt-dot" cx="56" cy="122" r="4" fill="#34D399"/>
+                    <circle class="pt-cf" cx="56" cy="142" r="3.5" fill="#2DD4BF"/>
+                    <text x="56" y="190" text-anchor="middle" class="chart-axis-lbl" id="lbl-m0">Янв</text>
+                  </g>
+                  <g class="flow-point" tabindex="0" role="button" data-flow-month="1" aria-label="February figures">
+                    <circle class="pt-hit" cx="276" cy="74" r="22" fill="transparent"/>
+                    <circle class="pt-ring" cx="276" cy="74" r="8" fill="rgba(16,185,129,0.22)"/>
+                    <circle class="pt-dot" cx="276" cy="74" r="4" fill="#34D399"/>
+                    <circle class="pt-cf" cx="276" cy="118" r="3.5" fill="#2DD4BF"/>
+                    <text x="276" y="190" text-anchor="middle" class="chart-axis-lbl" id="lbl-m1">Фев</text>
+                  </g>
+                  <g class="flow-point" tabindex="0" role="button" data-flow-month="2" aria-label="March figures">
+                    <circle class="pt-hit" cx="496" cy="36" r="22" fill="transparent"/>
+                    <circle class="pt-ring" cx="496" cy="36" r="8" fill="rgba(16,185,129,0.22)"/>
+                    <circle class="pt-dot" cx="496" cy="36" r="4" fill="#34D399"/>
+                    <circle class="pt-cf" cx="496" cy="98" r="3.5" fill="#2DD4BF"/>
+                    <text x="496" y="190" text-anchor="middle" class="chart-axis-lbl" id="lbl-m2">Мар</text>
+                  </g>
+                </svg>
+
+                <div class="flow-tooltip" id="flow-tooltip" hidden>
+                  <div class="tt-month" id="tt-month">Фев</div>
+                  <div class="tt-row"><span id="tt-lbl-profit">P&amp;L</span><strong class="num-mono num-pos" data-sensitive-amount id="tt-val-profit">+2,180,400 ₸</strong></div>
+                  <div class="tt-row"><span id="tt-lbl-cf">Cash Flow</span><strong class="num-mono num-teal" data-sensitive-amount id="tt-val-cf">+1,340,000 ₸</strong></div>
+                </div>
+              </div>
+
+              <!-- Floating Inset KPI Strip with Odometer Digits -->
+              <div class="flow-kpi-strip">
+                <div class="flow-kpi-pill">
+                  <span class="kpi-lbl" id="kpi-lbl-profit">Чистая прибыль</span>
+                  <strong class="kpi-val num-pos" id="kpi-profit-odo" data-odometer data-sensitive-amount>+3,240,800 ₸</strong>
+                </div>
+                <div class="flow-kpi-pill">
+                  <span class="kpi-lbl" id="kpi-lbl-cogs">COGS</span>
+                  <strong class="kpi-val" id="kpi-cogs-odo" data-odometer>62.4%</strong>
+                </div>
+                <div class="flow-kpi-pill">
+                  <span class="kpi-lbl" id="kpi-lbl-tax">Резерв 910.00 (3%)</span>
+                  <strong class="kpi-val num-teal" id="kpi-tax-odo" data-odometer data-sensitive-amount>540,000 ₸</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline SVG Output Connector -->
+            <svg class="flow-connector-out" viewBox="0 0 40 160" fill="none" aria-hidden="true">
+              <path class="conn-path is-active" d="M 0 80 L 40 80"/>
+              <path class="conn-pulse is-active" d="M 0 80 L 40 80"/>
+            </svg>
+
+            <!-- Right Merux Agent Card -->
+            <aside class="flow-agent-card" aria-label="Merux Agent insight">
+              <div class="agent-avatar-ring">
+                <svg class="meru-mascot meru-mascot-hero" data-state="idle" width="46" height="46" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="mh-body" x1="10" y1="13" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#6EE7B7"/>
+                      <stop offset="48%" stop-color="#10B981"/>
+                      <stop offset="100%" stop-color="#047857"/>
+                    </linearGradient>
+                    <linearGradient id="mh-crown" x1="10" y1="13" x2="46" y2="23" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ECFDF5"/>
+                      <stop offset="55%" stop-color="#A7F3D0"/>
+                      <stop offset="100%" stop-color="#34D399"/>
+                    </linearGradient>
+                  </defs>
+                  <ellipse class="meru-shadow" cx="28" cy="51.5" rx="13" ry="2.2" fill="#000000" fill-opacity="0.45"/>
+                  <rect class="meru-shard meru-shard-l" x="5.5" y="23.5" width="3.5" height="11.5" rx="1.75" fill="#34D399" stroke="#065F46" stroke-width="0.9"/>
+                  <rect class="meru-shard meru-shard-r" x="47" y="23.5" width="3.5" height="11.5" rx="1.75" fill="#6EE7B7" stroke="#065F46" stroke-width="0.9"/>
+                  <g class="meru-body">
+                    <rect x="26.5" y="10.5" width="3" height="4" rx="1" fill="#065F46"/>
+                    <polygon class="meru-core" points="28,3.5 32.5,7.8 28,11.8 23.5,7.8" fill="#34D399" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+                    <rect class="meru-shell" x="9.5" y="14" width="37" height="31.5" rx="10.5" fill="url(#mh-body)" stroke="#065F46" stroke-width="1.5"/>
+                    <path d="M11 22.5C11 18.2 14.5 15 19.5 15H36.5C41.5 15 45 18.2 45 22.5V23.5H11V22.5Z" fill="url(#mh-crown)" fill-opacity="0.78"/>
+                    <rect class="meru-visor" x="14.5" y="20.2" width="27" height="16.8" rx="6.2" fill="#022C22" stroke="#065F46" stroke-width="1"/>
+                    <g class="meru-eyes">
+                      <g class="meru-eyes-blink">
+                        <rect class="meru-eye" x="20.4" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#2DD4BF"/>
+                        <rect class="meru-eye" x="31" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#2DD4BF"/>
+                        <circle class="meru-glint" cx="22.1" cy="27.0" r="1.15" fill="#ECFDF5"/>
+                        <circle class="meru-glint" cx="32.7" cy="27.0" r="1.15" fill="#ECFDF5"/>
+                      </g>
+                    </g>
+                    <rect class="meru-spark" x="22" y="40.2" width="12" height="2.4" rx="1.2" fill="#A7F3D0"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="agent-card-name">Merux Agent</div>
+              <p class="agent-card-insight" id="flow-agent-insight">Найдены 4 дубля и 2 строки «Итого». Прибыль подтверждена кодом; Cash Flow ниже из-за аванса за товар.</p>
+              <button type="button" class="agent-card-btn" id="flow-agent-cta" data-open-chat>
+                <span id="flow-agent-cta-lbl">Открыть в чате</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 3: Modular Architecture 12-Col Bento Grid (Border Proximity Spotlight) -->
+      <section class="bento-section" id="modular-architecture" aria-labelledby="bento-title">
+        <div class="section-inner">
+          <div class="section-head-centered">
+            <h2 id="bento-title" data-i18n="bentoTitle">Модульная архитектура финансов</h2>
+            <p data-i18n="bentoSub">Каждый расчёт сначала проходит через строгий серверный код. ИИ объясняет проверенные факты, а не гадает в тексте.</p>
+          </div>
+
+          <div class="bento-grid-12" id="bento-grid-modular">
+            <!-- Card 1: P&L vs Cash Flow Separation -->
+            <article class="bento-card bento-span-6 reveal" id="bento-pnl-cf">
+              <div class="bento-card-inner">
+                <div class="bento-copy">
+                  <h3 id="b1-title">P&amp;L отдельно от Cash Flow</h3>
+                  <ul class="bento-bullets" id="b1-bullets">
+                    <li>Аванс за товар и B2B-дебиторка не искажают прибыль</li>
+                    <li>Кассовый разрыв виден до конца месяца</li>
+                  </ul>
+                </div>
+                <div class="bento-visual-split">
+                  <div class="mini-panel">
+                    <div class="mini-panel-lbl" id="b1-pnl-lbl">P&amp;L Прибыль</div>
+                    <div class="mini-panel-val num-pos" data-sensitive-amount>+3,240,800 ₸</div>
+                    <svg class="mini-chart" viewBox="0 0 180 56" fill="none" aria-hidden="true">
+                      <rect x="10" y="34" width="22" height="18" rx="4" fill="rgba(16,185,129,0.28)"/>
+                      <rect x="46" y="26" width="22" height="26" rx="4" fill="rgba(16,185,129,0.42)"/>
+                      <rect x="82" y="20" width="22" height="32" rx="4" fill="rgba(16,185,129,0.62)"/>
+                      <rect x="118" y="12" width="22" height="40" rx="4" fill="rgba(16,185,129,0.82)"/>
+                      <rect x="150" y="6" width="22" height="46" rx="4" fill="#10B981"/>
+                    </svg>
+                  </div>
+                  <div class="mini-panel">
+                    <div class="mini-panel-lbl" id="b1-cf-lbl">Cash Flow</div>
+                    <div class="mini-panel-val num-loss" data-sensitive-amount>−412,000 ₸</div>
+                    <svg class="mini-chart" viewBox="0 0 180 56" fill="none" aria-hidden="true">
+                      <path d="M 6 16 C 40 16, 62 34, 96 28 C 128 22, 142 46, 174 44" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round"/>
+                      <line x1="6" y1="36" x2="174" y2="36" stroke="rgba(248,113,113,0.45)" stroke-dasharray="3 3"/>
+                      <circle cx="174" cy="44" r="3.5" fill="#F87171"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="bento-eq-row">
+                  <span class="mono-chip" id="b1-eq">Выручка ≠ Деньги в кассе</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Kazakhstan Tax & 910.00 Presets -->
+            <article class="bento-card bento-span-6 reveal" id="bento-tax">
+              <div class="bento-card-inner">
+                <div class="bento-head-row">
+                  <h3 id="b2-title">Налоги РК и пресеты 910.00</h3>
+                  <div class="segmented-switch" role="group" aria-label="Simplified tax rate presets">
+                    <button type="button" class="seg-btn is-active" data-tax-rate="3" aria-pressed="true" id="tax-btn-3">3% Астана</button>
+                    <button type="button" class="seg-btn" data-tax-rate="4" aria-pressed="false" id="tax-btn-4">4% Базовая</button>
+                  </div>
+                </div>
+                <p class="bento-desc" id="b2-desc">Расчёт резерва от очищенной выручки с учётом региональных ставок маслихата.</p>
+
+                <div class="mini-panel tax-timeline-panel">
+                  <div class="tax-reserve-row">
+                    <span class="mini-panel-lbl" id="b2-reserve-lbl">Резерв к уплате (полугодие)</span>
+                    <strong class="kpi-val num-teal" id="bento-tax-odo" data-odometer data-sensitive-amount>540,000 ₸</strong>
+                  </div>
+                  <div class="tax-timeline" aria-hidden="true">
+                    <div class="tax-q is-done"><span>Q1</span><i></i></div>
+                    <div class="tax-q is-active"><span>Q2</span><i></i></div>
+                    <div class="tax-q"><span>Q3</span><i></i></div>
+                    <div class="tax-q"><span>Q4</span><i></i></div>
+                  </div>
+                  <div class="tax-note" id="b2-tax-note">Форма 910.00 · ставка 3% применяется к доходу 18 000 000 ₸ без вычетов</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Revenue & Cash Runway KPI -->
+            <article class="bento-card bento-span-6 reveal" id="bento-runway">
+              <div class="bento-card-inner">
+                <div class="bento-head-row">
+                  <h3 id="b3-title">Динамика выручки и запас кассы</h3>
+                  <span class="growth-pill" id="b3-growth">+18.4% за Q4</span>
+                </div>
+                <svg class="runway-spark" viewBox="0 0 480 86" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="grad-runway" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+                      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 8 68 C 72 64, 118 52, 184 54 C 244 56, 290 36, 356 26 C 402 19, 434 14, 472 10 L 472 82 L 8 82 Z" fill="url(#grad-runway)"/>
+                  <path d="M 8 68 C 72 64, 118 52, 184 54 C 244 56, 290 36, 356 26 C 402 19, 434 14, 472 10" stroke="#10B981" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="472" cy="10" r="4.5" fill="#34D399"/>
+                </svg>
+                <div class="runway-kpi-row">
+                  <div>
+                    <div class="mini-panel-lbl" id="b3-runway-lbl">Безопасный запас денег (Runway)</div>
+                    <strong class="kpi-val num-pos" data-sensitive-amount>4,150,000 ₸</strong>
+                  </div>
+                  <div class="runway-right">
+                    <span class="mini-panel-lbl" id="b3-months-lbl">Покрытие OPEX</span>
+                    <strong class="kpi-val-sm" id="b3-months-val">4.6 мес.</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: 1C & Kaspi Cleanser (Laser Scanner Sweep) -->
+            <article class="bento-card bento-span-6 reveal" id="bento-cleanser">
+              <div class="bento-card-inner">
+                <div class="bento-head-row">
+                  <h3 id="b4-title">Автоочистка 1С и Kaspi</h3>
+                  <button type="button" class="btn-laser-clean" id="btn-laser-clean">
+                    <span id="laser-btn-label">Очистить выгрузку</span>
+                  </button>
+                </div>
+
+                <div class="cleanser-wrap" id="cleanser-table-wrap">
+                  <div class="laser-beam" id="laser-beam" aria-hidden="true"></div>
+                  <div class="cleanser-row" data-clean-row="0">
+                    <span class="c-code">SKU-114</span>
+                    <span class="c-name" id="clean-r0-name" data-raw="РњРѕС‚РѕСЂ РјР°Р№С‹ 5W-30" data-clean="Мотор майы 5W-30 (UTF-8)">РњРѕС‚РѕСЂ РјР°Р№С‹ 5W-30</span>
+                    <span class="c-amt" data-sensitive-amount>42,000 ₸</span>
+                  </div>
+                  <div class="cleanser-row is-bad" data-clean-row="1">
+                    <span class="c-code">KSP-4018</span>
+                    <span class="c-name" id="clean-r1-name">Duplicate · Kaspi Pay</span>
+                    <span class="c-amt num-loss" data-sensitive-amount>+49,000 ₸</span>
+                  </div>
+                  <div class="cleanser-row is-bad" data-clean-row="2">
+                    <span class="c-code">ROW-418</span>
+                    <span class="c-name" id="clean-r2-name">Итого: оборот за месяц</span>
+                    <span class="c-amt num-loss" data-sensitive-amount>+980,000 ₸</span>
+                  </div>
+                  <div class="cleanser-row is-clean" data-clean-row="3">
+                    <span class="c-code">KSP-4019</span>
+                    <span class="c-name" id="clean-r3-name">Оплачен · QR 0.95%</span>
+                    <span class="c-amt num-pos" data-sensitive-amount>186,500 ₸</span>
+                  </div>
+                </div>
+
+                <div class="cleanser-result-chip" id="cleanser-result-chip" hidden>
+                  <span id="cleanser-result-text"><strong data-sensitive-amount>−1,029,000 ₸</strong> фантомной выручки удалено</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5: Profit Margin & COGS Alerts -->
+            <article class="bento-card bento-span-6 reveal" id="bento-cogs">
+              <div class="bento-card-inner">
+                <div class="bento-head-row">
+                  <h3 id="b5-title">Контроль маржи и скачков закупа</h3>
+                  <span class="alert-pill" id="b5-alert" data-sensitive-amount>COGS +14.2% · −1,840 ₸</span>
+                </div>
+                <ul class="bento-bullets" id="b5-bullets">
+                  <li>Сразу подсвечивает товары, которые уходят в минус после комиссии Wolt и доставки</li>
+                  <li>Сравнивает новый закуп с базой <code>business_profile</code> и предупреждает о росте цены</li>
+                </ul>
+                <div class="mini-panel alert-panel">
+                  <div class="alert-row">
+                    <span id="b5-sku1">Кофе в зёрнах (1 кг)</span>
+                    <strong class="num-loss mono-text" data-sensitive-amount>6,200 → 7,080 ₸</strong>
+                  </div>
+                  <div class="alert-row">
+                    <span id="b5-sku2">Сет №4 · Wolt 28% + доставка</span>
+                    <strong class="num-loss mono-text" data-sensitive-amount>−1,840 ₸ / заказ</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 6: 100% Secure & Privacy-First -->
+            <article class="bento-card bento-span-6 reveal" id="bento-security">
+              <div class="bento-card-inner">
+                <div class="bento-head-row">
+                  <h3 id="b6-title">Приватность и RLS-защита</h3>
+                  <span class="security-shield-mini" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                      <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                  </span>
+                </div>
+                <div class="status-pill-row">
+                  <span class="sec-pill">Supabase RLS Active</span>
+                  <span class="sec-pill">Zero PII Storage</span>
+                </div>
+                <ul class="bento-bullets" id="b6-bullets">
+                  <li>Каждый кабинет изолирован на уровне строк Postgres по вашему JWT</li>
+                  <li>Файлы проверяются по magic-bytes и анти-бомб фильтрам; удаление в 1 клик</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 4: Why Merux vs General AI Models -->
+      <section id="showcase-compare" class="compare-section" aria-labelledby="compare-title">
+        <div class="section-inner" id="compare-content"></div>
+      </section>
+
+      <!-- Band 5: Pricing / Mid-Page CTA -->
+      <section id="showcase-pricing" class="pricing-section" aria-labelledby="pricing-title">
+        <div class="section-inner" id="pricing-content"></div>
+      </section>
+
+      <!-- Band 5: Closing Finale (MERUX Shield + Merux Agent over Full-Page Dot-Wave) -->
+      <section id="closing-cta" class="finale-section">
+        <div class="finale-inner">
+          <div class="finale-center">
+            <div class="finale-shield" aria-hidden="true">
+              <svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+                <defs>
+                  <linearGradient id="shield-outer" x1="12" y1="8" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#34D399"/>
+                    <stop offset="55%" stop-color="#10B981"/>
+                    <stop offset="100%" stop-color="#047857"/>
+                  </linearGradient>
+                  <linearGradient id="shield-inner" x1="20" y1="14" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0F1C22"/>
+                    <stop offset="100%" stop-color="#04090B"/>
+                  </linearGradient>
+                </defs>
+                <path d="M34 5L57 14V31C57 46.2 47.4 58.2 34 63C20.6 58.2 11 46.2 11 31V14L34 5Z" fill="url(#shield-outer)" fill-opacity="0.22" stroke="url(#shield-outer)" stroke-width="1.6"/>
+                <path d="M34 11L51 17.8V30.8C51 42.6 43.8 52.1 34 56.2C24.2 52.1 17 42.6 17 30.8V17.8L34 11Z" fill="url(#shield-inner)" stroke="rgba(52,211,153,0.45)" stroke-width="1"/>
+                <path d="M25.5 34.5L31.2 40.2L43 27.5" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 class="closing-title" data-i18n="closingTitle">Видьте реальную прибыль бизнеса до конца месяца</h2>
+            <p class="closing-text" data-i18n="closingText">Загрузите первую выгрузку 1С, Kaspi или UMAG и получите точный P&amp;L, Cash Flow и план действий.</p>
+            <div class="finale-cta-row">
+              <button type="button" class="btn btn-lg btn-emerald-pill btn-tactile" data-open-chat>
+                <span data-i18n="closingBtn">Открыть Merux Чат</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-lg btn-glass" id="finale-upload-btn" data-i18n="heroSecondaryUpload">Загрузить CSV / XLSX</button>
+            </div>
+          </div>
+
+          <div class="finale-agent-wrap" aria-hidden="true">
+            <svg class="meru-mascot meru-mascot-finale" data-state="idle" width="76" height="76" viewBox="0 0 56 56" fill="none">
               <defs>
-                <linearGradient id="mh-body" x1="10" y1="13" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+                <linearGradient id="mf-body" x1="10" y1="13" x2="46" y2="46" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#6EE7B7"/>
                   <stop offset="48%" stop-color="#10B981"/>
                   <stop offset="100%" stop-color="#047857"/>
                 </linearGradient>
-                <linearGradient id="mh-crown" x1="10" y1="13" x2="46" y2="23" gradientUnits="userSpaceOnUse">
+                <linearGradient id="mf-crown" x1="10" y1="13" x2="46" y2="23" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#ECFDF5"/>
                   <stop offset="55%" stop-color="#A7F3D0"/>
                   <stop offset="100%" stop-color="#34D399"/>
                 </linearGradient>
               </defs>
-              <!-- Subtle ground shadow -->
-              <ellipse class="meru-shadow" cx="28" cy="51.5" rx="13" ry="2.2" fill="#000000" fill-opacity="0.11"/>
-              <!-- Side terminal sensor brackets -->
+              <ellipse class="meru-shadow" cx="28" cy="51.5" rx="13" ry="2.2" fill="#000000" fill-opacity="0.5"/>
               <rect class="meru-shard meru-shard-l" x="5.5" y="23.5" width="3.5" height="11.5" rx="1.75" fill="#34D399" stroke="#065F46" stroke-width="0.9"/>
               <rect class="meru-shard meru-shard-r" x="47" y="23.5" width="3.5" height="11.5" rx="1.75" fill="#6EE7B7" stroke="#065F46" stroke-width="0.9"/>
               <g class="meru-body">
-                <!-- Top crystal prism antenna -->
                 <rect x="26.5" y="10.5" width="3" height="4" rx="1" fill="#065F46"/>
                 <polygon class="meru-core" points="28,3.5 32.5,7.8 28,11.8 23.5,7.8" fill="#34D399" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
-                <!-- Chamfered Bento-Bot terminal chassis -->
-                <rect class="meru-shell" x="9.5" y="14" width="37" height="31.5" rx="10.5" fill="url(#mh-body)" stroke="#065F46" stroke-width="1.5"/>
-                <!-- Top faceted highlight strip -->
-                <path d="M11 22.5C11 18.2 14.5 15 19.5 15H36.5C41.5 15 45 18.2 45 22.5V23.5H11V22.5Z" fill="url(#mh-crown)" fill-opacity="0.78"/>
-                <!-- Deep obsidian-pine screen visor -->
+                <rect class="meru-shell" x="9.5" y="14" width="37" height="31.5" rx="10.5" fill="url(#mf-body)" stroke="#065F46" stroke-width="1.5"/>
+                <path d="M11 22.5C11 18.2 14.5 15 19.5 15H36.5C41.5 15 45 18.2 45 22.5V23.5H11V22.5Z" fill="url(#mf-crown)" fill-opacity="0.78"/>
                 <rect class="meru-visor" x="14.5" y="20.2" width="27" height="16.8" rx="6.2" fill="#022C22" stroke="#065F46" stroke-width="1"/>
-                <!-- Expressive luminous mint eyes -->
                 <g class="meru-eyes">
                   <g class="meru-eyes-blink">
-                    <rect class="meru-eye" x="20.4" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#6EE7B7"/>
-                    <rect class="meru-eye" x="31" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#6EE7B7"/>
+                    <rect class="meru-eye" x="20.4" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#2DD4BF"/>
+                    <rect class="meru-eye" x="31" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#2DD4BF"/>
                     <circle class="meru-glint" cx="22.1" cy="27.0" r="1.15" fill="#ECFDF5"/>
                     <circle class="meru-glint" cx="32.7" cy="27.0" r="1.15" fill="#ECFDF5"/>
                   </g>
                 </g>
-                <!-- Bottom terminal status bar -->
                 <rect class="meru-spark" x="22" y="40.2" width="12" height="2.4" rx="1.2" fill="#A7F3D0"/>
               </g>
             </svg>
+            <span class="finale-agent-label">Merux Agent</span>
           </div>
-          <h1 class="hero-title" data-i18n="heroTitle">Узнайте, сколько бизнес зарабатывает на самом деле.</h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            Платёжные приложения показывают оборот, а не чистую прибыль. Напишите Merux о продажах или скиньте выписку PDF/Excel — через 30 секунд увидите реальную маржу, комиссии и товары к дозакупу.
-          </p>
-
-          <!-- Live Qwen-style Interactive Omnibox -->
-          <form id="hero-omnibox" class="hero-omnibox" aria-label="Ask Merux AI">
-            <input
-              id="hero-omnibox-input"
-              type="text"
-              autocomplete="off"
-              placeholder="Спросите о вашем бизнесе или загрузите файл..."
-              aria-label="Ask Merux or type a sale"
-            />
-            <div class="omnibox-bar">
-              <div class="omnibox-tools">
-                <button type="button" class="omnibox-tool-btn" id="hero-upload-btn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-                  </svg>
-                  <span id="hero-upload-label">CSV / PDF / Чек</span>
-                </button>
-                <a href="#showcase-explore" class="omnibox-tool-btn omnibox-explore-link">
-                  <span data-i18n="heroSecondaryCta">Как это работает</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-                </a>
-              </div>
-              <button type="submit" class="omnibox-send" aria-label="Start chat with Merux">
-                <span data-i18n="heroPrimaryCta">Проверить</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </form>
-          <p class="upload-pii-hint upload-pii-hint--hero" data-i18n="uploadPiiHint">Перед загрузкой удалите столбцы с ИИН, ФИО и телефонами ваших клиентов — для анализа нужны только товары и суммы.</p>
-
-          <!-- Instant starter pills right under omnibox -->
-          <div class="hero-quick-pills" id="hero-quick-pills"></div>
-
-          <!-- Editorial capability pulse strip -->
-          <div class="pulse-strip" id="pulse-strip" aria-label="Key capabilities"></div>
-        </div>
-      </section>
-
-      <!-- QWEN-STYLE INTERACTIVE TABBED CAPABILITY SHOWCASE -->
-      <section id="showcase-explore" class="qwen-showcase">
-        <div class="qwen-showcase-inner">
-          <div class="qwen-showcase-head">
-            <h2 class="section-title" id="explore-title">Всё для ясности в цифрах — в одном окне.</h2>
-            <p class="section-text centered-text" id="explore-sub">Переключайте сценарии ниже, чтобы увидеть, как Merux работает с реальными данными магазина.</p>
-          </div>
-
-          <div class="qwen-tabs" role="tablist" aria-label="Explore Merux capabilities" id="qwen-tablist">
-            <button type="button" role="tab" aria-selected="true" data-qtab="0" id="qtab-0"></button>
-            <button type="button" role="tab" aria-selected="false" data-qtab="1" id="qtab-1"></button>
-            <button type="button" role="tab" aria-selected="false" data-qtab="2" id="qtab-2"></button>
-            <button type="button" role="tab" aria-selected="false" data-qtab="3" id="qtab-3"></button>
-          </div>
-
-          <!-- Cinema-grade Interactive Stage Window -->
-          <div class="qwen-stage" id="qwen-stage">
-            <div class="stage-bar">
-              <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="stage-title" id="qwen-stage-title">Merux · Live Workspace</span>
-              <span class="stage-status" data-i18n="stageStatus">Готов к работе</span>
-            </div>
-
-            <!-- Panel 0: Plain-language chat logging -->
-            <div class="qwen-panel" data-qpanel="0">
-              <div class="qpanel-grid">
-                <div class="qpanel-copy">
-                  <h3 data-i18n="s1Title">Ведите учёт так же просто, как пишете в WhatsApp.</h3>
-                  <p data-i18n="s1Text"></p>
-                  <ul class="feature-list" id="s1-list"></ul>
-                  <button type="button" class="link-cta" data-open-chat="log">
-                    <span data-i18n="s1Cta">Попробовать в чате</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                  </button>
-                </div>
-                <div class="qpanel-visual">
-                  <div class="mock-chat" id="s1-mock"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 1: 1-click Profit Diagnosis + Interactive Monthly Simulator -->
-            <div class="qwen-panel" data-qpanel="1" hidden>
-              <div class="qpanel-grid">
-                <div class="qpanel-copy">
-                  <h3 data-i18n="s2Title">Персональная аналитика бизнеса в один клик.</h3>
-                  <p data-i18n="s2Text"></p>
-                  <div class="analysis-chips-preview" id="s2-chips"></div>
-                  <button type="button" class="link-cta" data-open-chat="profit">
-                    <span data-i18n="s2Cta">Запустить живой разбор</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                  </button>
-                </div>
-                <div class="qpanel-visual">
-                  <div class="diagnostic-card" id="s2-diagnostic"></div>
-                  <div class="diag-explorer" id="s2-explorer">
-                    <div class="diag-explorer-head">
-                      <span id="diag-exp-label">Как работает диагностика</span>
-                      <span class="diag-exp-badge" id="diag-exp-badge">Точный расчёт</span>
-                    </div>
-                    <div class="diag-exp-pills" id="diag-exp-pills" role="tablist"></div>
-                    <div class="diag-exp-flow" id="diag-exp-flow"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 2: Multimodal Upload (PDF, CSV, Receipts) -->
-            <div class="qwen-panel" data-qpanel="2" hidden>
-              <div class="qpanel-grid">
-                <div class="qpanel-copy">
-                  <h3 id="s4-title">Загрузите банковскую выписку, Excel или фото чека.</h3>
-                  <p id="s4-text">Не хотите вводить сделки вручную? Перетащите файл в чат — Merux очистит дубликаты, распознает суммы и комиссии и покажет превью перед сохранением.</p>
-                  <ul class="feature-list" id="s4-list"></ul>
-                  <button type="button" class="link-cta" id="btn-panel-upload">
-                    <span id="s4-cta">Загрузить файл в Merux</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                  </button>
-                </div>
-                <div class="qpanel-visual">
-                  <div class="upload-demo-card" id="s4-demo"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 3: Live & Template Excel Export -->
-            <div class="qwen-panel" data-qpanel="3" hidden>
-              <div class="qpanel-grid">
-                <div class="qpanel-copy">
-                  <h3 data-i18n="s3Title">Создано для реальных продавцов.</h3>
-                  <p data-i18n="s3Text"></p>
-                  <div class="local-points" id="s3-points"></div>
-                </div>
-                <div class="qpanel-visual visual-dark">
-                  <div class="export-preview" id="s3-export"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ASYMMETRIC EDITORIAL BENTO HIGHLIGHTS -->
-      <section id="showcase-bento" class="bento-section">
-        <div class="bento-inner" id="bento-grid"></div>
-      </section>
-
-      <!-- WHY MERUX BEATS GENERAL CHATBOTS + HOW WE TRAINED THE ENGINE -->
-      <section id="showcase-compare" class="compare-section" aria-labelledby="compare-title">
-        <div class="compare-inner" id="compare-content"></div>
-      </section>
-
-      <!-- TRANSPARENT PLANS (GUEST / STANDART / PRO) -->
-      <section id="showcase-pricing" class="pricing-section" aria-labelledby="pricing-title">
-        <div class="pricing-inner" id="pricing-content"></div>
-      </section>
-
-      <!-- FINAL CTA BAND -->
-      <section id="closing-cta" class="closing-cta">
-        <div class="closing-inner">
-          <h2 class="closing-title" data-i18n="closingTitle">Готовы увидеть, сколько ваш бизнес зарабатывает на самом деле?</h2>
-          <p class="closing-text" data-i18n="closingText">
-            Откройте рабочее пространство Merux: загрузите первую таблицу или чек — или просто напишите о своём бизнесе в чат.
-          </p>
-          <button type="button" class="btn btn-light btn-lg" data-open-chat>
-            <span data-i18n="closingBtn">Открыть Merux Чат</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-            </svg>
-          </button>
         </div>
       </section>
     </main>
 
+    <!-- Band 6: 4-Column Footer -->
     <footer class="landing-footer">
-      <div class="landing-footer-inner">
-        <span>Merux · Business Intelligence</span>
-        <div class="footer-legal-links">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand">MERUX</div>
+          <p class="footer-note" data-i18n="footerNote">Управленческая аналитика для малого бизнеса · Не заменяет официальную бухгалтерию</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerColProduct">Продукт</h4>
+          <a href="#hero-flow-stage" data-i18n="navStage">Обзор</a>
+          <a href="#modular-architecture" data-i18n="navFeatures">Аналитика</a>
+          <a href="#showcase-compare" data-i18n="navCompare">Почему Merux</a>
+          <a href="#showcase-pricing" data-i18n="navPricing">Тарифы</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerColCap">Модули</h4>
+          <a href="#bento-pnl-cf">P&amp;L vs Cash Flow</a>
+          <a href="#bento-tax">910.00 (3% / 4%)</a>
+          <a href="#bento-cleanser">1С &amp; Kaspi Cleanser</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerColLegal">Документы</h4>
           <button type="button" class="footer-legal-btn" data-legal="privacy" data-i18n="legalPrivacy">Политика конфиденциальности</button>
           <button type="button" class="footer-legal-btn" data-legal="terms" data-i18n="legalTerms">Условия использования</button>
           <button type="button" class="footer-legal-btn" data-legal="disclaimer" data-i18n="legalDisclaimer">Дисклеймер ИИ и налогов</button>
         </div>
-        <span data-i18n="footerNote">Operational business insights · Not statutory tax or accounting software</span>
       </div>
     </footer>
   </div>
 
-  <!-- ==================== AI CHAT WORKSPACE VIEW ==================== -->
+  <!-- ==================== AI CHAT WORKSPACE VIEW (CALM DARK #060D10) ==================== -->
   <div id="view-chat" class="view-chat" hidden>
     <aside class="chat-sidebar" id="chat-sidebar" aria-label="Business summary and quick analyses">
       <div class="sidebar-top">
         <button type="button" class="brand brand-btn" id="btn-back-home">
           <span class="brand-glyph" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 32 32" fill="none">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
               <polygon points="16,2 19,4.8 16,7 13,4.8" fill="#A7F3D0" stroke="#065F46" stroke-width="0.8" stroke-linejoin="round"/>
               <rect x="4.5" y="7" width="23" height="20" rx="6.2" fill="#10B981" stroke="#A7F3D0" stroke-width="1.3"/>
-              <path d="M5.5 12.5C5.5 9.6 7.8 7.5 10.7 7.5H21.3C24.2 7.5 26.5 9.6 26.5 12.5V13.5H5.5V12.5Z" fill="#A7F3D0" fill-opacity="0.5"/>
+              <path d="M5.5 12.5C5.5 9.6 7.8 7.5 10.7 7.5H21.3C24.2 7.5 26.5 9.6 26.5 12.5V13.5H5.5V12.5Z" fill="#A7F3D0" fill-opacity="0.45"/>
               <rect x="8" y="12.5" width="16" height="9.8" rx="4.2" fill="#022C22"/>
               <rect x="11.2" y="15.3" width="2.9" height="4.1" rx="1.45" fill="#6EE7B7"/>
               <rect x="17.9" y="15.3" width="2.9" height="4.1" rx="1.45" fill="#6EE7B7"/>
             </svg>
           </span>
-          <span class="brand-name">Merux</span>
+          <span class="brand-name">MERUX</span>
         </button>
-        <button type="button" class="btn-subtle" id="btn-home-text" data-i18n="backHome">Home</button>
+        <button type="button" class="btn-subtle" id="btn-home-text" data-i18n="backHome">На главную</button>
       </div>
 
       <div class="sidebar-section">
-        <div class="sidebar-label" data-i18n="oneClickTitle">1-Click Personalized Analyses</div>
+        <div class="sidebar-label" data-i18n="oneClickTitle">Анализ в один клик</div>
         <div class="quick-actions" id="quick-actions"></div>
       </div>
 
       <div class="sidebar-footer">
         <div id="plan-quota-box" class="plan-quota-box" hidden></div>
         <div id="auth-banner" class="auth-banner"></div>
-        <div class="lang-switch lang-switch-light" role="group" aria-label="Workspace language">
+        <div class="lang-switch" role="group" aria-label="Workspace language">
           <button type="button" class="lang-btn" data-lang="RU" aria-pressed="true">RU</button>
           <button type="button" class="lang-btn" data-lang="KZ" aria-pressed="false">KZ</button>
           <button type="button" class="lang-btn" data-lang="EN" aria-pressed="false">EN</button>
@@ -354,11 +686,11 @@
           </button>
           <button type="button" id="btn-export-live" class="btn-sidebar-link">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span data-i18n="exportExcel">View Report in Excel</span>
+            <span data-i18n="exportExcel">Посмотреть отчёт в Excel</span>
           </button>
           <button type="button" class="btn-sidebar-link" id="btn-reset-chat">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-            <span data-i18n="resetDemo">Clear Data</span>
+            <span data-i18n="resetDemo">Очистить данные</span>
           </button>
           <button type="button" class="btn-sidebar-link btn-danger-subtle" id="btn-delete-workspace" hidden>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
@@ -374,7 +706,7 @@
           <button type="button" class="mobile-menu-btn" id="btn-toggle-sidebar" aria-label="Toggle sidebar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
-          <svg id="meru-mascot" class="meru-mascot meru-mascot-chat" data-state="idle" width="42" height="42" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <svg id="meru-mascot" class="meru-mascot meru-mascot-chat" data-state="idle" width="40" height="40" viewBox="0 0 56 56" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="mc-body" x1="10" y1="13" x2="46" y2="46" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#6EE7B7"/>
@@ -387,7 +719,7 @@
                 <stop offset="100%" stop-color="#34D399"/>
               </linearGradient>
             </defs>
-            <ellipse class="meru-shadow" cx="28" cy="51.5" rx="13" ry="2.2" fill="#000000" fill-opacity="0.11"/>
+            <ellipse class="meru-shadow" cx="28" cy="51.5" rx="13" ry="2.2" fill="#000000" fill-opacity="0.35"/>
             <rect class="meru-shard meru-shard-l" x="5.5" y="23.5" width="3.5" height="11.5" rx="1.75" fill="#34D399" stroke="#065F46" stroke-width="0.9"/>
             <rect class="meru-shard meru-shard-r" x="47" y="23.5" width="3.5" height="11.5" rx="1.75" fill="#6EE7B7" stroke="#065F46" stroke-width="0.9"/>
             <g class="meru-body">
@@ -398,8 +730,8 @@
               <rect class="meru-visor" x="14.5" y="20.2" width="27" height="16.8" rx="6.2" fill="#022C22" stroke="#065F46" stroke-width="1"/>
               <g class="meru-eyes">
                 <g class="meru-eyes-blink">
-                  <rect class="meru-eye" x="20.4" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#6EE7B7"/>
-                  <rect class="meru-eye" x="31" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#6EE7B7"/>
+                  <rect class="meru-eye" x="20.4" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#2DD4BF"/>
+                  <rect class="meru-eye" x="31" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#2DD4BF"/>
                   <circle class="meru-glint" cx="22.1" cy="27.0" r="1.15" fill="#ECFDF5"/>
                   <circle class="meru-glint" cx="32.7" cy="27.0" r="1.15" fill="#ECFDF5"/>
                 </g>
@@ -408,11 +740,37 @@
             </g>
           </svg>
           <div>
-            <div class="chat-title" data-i18n="chatHeaderTitle">Merux Analyst</div>
+            <div class="chat-title" data-i18n="chatHeaderTitle">Merux Agent</div>
             <div class="chat-sub" id="chat-header-sub"></div>
           </div>
         </div>
-        <button type="button" class="btn-subtle" id="btn-clear-thread" data-i18n="newChat">New Chat</button>
+        <div class="chat-header-actions">
+          <button type="button" class="nav-icon-pill theme-toggle-btn" id="btn-theme-chat" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme" title="Toggle Dark / Light theme">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/><path d="M12 20v2"/>
+              <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+              <path d="M2 12h2"/><path d="M20 12h2"/>
+              <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+          </button>
+          <button type="button" class="nav-icon-pill privacy-btn" id="btn-privacy-chat" data-privacy-toggle aria-pressed="false" aria-label="Toggle privacy blur (P)" title="Privacy Blur (P)">
+            <svg class="icon-eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="icon-eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+              <line x1="2" y1="2" x2="22" y2="22"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-subtle" id="btn-clear-thread" data-i18n="newChat">Новый чат</button>
+        </div>
       </header>
 
       <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
@@ -436,7 +794,7 @@
           />
           <button type="submit" class="send-btn" aria-label="Send message">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
             </svg>
           </button>
         </form>
@@ -459,6 +817,65 @@
     </aside>
   </div>
 
+  <!-- COMMAND PALETTE (⌘K / Ctrl+K) -->
+  <div id="cmd-palette-backdrop" class="drawer-backdrop" hidden></div>
+  <div id="cmd-palette" class="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title" hidden>
+    <div class="cmd-head">
+      <span id="cmd-palette-title" class="sr-only">Merux Command Palette</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="cmd-palette-input" type="text" autocomplete="off" spellcheck="false" placeholder="Поиск команды..." aria-label="Filter commands" />
+      <span class="mono-key">Esc</span>
+    </div>
+    <div id="cmd-palette-list" class="cmd-list" role="listbox" aria-label="Available commands"></div>
+    <div class="cmd-foot" aria-hidden="true">
+      <span><kbd>↑↓</kbd> navigate</span>
+      <span><kbd>Enter</kbd> execute</span>
+      <span><kbd>P</kbd> privacy blur</span>
+    </div>
+  </div>
+
+  <!-- FULL-VIEWPORT MAGNETIC DRAG-AND-DROP OVERLAY -->
+  <div id="global-drop-overlay" class="drop-overlay" hidden aria-hidden="true">
+    <div class="drop-corner drop-tl"></div>
+    <div class="drop-corner drop-tr"></div>
+    <div class="drop-corner drop-bl"></div>
+    <div class="drop-corner drop-br"></div>
+    <div class="drop-card">
+      <svg class="meru-mascot meru-mascot-drop" data-state="positive" width="60" height="60" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="md-body" x1="10" y1="13" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6EE7B7"/>
+            <stop offset="48%" stop-color="#10B981"/>
+            <stop offset="100%" stop-color="#047857"/>
+          </linearGradient>
+        </defs>
+        <ellipse class="meru-shadow" cx="28" cy="51.5" rx="13" ry="2.2" fill="#000000" fill-opacity="0.45"/>
+        <rect class="meru-shard meru-shard-l" x="5.5" y="23.5" width="3.5" height="11.5" rx="1.75" fill="#34D399" stroke="#065F46" stroke-width="0.9"/>
+        <rect class="meru-shard meru-shard-r" x="47" y="23.5" width="3.5" height="11.5" rx="1.75" fill="#6EE7B7" stroke="#065F46" stroke-width="0.9"/>
+        <g class="meru-body">
+          <rect x="26.5" y="10.5" width="3" height="4" rx="1" fill="#065F46"/>
+          <polygon class="meru-core" points="28,3.5 32.5,7.8 28,11.8 23.5,7.8" fill="#34D399" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+          <rect class="meru-shell" x="9.5" y="14" width="37" height="31.5" rx="10.5" fill="url(#md-body)" stroke="#065F46" stroke-width="1.5"/>
+          <rect class="meru-visor" x="14.5" y="20.2" width="27" height="16.8" rx="6.2" fill="#022C22" stroke="#065F46" stroke-width="1"/>
+          <g class="meru-eyes">
+            <g class="meru-eyes-blink">
+              <rect class="meru-eye" x="20.4" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#2DD4BF"/>
+              <rect class="meru-eye" x="31" y="25.2" width="4.6" height="6.6" rx="2.3" fill="#2DD4BF"/>
+              <circle class="meru-glint" cx="22.1" cy="27.0" r="1.15" fill="#ECFDF5"/>
+              <circle class="meru-glint" cx="32.7" cy="27.0" r="1.15" fill="#ECFDF5"/>
+            </g>
+          </g>
+          <rect class="meru-spark" x="22" y="40.2" width="12" height="2.4" rx="1.2" fill="#A7F3D0"/>
+        </g>
+      </svg>
+      <h2 id="drop-overlay-title">Отпустите CSV, XLSX, PDF или чек в любом месте</h2>
+      <p id="drop-overlay-sub">Мгновенная проверка P&amp;L, Cash Flow и резерва 910.00</p>
+      <p id="drop-overlay-pii" class="upload-pii-hint"></p>
+    </div>
+  </div>
+
   <!-- AUTH MODAL (SUPABASE EMAIL + PASSWORD) -->
   <div id="auth-backdrop" class="drawer-backdrop" hidden></div>
   <div id="auth-modal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
@@ -477,7 +894,7 @@
         <span data-i18n="authPassword">Password</span>
         <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="••••••••" />
       </label>
-      <button type="submit" class="btn btn-primary" id="btn-auth-submit" data-i18n="signIn">Sign In</button>
+      <button type="submit" class="btn btn-emerald-pill btn-tactile" id="btn-auth-submit" data-i18n="signIn">Sign In</button>
     </form>
     <div class="auth-switch-row">
       <span id="auth-switch-prompt"></span>
@@ -499,7 +916,7 @@
         <span>Admin Security Key (Фактор №2)</span>
         <input id="admin-key-input" type="password" autocomplete="off" spellcheck="false" required placeholder="mrx_adm_••••••••••••••••" />
       </label>
-      <button type="submit" class="btn btn-primary" id="btn-admin-unlock">Открыть панель</button>
+      <button type="submit" class="btn btn-emerald-pill" id="btn-admin-unlock">Открыть панель</button>
     </form>
     <div id="admin-dashboard" class="admin-dashboard" hidden>
       <div id="admin-stats" class="admin-stats-grid"></div>
@@ -517,13 +934,15 @@
     <div id="legal-modal-body" class="legal-modal-body"></div>
   </div>
 
-  <!-- OPTIONAL CLOUDFLARE TURNSTILE CONTAINER (MOUNTED ONLY WHEN CONFIGURED) -->
+  <!-- OPTIONAL CLOUDFLARE TURNSTILE CONTAINER -->
   <div id="turnstile-host" class="turnstile-host" aria-hidden="true"></div>
 
   <!-- TOAST NOTIFICATIONS -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-  <script src="app.js?v=18" defer></script>
+  <script src="app.js?v=rebuild7" defer></script>
+  <script src="wave-bg.js?v=rebuild6" defer></script>
+  <script src="landing-fx.js?v=rebuild5" defer></script>
 </body>
 </html>
